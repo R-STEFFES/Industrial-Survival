@@ -1,17 +1,17 @@
 -- =======================================================================
--- Industrial Survival MACHINES - GOLDWASCHANLAGE (INTELLIGENTE SEITENSTEUERUNG)
+-- Industrial Survival MACHINES - GOLD WASHER (INTELLIGENT SIDE CONTROL)
 -- =======================================================================
 
 local sides = {"top", "bottom", "front", "back", "left", "right"}
 
--- Erweiterte Farbdefinitionen für die Seitenmodi
+-- Extended color definitions for side modes
 local function get_side_color(mode)
-    if mode == 1 then return "#3366ff" end -- Blau (Item Input)
+    if mode == 1 then return "#3366ff" end -- Blue (Item Input)
     if mode == 2 then return "#ffaa00" end -- Orange (Item Output)
-    if mode == 3 then return "#00cc44" end -- Grün (Fluid Input)
-    if mode == 4 then return "#b300b3" end -- Lila (Fluid Output)
-    if mode == 5 then return "#ff3333" end -- Rot (Input/Output / ME-Interface)
-    return "#555555" -- Grau (Deaktiviert)
+    if mode == 3 then return "#00cc44" end -- Green (Fluid Input)
+    if mode == 4 then return "#b300b3" end -- Purple (Fluid Output)
+    if mode == 5 then return "#ff3333" end -- Red (Input/Output / ME-Interface)
+    return "#555555" -- Gray (Disabled)
 end
 
 local function get_side_text(mode)
@@ -20,14 +20,14 @@ local function get_side_text(mode)
     if mode == 3 then return "Fluid In" end
     if mode == 4 then return "Fluid Out" end
     if mode == 5 then return "I/O (ME)" end
-    return "Aus"
+    return "Off"
 end
 
 local function update_washer_formspec(pos)
     local meta = minetest.get_meta(pos)
     local tank_amount = meta:get_int("tank_amount")
     local energy = meta:get_int("energy")
-    local status = meta:get_string("status_msg") or "Bereit"
+    local status = meta:get_string("status_msg") or "Ready"
 
     local m_top    = meta:get_int("side_top")
     local m_bottom = meta:get_int("side_bottom")
@@ -37,44 +37,44 @@ local function update_washer_formspec(pos)
     local m_right  = meta:get_int("side_right")
 
     local formspec = "size[11,9.5]" ..
-        "label[0.5,0.3;--- GOLDWASCHANLAGE ---]" ..
+        "label[0.5,0.3;--- GOLD WASHER ---]" ..
         "label[0.5,0.8;Status: " .. status .. "]" ..
 
-        -- Tank & Energie Anzeige
-        "label[0.5,1.3;Wasser: " .. tank_amount .. " / 8000 mb]" ..
+        -- Tank & Energy Display
+        "label[0.5,1.3;Water: " .. tank_amount .. " / 8000 mb]" ..
         "box[0.5,1.7;3.5,0.2;#333333]" ..
         (tank_amount > 0 and "box[0.5,1.7;" .. (tank_amount / 8000 * 3.5) .. ",0.2;#00d4ff]" or "") ..
 
-        "label[4.5,1.3;Energie: " .. energy .. " / 4000 EU]" ..
+        "label[4.5,1.3;Energy: " .. energy .. " / 4000 EU]" ..
         "box[4.5,1.7;3.5,0.2;#333333]" ..
         (energy > 0 and "box[4.5,1.7;" .. (energy / 4000 * 3.5) .. ",0.2;#ffff00]" or "") ..
 
-        -- Inventar Slots
-        "label[0.5,2.2;Input (Erde/Sand):]" ..
+        -- Inventory Slots
+        "label[0.5,2.2;Input (Dirt/Sand):]" ..
         "list[context;src;0.5,2.6;1,1;]" ..
-        "label[2.5,2.2;Output (Nuggets/Lehm):]" ..
+        "label[2.5,2.2;Output (Nuggets/Clay):]" ..
         "list[context;dst;2.5,2.6;4,2;]" ..
 
-        -- Seiten-Konfiguration (Erweitertes GUI-Layout)
-        "label[7.5,2.2;Seiten-Konfiguration:]" ..
+        -- Side Configuration (Expanded GUI layout)
+        "label[7.5,2.2;Side Configuration:]" ..
 
         "style[btn_top;bgcolor=" .. get_side_color(m_top) .. "]" ..
-        "button[7.5,2.6;3.0,0.6;btn_top;Oben: " .. get_side_text(m_top) .. "]" ..
+        "button[7.5,2.6;3.0,0.6;btn_top;Top: " .. get_side_text(m_top) .. "]" ..
 
         "style[btn_bottom;bgcolor=" .. get_side_color(m_bottom) .. "]" ..
-        "button[7.5,3.3;3.0,0.6;btn_bottom;Unten: " .. get_side_text(m_bottom) .. "]" ..
+        "button[7.5,3.3;3.0,0.6;btn_bottom;Bottom: " .. get_side_text(m_bottom) .. "]" ..
 
         "style[btn_front;bgcolor=" .. get_side_color(m_front) .. "]" ..
-        "button[7.5,4.0;3.0,0.6;btn_front;Vorne: " .. get_side_text(m_front) .. "]" ..
+        "button[7.5,4.0;3.0,0.6;btn_front;Front: " .. get_side_text(m_front) .. "]" ..
 
         "style[btn_back;bgcolor=" .. get_side_color(m_back) .. "]" ..
-        "button[7.5,4.7;3.0,0.6;btn_back;Hinten: " .. get_side_text(m_back) .. "]" ..
+        "button[7.5,4.7;3.0,0.6;btn_back;Back: " .. get_side_text(m_back) .. "]" ..
 
         "style[btn_left;bgcolor=" .. get_side_color(m_left) .. "]" ..
-        "button[7.5,5.4;3.0,0.6;btn_left;Links: " .. get_side_text(m_left) .. "]" ..
+        "button[7.5,5.4;3.0,0.6;btn_left;Left: " .. get_side_text(m_left) .. "]" ..
 
         "style[btn_right;bgcolor=" .. get_side_color(m_right) .. "]" ..
-        "button[7.5,6.1;3.0,0.6;btn_right;Rechts: " .. get_side_text(m_right) .. "]" ..
+        "button[7.5,6.1;3.0,0.6;btn_right;Right: " .. get_side_text(m_right) .. "]" ..
 
         "list[current_player;main;0.5,7.0;8,4;]" ..
         "listring[current_player;main]" ..
@@ -85,7 +85,7 @@ local function update_washer_formspec(pos)
 end
 
 minetest.register_node("is_machines:gold_washer", {
-    description = "Goldwaschanlage",
+    description = "Gold Washer",
     tiles = {
         "stimachines_washer_top.png", "stimachines_machine_bottom.png",
         "stimachines_machine_side.png", "stimachines_machine_side.png",
@@ -93,13 +93,13 @@ minetest.register_node("is_machines:gold_washer", {
     },
     paramtype2 = "facedir",
 
-    -- FIX: Gruppen hinzugefügt, damit Kabel und Itemducts andocken können!
+    -- FIX: Groups added so cables and itemducts can dock!
     groups = {
         cracky = 2,
         machine_fluid = 1,
         machine_item = 1,
-        machine_power = 1,      -- Wichtig für energyduct.lua (Kabelverbindung)
-        technic_machine = 1     -- Zur Absicherung für andere Stromleitungen
+        machine_power = 1,      -- Important for energyduct.lua (cable connection)
+        technic_machine = 1     -- As a safeguard for other power lines
     },
     is_energy_consumer = true,
 
@@ -112,13 +112,13 @@ minetest.register_node("is_machines:gold_washer", {
         meta:set_int("energy", 0)
         meta:set_int("max_energy", 4000)
 
-        -- Standard-Seiten-Modi (0 = Aus, 1 = Item In, 2 = Item Out, 3 = Fluid In, 4 = Fluid Out, 5 = I/O)
-        meta:set_int("side_top", 3)    -- Oben standardmäßig Fluid Input (Wasser)
+        -- Default side modes (0 = Off, 1 = Item In, 2 = Item Out, 3 = Fluid In, 4 = Fluid Out, 5 = I/O)
+        meta:set_int("side_top", 3)    -- Top default Fluid Input (Water)
         meta:set_int("side_bottom", 0)
         meta:set_int("side_front", 0)
         meta:set_int("side_back", 0)
-        meta:set_int("side_left", 1)   -- Links standardmäßig Item Input
-        meta:set_int("side_right", 2)  -- Rechts standardmäßig Item Output
+        meta:set_int("side_left", 1)   -- Left default Item Input
+        meta:set_int("side_right", 2)  -- Right default Item Output
 
         update_washer_formspec(pos)
     end,
@@ -128,14 +128,14 @@ minetest.register_node("is_machines:gold_washer", {
         for _, side in ipairs(sides) do
             if fields["btn_" .. side] then
                 local mode = meta:get_int("side_" .. side)
-                -- Modus-Umschaltung von 0 bis 5 (6 Zustände)
+                -- Mode switching from 0 to 5 (6 states)
                 meta:set_int("side_" .. side, (mode + 1) % 6)
                 update_washer_formspec(pos)
             end
         end
     end,
 
-    -- Logik für Item-Pipelines (itemduct.lua benötigt diese Callbacks bei Direktanschluss)
+    -- Logic for item pipelines (itemduct.lua requires these callbacks on direct connection)
     allow_metadata_inventory_put = function(pos, listname, index, stack, player)
         if listname == "src" then return stack:get_count() end
         return 0
@@ -153,55 +153,55 @@ minetest.register_node("is_machines:gold_washer", {
         local energy = meta:get_int("energy")
         local src_stack = inv:get_stack("src", 1)
 
-        -- 1. Überprüfung auf Input
+        -- 1. Check for input
         if src_stack:is_empty() then
-            meta:set_string("status_msg", "Wartet auf Material...")
+            meta:set_string("status_msg", "Waiting for material...")
             update_washer_formspec(pos)
             return true
         end
 
-        -- 2. Rezept-Lookup aus der externen Tabelle
+        -- 2. Recipe lookup from external table
         local input_name = src_stack:get_name()
         local recipe = is_machines.washer_recipes[input_name]
 
         if not recipe then
-            meta:set_string("status_msg", "Rezept nicht unterstützt!")
+            meta:set_string("status_msg", "Recipe not supported!")
             update_washer_formspec(pos)
             return true
         end
 
-        -- 3. Überprüfung von Ressourcen (Kosten pro Waschgang: 100mb Wasser + 50 EU)
+        -- 3. Resource check (Cost per wash cycle: 100mb water + 50 EU)
         if tank < 100 or energy < 50 then
-            meta:set_string("status_msg", "Mangel an Wasser/Strom!")
+            meta:set_string("status_msg", "Lack of water/power!")
             update_washer_formspec(pos)
             return true
         end
 
-        -- 4. Platzprüfung im Output für das garantierte Hauptprodukt
+        -- 4. Space check in output for the guaranteed main product
         if not inv:room_for_item("dst", recipe.output) then
-            meta:set_string("status_msg", "Ausgabe voll!")
+            meta:set_string("status_msg", "Output full!")
             update_washer_formspec(pos)
             return true
         end
 
-        -- Wenn alle Bedingungen erfüllt sind, startet der Waschprozess
-        meta:set_string("status_msg", "Wäscht...")
+        -- If all conditions are met, the washing process starts
+        meta:set_string("status_msg", "Washing...")
 
-        -- Ressourcen abziehen
+        -- Deduct resources
         meta:set_int("tank_amount", tank - 100)
         meta:set_int("energy", energy - 50)
 
-        -- Input-Item verbrauchen
+        -- Consume input item
         src_stack:take_item(1)
         inv:set_stack("src", 1, src_stack)
 
-        -- Hauptprodukt dem Ausgangsinventar hinzufügen
+        -- Add main product to output inventory
         inv:add_item("dst", recipe.output)
 
-        -- Extra Drops basierend auf ihren individuellen Wahrscheinlichkeiten auswürfeln
+        -- Roll for extra drops based on their individual probabilities
         for _, drop in ipairs(recipe.drops) do
             if math.random() <= drop.chance then
-                -- Nur hinzufügen, wenn im dst-Inventar noch Platz für den seltenen Drop ist
+                -- Only add if the dst inventory still has room for the rare drop
                 if inv:room_for_item("dst", drop.item) then
                     inv:add_item("dst", drop.item)
                 end

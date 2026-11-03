@@ -3,7 +3,7 @@
 -- =======================================================================
 
 local directions = {
-    {x=0, y=1, z=0},  {x=0, y=-1, z=0}, -- Vertikal
+    {x=0, y=1, z=0},  {x=0, y=-1, z=0}, -- Vertical
     {x=1, y=0, z=0},  {x=-1, y=0, z=0}, -- Horizontal X
     {x=0, y=0, z=1},  {x=0, y=0, z=-1}  -- Horizontal Z
 }
@@ -19,7 +19,7 @@ local function process_fluid_transport(pos)
     local node_name = minetest.get_node(pos).name
     local display_timer = meta:get_int("display_timer") or 0
 
-    -- 1. ABSAUGEN (Pumpe/Outlet)
+    -- 1. SUCTION (Pump/Outlet)
     if amount < 200 then
         for _, dir in ipairs(directions) do
             local neighbor_pos = vector.add(pos, dir)
@@ -56,11 +56,11 @@ local function process_fluid_transport(pos)
         end
     end
 
-    -- 2. VERTEILUNG
+    -- 2. DISTRIBUTION
     if amount > 0 and fluid ~= "" then
         local targets = {}
 
-        -- Erst alle möglichen Ziele in alle Richtungen finden
+        -- First find all possible targets in all directions
         for _, dir in ipairs(directions) do
             local npos = vector.add(pos, dir)
             local nnode = minetest.get_node(npos)
@@ -72,19 +72,19 @@ local function process_fluid_transport(pos)
                 if nmeta:get_int("amount") < 200 and (nmeta:get_string("fluid") == "" or nmeta:get_string("fluid") == fluid) then
                     table.insert(targets, {pos = npos, type = "duct"})
                 end
-            -- GENERISCHE ERKENNUNG: Für alle Industrial Survival-Maschinen mit Fluid-Interface
+            -- GENERIC DETECTION: For all Industrial Survival machines with fluid interface
             elseif minetest.get_item_group(nnode.name, "machine_fluid") > 0 then
                 local nmeta = minetest.get_meta(npos)
                 local p2 = nnode.param2 or 0
                 local side = "top"
 
-                -- Oben/Unten bleiben immer absolut identisch
+                -- Top/Bottom always remain absolutely identical
                 if dir.y == 1 then
                     side = "bottom"
                 elseif dir.y == -1 then
                     side = "top"
                 else
-                    -- Horizontale Rotations-Matrix
+                    -- Horizontal rotation matrix
                     local front = minetest.facedir_to_dir(p2)
                     local lx = front.z
                     local lz = -front.x
@@ -100,7 +100,7 @@ local function process_fluid_transport(pos)
                     end
                 end
 
-                -- Prüfen, ob die getroffene Seite auf "Fluid In" (3) steht & Flüssigkeit Wasser ist
+                -- Check if the hit side is set to "Fluid In" (3) & fluid is water
                 if nmeta:get_int("side_" .. side) == 3 and fluid == "water" then
                     if nmeta:get_int("tank_amount") < 8000 then
                         table.insert(targets, {pos = npos, type = "machine"})
@@ -109,7 +109,7 @@ local function process_fluid_transport(pos)
             end
         end
 
-        -- Wenn Ziele gefunden wurden, Flüssigkeit gleichmäßig aufteilen
+        -- If targets found, split fluid evenly
         if #targets > 0 then
             local share = math.floor(amount / #targets)
             if share < 1 then share = amount end
@@ -130,14 +130,14 @@ local function process_fluid_transport(pos)
                         amount = amount - t_final
                         if mytank and mytank.check_and_calculate_tank then mytank.check_and_calculate_tank(c_pos) end
                     end
-                -- Bucht das Wasser direkt in den Maschinentank (Wascher & Abfüller)
+                -- Books water directly into machine tank (Washer & Bottler)
                 elseif target.type == "machine" then
                     local nmeta = minetest.get_meta(target.pos)
                     local w_amt = nmeta:get_int("tank_amount")
                     local t_final = math.min(transfer, 8000 - w_amt)
                     nmeta:set_int("tank_amount", w_amt + t_final)
                     amount = amount - t_final
-                else -- Originales Verhalten für "duct"
+                else -- Original behavior for "duct"
                     local nmeta = minetest.get_meta(target.pos)
                     local n_amt = nmeta:get_int("amount")
                     local t_final = math.min(transfer, 200 - n_amt)
@@ -150,7 +150,7 @@ local function process_fluid_transport(pos)
         end
     end
 
-    -- Meta & Visualisierung
+    -- Meta & Visualization
     meta:set_int("amount", amount)
     meta:set_string("fluid", amount > 0 and fluid or (display_timer > 0 and fluid or ""))
 
@@ -164,9 +164,9 @@ local function process_fluid_transport(pos)
         if minetest.registered_nodes[base_name .. "_" .. fluid] then
             target_node = base_name .. "_" .. fluid
         end
-        meta:set_string("infotext", "Fluiduct (" .. fluid .. ")\nStatus: Aktiv")
+        meta:set_string("infotext", "Fluiduct (" .. fluid .. ")\nStatus: Active")
     else
-        meta:set_string("infotext", "Fluiduct\nStatus: Leer")
+        meta:set_string("infotext", "Fluiduct\nStatus: Empty")
     end
 
     if node_name ~= target_node then
@@ -174,7 +174,7 @@ local function process_fluid_transport(pos)
     end
 end
 
--- REGISTRIERUNGS-FUNKTION (Standard & Glas)
+-- REGISTRATION FUNCTION (Standard & Glass)
 local function register_duct(name, desc, tiles, alpha)
     local variants = {
         {suffix = "",       tex = ""},
@@ -217,4 +217,4 @@ local function register_duct(name, desc, tiles, alpha)
 end
 
 register_duct("is_mylogistics:fluiduct", "Fluiduct (Standard)", {"mylogistics_fluiduct.png"}, nil)
-register_duct("is_mylogistics:fluiduct_glass", "Fluiduct (Glas)", {"mylogistics_fluiduct_glass.png"}, "blend")
+register_duct("is_mylogistics:fluiduct_glass", "Fluiduct (Glass)", {"mylogistics_fluiduct_glass.png"}, "blend")

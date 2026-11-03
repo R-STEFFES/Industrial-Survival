@@ -1,21 +1,21 @@
 -- is_terrain/ores.lua
--- Geologisch exakte und vollständige Erzverteilung für Industrial Survival
--- Synchronisiert mit allen 43 Elementen aus is_core/elements.lua
+-- Geologically exact and complete ore distribution for Industrial Survival
+-- Synchronized with all 43 elements from is_core/elements.lua
 --
--- PRINZIP:
---   Jedes Erz hat geologisch passende Trägergesteine oder Lockersedimente (Tone/Lehme).
---   Drei Dichten (sparse/medium/dense) bilden die natürliche Varianz ab.
+-- PRINCIPLE:
+--   Each ore has geologically fitting host rocks or unconsolidated sediments (clays/loams).
+--   Three densities (sparse/medium/dense) represent natural variance.
 --
--- TIEFENZONEN (Kurzreferenz):
---   Oberfläche / Sedimente : y 200..-15   (Tone, Lehme, Silt, Torf, Sand, Kies)
---   Sedimentgestein        : y 0..-250    (Kalkstein, Sediment-Stein)
---   Übergangszone          : y -80..-400  (Stein + erste Granite)
---   Tiefengestein          : y -200..-1000 (Granit, Basalt dominierend)
---   Tiefste Kruste         : y < -1000    (Dichte Batholithen, ultrabasische Magmatite)
+-- DEPTH ZONES (Quick reference):
+--   Surface / Sediments    : y 200..-15   (clays, loams, silt, peat, sand, gravel)
+--   Sedimentary rock       : y 0..-250    (limestone, sedimentary stone)
+--   Transition zone        : y -80..-400  (stone + initial granites)
+--   Deep rock              : y -200..-1000 (granite, basalt dominating)
+--   Deepest crust          : y < -1000    (dense batholiths, ultrabasic magmatites)
 
 -------------------------------------------------------------------------------
--- HILFSFUNKTION
--- Registriert ein Erz in allen drei Dichten auf einem Trägergestein.
+-- HELPER FUNCTION
+-- Registers an ore in all three densities on a host rock.
 -------------------------------------------------------------------------------
 local function reg3(mat, elem, y_max, y_min, scarcity, biomes)
     local wherein
@@ -25,7 +25,7 @@ local function reg3(mat, elem, y_max, y_min, scarcity, biomes)
         wherein = mat
     end
 
-    -- Trägername für den Node-Namen extrahieren (Teil nach "is_core:")
+    -- Extract host name for the node name (part after "is_core:")
     local mat_key = wherein[1]:match("is_core:(.+)")
     if not mat_key then return end
 
@@ -33,7 +33,7 @@ local function reg3(mat, elem, y_max, y_min, scarcity, biomes)
     local sc_medium = math.max(4, math.floor(scarcity * 0.65))
     local sc_dense  = math.floor(scarcity * 1.6)
 
-    -- SPARSE: weit verbreitet, kleine Cluster
+    -- SPARSE: widely distributed, small clusters
     minetest.register_ore({
         ore_type       = "scatter",
         ore            = "is_core:" .. mat_key .. "_with_" .. elem .. "_sparse",
@@ -46,7 +46,7 @@ local function reg3(mat, elem, y_max, y_min, scarcity, biomes)
         biomes         = biomes,
     })
 
-    -- MEDIUM: typische Lagerstätte
+    -- MEDIUM: typical deposit
     minetest.register_ore({
         ore_type       = "scatter",
         ore            = "is_core:" .. mat_key .. "_with_" .. elem .. "_medium",
@@ -59,7 +59,7 @@ local function reg3(mat, elem, y_max, y_min, scarcity, biomes)
         biomes         = biomes,
     })
 
-    -- DENSE: reiche, seltene Vererzung
+    -- DENSE: rich, rare mineralization
     minetest.register_ore({
         ore_type       = "scatter",
         ore            = "is_core:" .. mat_key .. "_with_" .. elem .. "_dense",
@@ -74,229 +74,229 @@ local function reg3(mat, elem, y_max, y_min, scarcity, biomes)
 end
 
 -------------------------------------------------------------------------------
--- GRUPPE 1: EDELMETALLE & SCHMUCKMETALLE
+-- GROUP 1: PRECIOUS & ORNAMENTAL METALS
 -------------------------------------------------------------------------------
 
--- GOLD (Au): Primär tief im Granit. Sekundär als Seifengold ("Placer Gold")
--- extrem realistisch in alluvialen Flusssedimenten, Tonen und Sanden!
+-- GOLD (Au): Primarily deep in granite. Secondarily as placer gold
+-- extremely realistic in alluvial river sediments, clays, and sands!
 reg3("is_core:granite",     "gold",  -80,  -600, 16)
 reg3("is_core:granite",     "gold", -600, -31000, 13)
 reg3("is_core:stone",       "gold",    0,   -100, 19)
-reg3("is_core:clay",        "gold",  200,    -15, 18) -- Gold in Tonlinsen
-reg3("is_core:sand",        "gold",  200,    -15, 14) -- Flussseifen
+reg3("is_core:clay",        "gold",  200,    -15, 18) -- Gold in clay lenses
+reg3("is_core:sand",        "gold",  200,    -15, 14) -- River placers
 reg3("is_core:gravel",      "gold",  200,    -15, 15)
 reg3("is_core:silt",        "gold",  200,    -15, 17)
 
--- SILBER (Ag): In hydrothermalen Gängen und als sekundäre Zementationszone in Lehmen.
+-- SILVER (Ag): In hydrothermal veins and as secondary cementation zone in loams.
 reg3("is_core:granite",     "silver", -100,  -600, 13)
 reg3("is_core:stone",       "silver",    0,  -200, 16)
--- Silberanreicherung in grauen/reduzierten Tonschichten
+-- Silver enrichment in grey/reduced clay layers
 reg3("is_core:loam_grey",   "silver", 200,    -15, 18)
 reg3("is_core:limestone",   "silver",  -20,  -200, 17)
 
--- PLATIN (Pt): Fast ausschließlich in tiefen mafischen/ultramafischen Basalten.
+-- PLATINUM (Pt): Almost exclusively in deep mafic/ultramafic basalts.
 reg3("is_core:basalt",      "platinum", -400, -31000, 22)
 
 
 -------------------------------------------------------------------------------
--- GRUPPE 2: INDUSTRIELLE HAUPTMETALLE
+-- GROUP 2: INDUSTRIAL MAJOR METALS
 -------------------------------------------------------------------------------
 
--- EISEN (Fe): Überall zu finden. Wichtig: "Raseneisenerz" (Bog Iron) in Torf und Lehm!
+-- IRON (Fe): Found everywhere. Important: "Bog Iron" in peat and loam!
 reg3("is_core:stone",       "iron",  200,   -150,  8)
 reg3("is_core:stone",       "iron", -150, -31000,  7)
 reg3("is_core:basalt",      "iron",   50, -31000,  8)
 reg3("is_core:limestone",   "iron",  -20,   -200, 10)
-reg3("is_core:peat",        "iron",  200,    -10, 10) -- Biogenes Raseneisenerz im Moor
-reg3("is_core:loam_grey",   "iron",  200,    -15, 11) -- Eisenhydroxide im Lehm
+reg3("is_core:peat",        "iron",  200,    -10, 10) -- Biogenic bog iron in fens
+reg3("is_core:loam_grey",   "iron",  200,    -15, 11) -- Iron hydroxides in loam
 reg3("is_core:clay",        "iron",  200,    -15, 12)
 
--- KUPFER (Cu): Primär in Basalt, sekundär im berühmten "Kupferschiefer"-Sedimentanalog (Lehm).
+-- COPPER (Cu): Primarily in basalt, secondarily in the famous "Kupferschiefer" sediment analog (loam).
 reg3("is_core:basalt",      "copper",  50,  -400,  9)
 reg3("is_core:basalt",      "copper", -400, -31000, 10)
 reg3("is_core:stone",       "copper",  50,  -120, 12)
-reg3("is_core:loam_grey",   "copper", 200,    -15, 14) -- Sedimentäres Kupfer
+reg3("is_core:loam_grey",   "copper", 200,    -15, 14) -- Sedimentary copper
 
--- ALUMINIUM (Al): In Bauxit-Form durch tropische Verwitterung (Roter/Brauner Lehm und Ton).
+-- ALUMINUM (Al): In bauxite form through tropical weathering (red/brown loam and clay).
 reg3("is_core:loam_red",    "aluminum", 200,    -5,  9, {"st_savanna", "st_rainforest"})
 reg3("is_core:loam_brown",  "aluminum", 200,   -10, 11)
 reg3("is_core:clay",        "aluminum", 200,   -15, 12)
 reg3("is_core:stone",       "aluminum",  30,   -60, 14)
 
--- TITAN (Ti): Als Ilmenit/Rutil in Basalt und akkumuliert in schweren Küsten-Mineralsanden.
+-- TITANIUM (Ti): As ilmenite/rutile in basalt and accumulated in heavy coastal mineral sands.
 reg3("is_core:basalt",      "titanium", -150, -800, 14)
-reg3("is_core:sand",        "titanium",  200,   -5, 15) -- Titanhaltiger Sand
+reg3("is_core:sand",        "titanium",  200,   -5, 15) -- Titanium-bearing sand
 reg3("is_core:silt",        "titanium",  200,   -5, 16)
 
--- NICKEL (Ni): Magmatische Segregation im Basalt.
+-- NICKEL (Ni): Magmatic segregation in basalt.
 reg3("is_core:basalt",      "nickel", -100,  -600, 13)
 reg3("is_core:stone",       "nickel", -150,  -500, 16)
 
--- ZINK (Zn): Zusammen mit Blei in Kalksteinen (MVT-Lagerstätten).
+-- ZINC (Zn): Together with lead in limestones (MVT deposits).
 reg3("is_core:limestone",   "zinc",    -10,  -300, 11)
 reg3("is_core:stone",       "zinc",    -30,  -350, 13)
 
--- BLEI (Pb): Galenit in Karbonaten und hydrothermalen Systemen.
+-- LEAD (Pb): Galena in carbonates and hydrothermal systems.
 reg3("is_core:limestone",   "lead",    -10,  -300, 12)
 reg3("is_core:stone",       "lead",    -50,  -400, 14)
 
--- ZINN (Sn): In Granit-Greisen und als extrem verwitterungsbeständiger Zinnsand (Kassiterit) in Flusskies.
+-- TIN (Sn): In granite greisens and as extremely weathering-resistant tin sand (cassiterite) in river gravel.
 reg3("is_core:granite",     "tin",     -80,  -400, 13)
-reg3("is_core:gravel",      "tin",     200,   -15, 15) -- Zinnseifen im Flussbett
+reg3("is_core:gravel",      "tin",     200,   -15, 15) -- Tin placers in riverbeds
 reg3("is_core:sand",        "tin",     200,   -15, 16)
 
 
 -------------------------------------------------------------------------------
--- GRUPPE 3: REAKTIVE ALKALI- & ERDALKALIMETALLE
+-- GROUP 3: REACTIVE ALKALI & ALKALINE EARTH METALS
 -------------------------------------------------------------------------------
 
--- LITHIUM (Li): Tief im Granit (Pegmatite) oder in Salztonen getrockneter Seen (Evaporite).
+-- LITHIUM (Li): Deep in granite (pegmatites) or in dried lake salt clays (evaporites).
 reg3("is_core:granite",     "lithium", -150,  -600, 15)
-reg3("is_core:clay",        "lithium",  200,   -15, 16) -- Salar-Ton-Ablagerung
+reg3("is_core:clay",        "lithium",  200,   -15, 16) -- Salar clay deposit
 reg3("is_core:loam_yellow", "lithium",  200,   -15, 17)
 
--- MAGNESIUM (Mg): In Basalt und marinen Karbonat-Sedimenten.
+-- MAGNESIUM (Mg): In basalt and marine carbonate sediments.
 reg3("is_core:basalt",      "magnesium",  50, -1000, 10)
 reg3("is_core:limestone",   "magnesium", -10,  -250, 12)
 
--- CALCIUM (Ca): Hauptbestandteil von Kalkstein, kommt reichlich vor.
+-- CALCIUM (Ca): Main component of limestone, occurs abundantly.
 reg3("is_core:limestone",   "calcium",    20,  -250,  6)
 reg3("is_core:loam_brown",  "calcium",   200,   -10, 14)
 
--- BARIUM (Ba): Als Baryt (Schwerspat) in hydrothermalen Gängen und Sedimentgestein.
+-- BARIUM (Ba): As barite (heavy spar) in hydrothermal veins and sedimentary rock.
 reg3("is_core:stone",       "barium",    -20,  -400, 13)
 reg3("is_core:limestone",   "barium",    -10,  -200, 14)
 
--- STRONTIUM (Sr): Tritt oft akzessoriell in Kalksteinen auf.
+-- STRONTIUM (Sr): Often occurs accessorily in limestones.
 reg3("is_core:limestone",   "strontium", -20,  -250, 15)
 
--- NATRIUM (Na): In Steinsalz-Evaporiten und salzigen Tonen.
-reg3("is_core:clay",        "sodium",    200,   -15, 13) -- Salztone
+-- SODIUM (Na): In rock salt evaporites and salty clays.
+reg3("is_core:clay",        "sodium",    200,   -15, 13) -- Salt clays
 reg3("is_core:limestone",   "sodium",    -10,  -150, 14)
 
--- KALIUM (K): In Feldspat (Granit) und stark gebunden in verwitterten Illit-Tonen.
+-- POTASSIUM (K): In feldspar (granite) and strongly bound in weathered illite clays.
 reg3("is_core:granite",     "potassium", -50, -31000, 11)
-reg3("is_core:clay",        "potassium", 200,   -15, 12) -- Tonmineralien
+reg3("is_core:clay",        "potassium", 200,   -15, 12) -- Clay minerals
 reg3("is_core:loam_brown",  "potassium", 200,   -10, 13)
 
 
 -------------------------------------------------------------------------------
--- GRUPPE 4: TECHNOLOGIE- & REFRAKTÄRMETALLE
+-- GROUP 4: TECHNOLOGY & REFRACTORY METALS
 -------------------------------------------------------------------------------
 
--- WOLFRAM (W): Hoch-temperierte Skarn-Kontakte (Kalkstein/Granit).
+-- TUNGSTEN (W): High-temperature skarn contacts (limestone/granite).
 reg3("is_core:granite",     "tungsten", -300, -31000, 17)
 reg3("is_core:limestone",   "tungsten", -200,  -450, 19)
 
--- MANGAN (Mn): In Kalkstein oder als "Manganknollen" in tiefen/reduzierten Tonschichten.
--- Perfekt für die Stahlproduktion!
+-- MANGANESE (Mn): In limestone or as "manganese nodules" in deep/reduced clay layers.
+-- Perfect for steel production!
 reg3("is_core:limestone",   "manganese", -10,  -200, 12)
-reg3("is_core:loam_grey",   "manganese", 200,   -15, 14) -- Manganknollen-Analog
+reg3("is_core:loam_grey",   "manganese", 200,   -15, 14) -- Manganese nodule analog
 reg3("is_core:clay",        "manganese", 200,   -15, 15)
 
--- CHROM (Cr): Als Chromit streng an ultrabasische tiefe Basaltschichten gebunden.
+-- CHROMIUM (Cr): As chromite strictly bound to ultrabasic deep basalt layers.
 reg3("is_core:basalt",      "chromium", -200, -31000, 14)
 
--- KOBALT (Co): Geochemisch eng verwandt mit Nickel und Eisen.
+-- COBALT (Co): Geochemically closely related to nickel and iron.
 reg3("is_core:basalt",      "cobalt",   -100,  -800, 15)
 reg3("is_core:stone",       "cobalt",   -100,  -400, 17)
 
--- VANADIUM (V): Akzessoriell in Titanomagnetit (Basalt) und organischen Schwarztonen.
+-- VANADIUM (V): Accessorily in titanomagnetite (basalt) and organic black shales.
 reg3("is_core:basalt",      "vanadium", -100,  -600, 15)
-reg3("is_core:loam_grey",   "vanadium",  200,   -15, 16) -- Organischer Schwarzschlamm
+reg3("is_core:loam_grey",   "vanadium",  200,   -15, 16) -- Organic black sludge
 
--- ZIRKONIUM (Zr): Als Zirkon extrem stabil; in Graniten und schweren Ufersanden.
--- Hält extremen Temperaturen stand.
+-- ZIRCONIUM (Zr): Extremely stable as zircon; in granites and heavy shore sands.
+-- Withstands extreme temperatures.
 reg3("is_core:granite",     "zirconium", -50,  -800, 15)
 reg3("is_core:sand",        "zirconium", 200,    -5, 16)
 
--- MOLYBDÄN (Mo): Porphyrische Erze in Granit- und Kontaktzonen.
+-- MOLYBDENUM (Mo): Porphyry ores in granite and contact zones.
 reg3("is_core:granite",     "molybdenum",-150, -2000, 16)
 
--- QUECKSILBER (Hg): Als Zinnober (Cinnabar) in kühlen hydrothermalen Spalten im Stein.
+-- MERCURY (Hg): As cinnabar in cool hydrothermal fissures in stone.
 reg3("is_core:stone",       "mercury",    20,  -200, 16)
 
--- CADMIUM (Cd): Folgt als treuer Begleiter immer dem Zink in Zinkblenden.
+-- CADMIUM (Cd): As a loyal companion, always follows zinc in sphalerites.
 reg3("is_core:limestone",   "cadmium",   -10,  -300, 16)
 
--- ANTIMON (Sb): In hydrothermalen Quarzgängen (Stibnit).
+-- ANTIMONY (Sb): In hydrothermal quartz veins (stibnite).
 reg3("is_core:stone",       "antimony",  -50,  -500, 16)
 
--- BISMUT (Bi): Spätmagmatisch in Granit-Pegmatiten.
+-- BISMUTH (Bi): Late magmatic in granite pegmatites.
 reg3("is_core:granite",     "bismuth",   -80,  -600, 16)
 
--- GERMANIUM (Ge): Extrem selten. Lagert sich organisch in Steinkohleflözen (Carbon) ab!
-reg3("is_core:stone",       "germanium",  50,  -200, 18) -- In Kohleschichten gebunden
+-- GERMANIUM (Ge): Extremely rare. Deposits organically in hard coal seams (carbon)!
+reg3("is_core:stone",       "germanium",  50,  -200, 18) -- Bound in coal layers
 
 
 -------------------------------------------------------------------------------
--- GRUPPE 5: KERNBRENNSTOFFE (RADIOAKTIV)
+-- GROUP 5: NUCLEAR FUELS (RADIOACTIVE)
 -------------------------------------------------------------------------------
 
--- URAN (U): Hochgradig realistisch. Lagert sich kristallin in tiefem Granit ab,
--- ODER lagert sich durch Reduktion in organischen Sedimenten wie Torf (Peat) und grauen Tonen ab!
+-- URANIUM (U): Highly realistic. Deposits crystalline in deep granite,
+-- OR deposits via reduction in organic sediments like peat and grey clays!
 reg3("is_core:granite",     "uranium",  -400, -31000, 19)
-reg3("is_core:peat",        "uranium",   200,   -10, 20) -- Roll-front/Biogene Fixierung
+reg3("is_core:peat",        "uranium",   200,   -10, 20) -- Roll-front/biogenic fixation
 reg3("is_core:loam_grey",   "uranium",   200,   -15, 21)
 
--- THORIUM (Th): Begleitet Uran, konzentriert in Monazitsanden und tiefen Plutonen.
+-- THORIUM (Th): Accompanies uranium, concentrated in monazite sands and deep plutons.
 reg3("is_core:granite",     "thorium",  -500, -31000, 22)
 
 
 -------------------------------------------------------------------------------
--- GRUPPE 6: NICHTMETALLE, HALOGENE & REAKTIVE ELEMENTE
+-- GROUP 6: NON-METALS, HALOGENS & REACTIVE ELEMENTS
 -------------------------------------------------------------------------------
 
--- SCHWEFEL (S): Vulkanische Entgasung (Basalt) oder biogene Sulfide in Mooren/Tonen (Pyrit).
+-- SULFUR (S): Volcanic degassing (basalt) or biogenic sulfides in fens/clays (pyrite).
 reg3("is_core:basalt",      "sulfur",     50,  -200, 12)
-reg3("is_core:peat",        "sulfur",    200,   -10, 13) -- Organischer Schwefel im Moor
+reg3("is_core:peat",        "sulfur",    200,   -10, 13) -- Organic sulfur in the fen
 reg3("is_core:loam_grey",   "sulfur",    200,   -15, 14)
 reg3("is_core:limestone",   "sulfur",    -20,  -100, 15)
 
--- SILIZIUM (Si): Macht einen riesigen Teil der Erdkruste aus (Quarz). Überall massenhaft!
+-- SILICON (Si): Makes up a huge part of the Earth's crust (quartz). Massively abundant everywhere!
 reg3("is_core:stone",       "silicon",   200, -31000,  6)
 reg3("is_core:granite",     "silicon",   -80, -31000,  5)
-reg3("is_core:sand",        "silicon",   200,    -5,  5) -- Reiner Quarzsand
+reg3("is_core:sand",        "silicon",   200,    -5,  5) -- Pure quartz sand
 reg3("is_core:gravel",      "silicon",   200,    -5,  6)
 
--- KOHLENSTOFF (C): Kohleflöze, tiefer Graphit und unvollständig zersetzter Torf an der Oberfläche.
-reg3("is_core:stone",       "carbon",     50,  -200,  8) -- Kohleschicht
+-- CARBON (C): Coal seams, deep graphite, and incompletely decomposed peat at the surface.
+reg3("is_core:stone",       "carbon",     50,  -200,  8) -- Coal seam
 reg3("is_core:limestone",   "carbon",    -20,  -250, 10)
-reg3("is_core:granite",     "carbon",   -300, -31000, 13) -- Graphit
-reg3("is_core:peat",        "carbon",    200,   -10,  7) -- Vorstufe der Inkohlung
+reg3("is_core:granite",     "carbon",   -300, -31000, 13) -- Graphite
+reg3("is_core:peat",        "carbon",    200,   -10,  7) -- Precursor to coalification
 
--- PHOSPHOR (P): In biologischen Ablagerungen (Apatit/Guano/Knochenbetten) in Mooren und Tonen.
+-- PHOSPHORUS (P): In biological deposits (apatite/guano/bone beds) in fens and clays.
 reg3("is_core:peat",        "phosphorus", 200,   -10, 14)
 reg3("is_core:clay",        "phosphorus", 200,   -15, 15)
 reg3("is_core:limestone",   "phosphorus", -10,  -150, 15)
 
--- SAUERSTOFF (O): Gebunden in Oxiden fast überall, besonders in Oberflächenlehmen.
+-- OXYGEN (O): Bound in oxides almost everywhere, especially in surface loams.
 reg3("is_core:loam_brown",  "oxygen",    200,   -10, 10)
 reg3("is_core:stone",       "oxygen",    100,  -500, 11)
 
--- WASSERSTOFF (H): Biologisch und chemisch in Hydratwasser (Kaolinit-Tone) und Torf gebunden!
-reg3("is_core:clay",        "hydrogen",  200,   -15, 11) -- In wasserhaltigen Tonmineralen
-reg3("is_core:peat",        "hydrogen",  200,   -10, 10) -- In Kohlenwasserstoffen
+-- HYDROGEN (H): Biologically and chemically bound in water of hydration (kaolinite clays) and peat!
+reg3("is_core:clay",        "hydrogen",  200,   -15, 11) -- In water-bearing clay minerals
+reg3("is_core:peat",        "hydrogen",  200,   -10, 10) -- In hydrocarbons
 
--- FLUOR (F): Flussspat (Fluorit) in Kalkstein und magmatischen Restlösungen.
+-- FLUORINE (F): Fluorite in limestone and magmatic residual solutions.
 reg3("is_core:limestone",   "fluorine",  -10,  -250, 14)
 reg3("is_core:granite",     "fluorine",  -80,  -800, 15)
 
--- CHLOR (Cl): In marinen Evaporit-Schichten (Kalkstein/Tonschnittstellen).
+-- CHLORINE (Cl): In marine evaporite layers (limestone/clay interfaces).
 reg3("is_core:clay",        "chlorine",  200,   -15, 13)
 reg3("is_core:limestone",   "chlorine",  -10,  -150, 14)
 
--- BROM (Bromine, Br): Konzentriert sich in urzeitlichen Salzgashalden und marinen Tonen.
+-- BROMINE (Br): Concentrates in primeval salt gas dumps and marine clays.
 reg3("is_core:clay",        "bromine",   200,   -15, 16)
 
--- IOD (Iodine, I): Stark biogen angereichert, daher perfekt im Torf (Alte Meeresarme/Sümpfe) und Silt.
+-- IODINE (I): Strongly biogenically enriched, therefore perfect in peat (old sea arms/swamps) and silt.
 reg3("is_core:peat",        "iodine",    200,   -10, 15)
 reg3("is_core:silt",        "iodine",    200,    -5, 16)
 
--- ARSEN (As): Als Arsenopyrit eng an Goldadern und giftige hydrothermale Erze gekoppelt.
+-- ARSENIC (As): Closely coupled as arsenopyrite to gold veins and toxic hydrothermal ores.
 reg3("is_core:granite",     "arsenic",   -80,  -600, 16)
 reg3("is_core:stone",       "arsenic",     0,  -300, 17)
 
--- GERMANIUM (Ge): (Bereits oben unter Tech-Metallen logisch in Kohleschichten einsortiert).
+-- GERMANIUM (Ge): (Already logically sorted into coal layers under tech metals above).
 
-minetest.log("action", "[is_terrain] Geologisch-realistische Erzverteilung (43 Elemente) erfolgreich registriert.")
+minetest.log("action", "[is_terrain] Geologically realistic ore distribution (43 elements) successfully registered.")

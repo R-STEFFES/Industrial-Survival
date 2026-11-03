@@ -1,6 +1,6 @@
 -- is_backpacks: backpack.lua
 
--- Liste aller Standard-Minetest-Wollfarben und deren Hex-Farbcodes
+-- List of all standard Minetest wool colors and their hex color codes
 local colors = {
 	{"white",      "#ffffff"},
 	{"grey",       "#808080"},
@@ -19,7 +19,7 @@ local colors = {
 	{"dark_green", "#008000"}
 }
 
--- Zentrale Funktion zum Öffnen des Rucksacks
+-- Central function to open the backpack
 local function open_backpack(itemstack, user)
 	if not user or not user:is_player() then return itemstack end
 
@@ -45,9 +45,9 @@ local function open_backpack(itemstack, user)
 			end
 
 			local formspec = "size[8,9.5]" ..
-				"label[0,0;Industrial Survival Rucksack]" ..
+				"label[0,0;Industrial Survival Backpack]" ..
 				"list[detached:is_backpacks_" .. name .. ";main;0,0.5;8,4;]" ..
-				"label[0,4.75;Inventar]" ..
+				"label[0,4.75;Inventory]" ..
 				"list[current_player;main;0,5.3;8,1;]" ..
 				"list[current_player;main;0,6.5;8,3;8]" ..
 				"listring[detached:is_backpacks_" .. name .. ";main]" ..
@@ -60,20 +60,20 @@ local function open_backpack(itemstack, user)
 	return nil
 end
 
--- Schleife generiert automatisch alle Rucksack-Varianten
+-- Loop automatically generates all backpack variants
 for _, color_data in ipairs(colors) do
 	local color_name = color_data[1]
 	local hex_code = color_data[2]
 
-	-- Erster Buchstabe für die Beschreibung groß machen (z.B. red -> Red)
+	-- Capitalize the first letter for the description (e.g., red -> Red)
 	local uppercase_name = color_name:gsub("^%l", string.upper)
 
 	minetest.register_craftitem("is_backpacks:backpack_" .. color_name, {
-		description = "Industrial Survival Rucksack (" .. uppercase_name .. ")",
+		description = "Industrial Survival Backpack (" .. uppercase_name .. ")",
 
-		-- Hier ist die magische Textur-Kombination aus 2 Layern:
-		-- Layer 1 (Wolle) wird mit der Hexfarbe multipliziert (gefärbt)
-		-- Layer 2 (Kistendetails) wird unverändert drübergelegt (Transparenz beachten!)
+		-- Here is the magical texture combination of 2 layers:
+		-- Layer 1 (wool) is multiplied with the hex color (colored)
+		-- Layer 2 (chest details) is placed on top unchanged (mind transparency!)
 		inventory_image = "is_backpacks_base.png^[multiply:" .. hex_code .. "^is_backpacks_overlay.png",
 
 		stack_max = 1,

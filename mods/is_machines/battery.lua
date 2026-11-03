@@ -1,5 +1,5 @@
 -- =======================================================================
--- 2. AKKU BLOCK (Konfigurierbar: Input / Output)
+-- 2. BATTERY BLOCK (Configurable: Input / Output)
 -- =======================================================================
 
 function is_machines.update_battery_formspec(pos)
@@ -8,12 +8,12 @@ function is_machines.update_battery_formspec(pos)
     local max_energy = meta:get_int("max_energy")
     local mode = meta:get_string("mode")
 
-    local mode_label = mode == "input" and "MODUS: LADEN (INPUT)" or "MODUS: ENTLADEN (OUTPUT)"
-    local button_label = mode == "input" and "Zu Output wechseln" or "Zu Input wechseln"
+    local mode_label = mode == "input" and "MODE: CHARGING (INPUT)" or "MODE: DISCHARGING (OUTPUT)"
+    local button_label = mode == "input" and "Switch to Output" or "Switch to Input"
 
     local formspec = "size[8,5]" ..
         "label[0.5,0.5;--- RECONFIGURABLE BATTERY ---]" ..
-        "label[0.5,1.2;Speicher: " .. energy .. " / " .. max_energy .. " EU]" ..
+        "label[0.5,1.2;Storage: " .. energy .. " / " .. max_energy .. " EU]" ..
         "label[0.5,1.8;" .. mode_label .. "]" ..
         "button[0.5,2.3;4,0.8;toggle_mode;" .. button_label .. "]" ..
         "box[0.5,3.5;7,0.3;#333333]"
@@ -27,17 +27,17 @@ function is_machines.update_battery_formspec(pos)
 end
 
 minetest.register_node("is_machines:battery", {
-    description = "Akkumulator (Konfigurierbar)",
+    description = "Accumulator (Configurable)",
     tiles = {"stimachines_battery_top.png", "stimachines_battery_bottom.png", "stimachines_battery_side.png"},
     groups = {cracky = 2, technic_machine = 1, machine_power = 1},
-    is_energy_consumer = true, -- Im Input-Modus: Energie vom Netz aufnehmen
+    is_energy_consumer = true, -- In input mode: Receive energy from the grid
 
     on_construct = function(pos)
         local meta = minetest.get_meta(pos)
         meta:set_int("energy", 0)
         meta:set_int("max_energy", 50000)
         meta:set_string("mode", "input")
-        meta:set_string("infotext", "Akku: Bereit.\nModus: INPUT")
+        meta:set_string("infotext", "Battery: Ready.\nMode: INPUT")
         is_machines.update_battery_formspec(pos)
     end,
 
@@ -59,9 +59,9 @@ minetest.register_node("is_machines:battery", {
         local energy = meta:get_int("energy")
         local max_energy = meta:get_int("max_energy")
 
-        meta:set_string("infotext", "Akku: Aktiv (" .. mode:upper() .. ")\nEnergie: " .. energy .. " / " .. max_energy .. " EU")
+        meta:set_string("infotext", "Battery: Active (" .. mode:upper() .. ")\nEnergy: " .. energy .. " / " .. max_energy .. " EU")
 
-        -- Wenn der Akku im Output-Modus ist, lädt er aktiv Maschinen daneben auf
+        -- If the battery is in output mode, it actively charges neighboring machines
         if mode == "output" and energy > 0 then
             local neighbors = {
                 {x=pos.x+1, y=pos.y, z=pos.z}, {x=pos.x-1, y=pos.y, z=pos.z},
@@ -70,7 +70,7 @@ minetest.register_node("is_machines:battery", {
             }
             for _, npos in ipairs(neighbors) do
                 local nmeta = minetest.get_meta(npos)
-                -- Wenn der Nachbar ein Ofen/Verbraucher ist, fülle ihn ab
+                -- If the neighbor is a furnace/consumer, fill it up
                 if nmeta and nmeta:get_int("max_energy") and nmeta:get_string("mode") ~= "output" then
                     local n_energy = nmeta:get_int("energy")
                     local n_max = nmeta:get_int("max_energy")
@@ -92,12 +92,12 @@ minetest.register_node("is_machines:battery", {
     end
 })
 
--- Externe API zum Laden der Batterie (für Kabel oder Generatoren daneben)
+-- External API for charging the battery (for cables or adjacent generators)
 function is_machines.charge_battery(pos, amount)
     local meta = minetest.get_meta(pos)
     if not meta then return 0 end
 
-    -- Prüfen, ob es wirklich eine Batterie im Input-Modus ist
+    -- Check if it is really a battery in input mode
     if meta:get_int("max_energy") == 50000 and meta:get_string("mode") == "input" then
         local energy = meta:get_int("energy")
         local max_energy = meta:get_int("max_energy")

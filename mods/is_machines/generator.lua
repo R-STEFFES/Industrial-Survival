@@ -1,5 +1,5 @@
 -- =======================================================
--- 1. FURNACE GENERATOR (Kohle -> Strom) mit Active-State (Netzwerk-Push)
+-- 1. FURNACE GENERATOR (Coal -> Power) with Active State (Network Push)
 -- =======================================================
 
 local function get_fuel_time(itemstack)
@@ -18,10 +18,10 @@ function is_machines.update_generator_formspec(pos)
     local max_energy = meta:get_int("max_energy")
 
     local formspec = "size[8,9]" ..
-        "label[0.5,0.5;--- KOHLE-GENERATOR ---]" ..
-        "label[3.5,1.2;Brennstoff]" ..
+        "label[0.5,0.5;--- COAL GENERATOR ---]" ..
+        "label[3.5,1.2;Fuel]" ..
         "list[context;fuel;3.5,1.7;1,1;]" ..
-        "label[0.5,1.7;Speicher: " .. energy .. " / " .. max_energy .. " EU]" ..
+        "label[0.5,1.7;Storage: " .. energy .. " / " .. max_energy .. " EU]" ..
         "box[0.5,3.0;7,0.3;#333333]"
 
     if burn_time > 0 and max_burn_time > 0 then
@@ -44,7 +44,7 @@ function is_machines.update_generator_formspec(pos)
 end
 
 local generator_def = {
-    description = "Kohle-Generator",
+    description = "Coal Generator",
     paramtype2 = "facedir",
     groups = {cracky = 2, technic_machine = 1, machine_power = 1},
     is_energy_source = true,
@@ -59,7 +59,7 @@ local generator_def = {
         meta:set_int("energy", 0)
         meta:set_int("max_energy", 10000)
         meta:set_int("production_rate", 50)
-        meta:set_string("infotext", "Generator: Bereit.")
+        meta:set_string("infotext", "Generator: Ready.")
 
         is_machines.update_generator_formspec(pos)
     end,
@@ -87,7 +87,7 @@ local generator_def = {
         local burning = false
         local node = minetest.get_node(pos)
 
-        -- Generiere Energie aus Kohle
+        -- Generate energy from coal
         if energy < max_energy then
             if burn_time <= 0 then
                 local fuel_stack = inv:get_stack("fuel", 1)
@@ -109,12 +109,12 @@ local generator_def = {
 
         if burning or burn_time > 0 then
             energy = math.min(energy + production, max_energy)
-            meta:set_string("infotext", "Generator: Aktiv (" .. production .. " EU/s)\nEnergie: " .. energy .. " EU")
+            meta:set_string("infotext", "Generator: Active (" .. production .. " EU/s)\nEnergy: " .. energy .. " EU")
             if node.name ~= "is_machines:generator_active" then
                 minetest.swap_node(pos, {name = "is_machines:generator_active", param2 = node.param2})
             end
         else
-            meta:set_string("infotext", "Generator: Inaktiv\nEnergie: " .. energy .. " EU")
+            meta:set_string("infotext", "Generator: Inactive\nEnergy: " .. energy .. " EU")
             if node.name ~= "is_machines:generator" then
                 minetest.swap_node(pos, {name = "is_machines:generator", param2 = node.param2})
             end
@@ -124,7 +124,7 @@ local generator_def = {
         meta:set_int("energy", energy)
         is_machines.update_generator_formspec(pos)
 
-        -- Energie über das Kabelnetzwerk pushen
+        -- Push energy through the cable network
         if energy > 0 then
             if is_machines.push_energy_network then
                 local drawn = is_machines.push_energy_network(pos, energy)
@@ -133,17 +133,17 @@ local generator_def = {
                     meta:set_int("energy", energy)
                 end
             else
-                minetest.log("error", "[is_machines] push_energy_network fehlt in init.lua!")
+                minetest.log("error", "[is_machines] push_energy_network is missing in init.lua!")
             end
         end
 
-        -- FIX 1: Der Timer bleibt AUCH aktiv, wenn noch Kohle im Inventar liegt!
+        -- FIX 1: The timer ALSO stays active if there is still coal left in the inventory!
         local has_fuel = get_fuel_time(inv:get_stack("fuel", 1)) > 0
         return (burn_time > 0 or energy > 0 or has_fuel)
     end
 }
 
--- Inaktiven Generator registrieren
+-- Register inactive generator
 local def_inactive = table.copy(generator_def)
 def_inactive.tiles = {
     "stimachines_generator_top.png", "stimachines_generator_bottom.png",
@@ -152,7 +152,7 @@ def_inactive.tiles = {
 }
 minetest.register_node("is_machines:generator", def_inactive)
 
--- Aktiven Generator registrieren
+-- Register active generator
 local def_active = table.copy(generator_def)
 def_active.tiles = {
     "stimachines_generator_top.png", "stimachines_generator_bottom.png",
@@ -181,7 +181,7 @@ end
 
 -- =======================================================
 -- FIX 2: LBM (Loading Block Modifier)
--- Startet den Timer neu, sobald die Welt/der Chunk geladen wird
+-- Restarts the timer as soon as the world/chunk is loaded
 -- =======================================================
 minetest.register_lbm({
     name = "is_machines:rekindle_generators",

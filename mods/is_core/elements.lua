@@ -2,19 +2,19 @@
 
 elements = {
     ---------------------------------------------------------------------------
-    -- 1. DEINE URSPRÜNGLICHEN 18 ELEMENTE
+    -- 1. YOUR ORIGINAL 18 ELEMENTS
     ---------------------------------------------------------------------------
     {
         name = "gold",
         desc = "Gold",
         color = "#ffd700",
-        uses = 15,          -- Weich, geht schnell kaputt
-        speed = 4.0,        -- Baut dafür extrem schnell ab
+        uses = 15,         -- Soft, breaks quickly
+        speed = 4.0,       -- Mines extremely fast
         damage = 4
     },
     {
         name = "silver",
-        desc = "Silber",
+        desc = "Silver",
         color = "#e5e5e5",
         uses = 22,
         speed = 2.5,
@@ -22,7 +22,7 @@ elements = {
     },
     {
         name = "platinum",
-        desc = "Platin",
+        desc = "Platinum",
         color = "#e5e4e2",
         uses = 40,
         speed = 3.0,
@@ -30,7 +30,7 @@ elements = {
     },
     {
         name = "iron",
-        desc = "Eisen",
+        desc = "Iron",
         color = "#8b4513",
         uses = 30,
         speed = 2.0,
@@ -38,7 +38,7 @@ elements = {
     },
     {
         name = "copper",
-        desc = "Kupfer",
+        desc = "Copper",
         color = "#d2691e",
         uses = 20,
         speed = 1.8,
@@ -46,7 +46,7 @@ elements = {
     },
     {
         name = "aluminum",
-        desc = "Aluminium",
+        desc = "Aluminum",
         color = "#b2beb5",
         uses = 25,
         speed = 2.2,
@@ -54,11 +54,11 @@ elements = {
     },
     {
         name = "titanium",
-        desc = "Titan",
+        desc = "Titanium",
         color = "#708090",
-        uses = 65,          -- Sehr hohe Haltbarkeit
+        uses = 65,          -- Very high durability
         speed = 3.2,
-        damage = 8          -- Hoher Schaden
+        damage = 8          -- High damage
     },
     {
         name = "nickel",
@@ -70,7 +70,7 @@ elements = {
     },
     {
         name = "zinc",
-        desc = "Zink",
+        desc = "Zinc",
         color = "#bac4c8",
         uses = 18,
         speed = 1.8,
@@ -78,15 +78,15 @@ elements = {
     },
     {
         name = "lead",
-        desc = "Blei",
+        desc = "Lead",
         color = "#4f5d65",
         uses = 35,
-        speed = 1.2,        -- Schwer und träge
+        speed = 1.2,        -- Heavy and sluggish
         damage = 5
     },
     {
         name = "tin",
-        desc = "Zinn",
+        desc = "Tin",
         color = "#ebebeb",
         uses = 15,
         speed = 1.6,
@@ -96,29 +96,29 @@ elements = {
         name = "lithium",
         desc = "Lithium",
         color = "#e0e0e0",
-        uses = 12,          -- Extrem reaktiv/weich
+        uses = 12,          -- Extremely reactive/soft
         speed = 1.5,
         damage = 3
     },
     {
         name = "tungsten",
-        desc = "Wolfram",
+        desc = "Tungsten",
         color = "#3d4246",
-        uses = 80,          -- Höchste Haltbarkeit (sehr robust)
+        uses = 80,          -- Highest durability (very robust)
         speed = 2.5,
         damage = 7
     },
     {
         name = "sulfur",
-        desc = "Schwefel",
+        desc = "Sulfur",
         color = "#e6e6fa",
-        uses = 10,          -- Spröde
+        uses = 10,          -- Brittle
         speed = 1.2,
         damage = 3
     },
     {
         name = "silicon",
-        desc = "Silizium",
+        desc = "Silicon",
         color = "#555555",
         uses = 15,
         speed = 2.0,
@@ -126,19 +126,19 @@ elements = {
     },
     {
         name = "carbon",
-        desc = "Kohlenstoff",
+        desc = "Carbon",
         color = "#222222",
-        uses = 50,          -- In Richtung Diamant/Karbon gedacht
+        uses = 50,          -- Intended toward diamond/carbon fiber
         speed = 3.5,
         damage = 7
     },
     {
         name = "uranium",
-        desc = "Uran",
+        desc = "Uranium",
         color = "#39ff14",
         uses = 45,
         speed = 2.8,
-        damage = 9          -- Hoher Schaden durch Radioaktivität
+        damage = 9          -- High damage due to radioactivity
     },
     {
         name = "thorium",
@@ -150,35 +150,35 @@ elements = {
     },
 
     ---------------------------------------------------------------------------
-    -- 2. ERGÄNZUNG: HÄUFIGE METALLE & ERDALKALIMETALLE
+    -- 2. ADDITION: COMMON METALS & ALKALINE EARTH METALS
     ---------------------------------------------------------------------------
     {
         name = "magnesium",
         desc = "Magnesium",
         color = "#e3e4e5",
-        uses = 22,          -- Sehr leichtes Metall
+        uses = 22,          -- Very lightweight metal
         speed = 2.4,
         damage = 4
     },
     {
         name = "manganese",
-        desc = "Mangan",
+        desc = "Manganese",
         color = "#b5a6a5",
-        uses = 45,          -- Wichtig für zähe Legierungen
+        uses = 45,          -- Important for tough alloys
         speed = 2.2,
         damage = 6
     },
     {
         name = "chromium",
-        desc = "Chrom",
+        desc = "Chromium",
         color = "#dedffc",
-        uses = 55,          -- Sehr hart
+        uses = 55,          -- Very hard
         speed = 2.8,
         damage = 7
     },
     {
         name = "cobalt",
-        desc = "Kobalt",
+        desc = "Cobalt",
         color = "#2b5182",
         uses = 42,
         speed = 2.4,
@@ -210,19 +210,19 @@ elements = {
     },
 
     ---------------------------------------------------------------------------
-    -- 3. ERGÄNZUNG: REAKTIVE ALKALIMETALLE & NICHTMETALLE
+    -- 3. ADDITION: REACTIVE ALKALI METALS & NON-METALS
     ---------------------------------------------------------------------------
     {
         name = "sodium",
-        desc = "Natrium",
+        desc = "Sodium",
         color = "#dadbdc",
-        uses = 8,           -- Extrem weich
+        uses = 8,           -- Extremely soft
         speed = 1.2,
         damage = 2
     },
     {
         name = "potassium",
-        desc = "Kalium",
+        desc = "Potassium",
         color = "#b0c4de",
         uses = 7,
         speed = 1.1,
@@ -230,7 +230,7 @@ elements = {
     },
     {
         name = "phosphorus",
-        desc = "Phosphor",
+        desc = "Phosphorus",
         color = "#e6cd91",
         uses = 10,
         speed = 1.0,
@@ -238,15 +238,15 @@ elements = {
     },
     {
         name = "oxygen",
-        desc = "Sauerstoff",
-        color = "#b0e0e6",  -- Hellblau (als verflüssigtes Element visualisiert)
+        desc = "Oxygen",
+        color = "#b0e0e6",   -- Light blue (visualized as liquefied element)
         uses = 18,
         speed = 2.5,
         damage = 3
     },
     {
         name = "hydrogen",
-        desc = "Wasserstoff",
+        desc = "Hydrogen",
         color = "#db7093",
         uses = 12,
         speed = 1.8,
@@ -254,7 +254,7 @@ elements = {
     },
 
     ---------------------------------------------------------------------------
-    -- 4. ERGÄNZUNG: WEITERE SELTENE & SPEZIELLE ÜBERGANGSMETALLE
+    -- 4. ADDITION: MORE RARE & SPECIAL TRANSITION METALS
     ---------------------------------------------------------------------------
     {
         name = "vanadium",
@@ -266,7 +266,7 @@ elements = {
     },
     {
         name = "zirconium",
-        desc = "Zirkonium",
+        desc = "Zirconium",
         color = "#ccd7d7",
         uses = 58,
         speed = 2.7,
@@ -274,19 +274,19 @@ elements = {
     },
     {
         name = "molybdenum",
-        desc = "Molybdän",
+        desc = "Molybdenum",
         color = "#a2b5cd",
-        uses = 60,          -- Sehr hitze- und verschleißfest
+        uses = 60,          -- Highly heat- and wear-resistant
         speed = 2.6,
         damage = 7
     },
     {
         name = "mercury",
-        desc = "Quecksilber",
-        color = "#9c9c9c",  -- Flüssiges Silber-Grau
-        uses = 10,          -- Schlechte Haltbarkeit (da eigentlich flüssig)
+        desc = "Mercury",
+        color = "#9c9c9c",   -- Liquid silver-gray
+        uses = 10,          -- Poor durability (since it is actually liquid)
         speed = 1.0,
-        damage = 5          -- Gift-Aspekt
+        damage = 5          -- Poison aspect
     },
     {
         name = "cadmium",
@@ -298,7 +298,7 @@ elements = {
     },
     {
         name = "antimony",
-        desc = "Antimon",
+        desc = "Antimony",
         color = "#cd7f32",
         uses = 22,
         speed = 1.9,
@@ -306,27 +306,27 @@ elements = {
     },
     {
         name = "bismuth",
-        desc = "Wismut",
-        color = "#e5c5e5",  -- Schimmernder Rosa/Violett-Ton
+        desc = "Bismuth",
+        color = "#e5c5e5",   -- Shimmering pink/violet tone
         uses = 24,
         speed = 1.5,
         damage = 5
     },
 
     ---------------------------------------------------------------------------
-    -- 5. ERGÄNZUNG: REAKTIVE HALOGENE & HALBMETALLE
+    -- 5. ADDITION: REACTIVE HALOGENS & METALLOIDS
     ---------------------------------------------------------------------------
     {
         name = "fluorine",
-        desc = "Fluor",
+        desc = "Fluorine",
         color = "#99ffcc",
-        uses = 5,           -- Extrem reaktiv, nutzt sich sofort ab
+        uses = 5,           -- Extremely reactive, wears out instantly
         speed = 1.0,
         damage = 2
     },
     {
         name = "chlorine",
-        desc = "Chlor",
+        desc = "Chlorine",
         color = "#ccff99",
         uses = 5,
         speed = 1.0,
@@ -334,27 +334,27 @@ elements = {
     },
     {
         name = "bromine",
-        desc = "Brom",
-        color = "#a52a2a",  -- Rotbraun
+        desc = "Bromine",
+        color = "#a52a2a",   -- Red-brown
         uses = 8,
         speed = 1.2,
         damage = 3
     },
     {
         name = "iodine",
-        desc = "Iod",
-        color = "#4b0082",  -- Tiefes Violett
+        desc = "Iodine",
+        color = "#4b0082",   -- Deep violet
         uses = 12,
         speed = 1.4,
         damage = 4
     },
     {
         name = "arsenic",
-        desc = "Arsen",
+        desc = "Arsenic",
         color = "#5f9ea0",
         uses = 14,
         speed = 1.6,
-        damage = 6          -- Hoher "Gift"-Schaden
+        damage = 6          -- High "poison" damage
     },
     {
         name = "germanium",

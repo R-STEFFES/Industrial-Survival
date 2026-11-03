@@ -2,49 +2,49 @@
 is_core = {}
 
 -------------------------------------------------------------------------------
--- 1. EXTERNE DATEN UND MATERIALIEN LADEN (Muss ganz nach oben!)
+-- 1. LOAD EXTERNAL DATA AND MATERIALS (Must be at the very top!)
 -------------------------------------------------------------------------------
 local modpath = minetest.get_modpath("is_core")
 
 dofile(modpath .. "/materials.lua")
-dofile(modpath .. "/elements.lua") -- Lädt die globale "elements"-Tabelle
+dofile(modpath .. "/elements.lua") -- Loads the global "elements" table
 
 local densities = {
-    [1] = {suffix = "sparse", desc = "Geringe Dichte", yield = 1, texture = "is_core_ore_sparse.png"},
-    [2] = {suffix = "medium", desc = "Mittlere Dichte", yield = 3, texture = "is_core_ore_medium.png"},
-    [3] = {suffix = "dense",  desc = "Hohe Dichte",      yield = 5, texture = "is_core_ore_dense.png"},
+    [1] = {suffix = "sparse", desc = "Low density", yield = 1, texture = "is_core_ore_sparse.png"},
+    [2] = {suffix = "medium", desc = "Medium density", yield = 3, texture = "is_core_ore_medium.png"},
+    [3] = {suffix = "dense", desc = "High density", yield = 5, texture = "is_core_ore_dense.png"},
 }
 
 -------------------------------------------------------------------------------
--- 2. VERARBEITUNGS-ITEMS (ERZE)
+-- 2. PROCESSING ITEMS (ORES)
 -------------------------------------------------------------------------------
 for _, elem in ipairs(elements) do
     local items = {"nugget", "powder", "lump", "ingot"}
     for _, item in ipairs(items) do
         minetest.register_craftitem("is_core:" .. item .. "_" .. elem.name, {
-            description = elem.desc .. "-" .. item,
+            description = elem.desc .. " " .. item:gsub("^%l", string.upper),
             inventory_image = "is_core_" .. item .. ".png^[multiply:" .. elem.color,
         })
     end
 
     minetest.register_node("is_core:block_" .. elem.name, {
-        description = elem.desc .. "-Block",
+        description = elem.desc .. " Block",
         tiles = {"is_core_block.png^[multiply:" .. elem.color},
         groups = {cracky = 2, stone = 1},
         sounds = default.node_sound_stone_defaults(),
     })
 end
 
--- Rezepte laden (Erze, Metalle und die neuen Ton-Rezepte)
+-- Load recipes (ores, metals, and the new clay recipes)
 dofile(modpath .. "/recipes.lua")
 
 -------------------------------------------------------------------------------
--- 3. BASIS-BLÖCKE & ERZ-MATRIX GENERIEREN
+-- 3. GENERATE BASE BLOCKS & ORE MATRIX
 -------------------------------------------------------------------------------
 for _, mat in ipairs(is_core.base_materials) do
     local mat_sounds = (mat.type == "dirt") and default.node_sound_dirt_defaults() or default.node_sound_stone_defaults()
 
-    -- Basis-Node registrieren
+    -- Register base node
     minetest.register_node("is_core:" .. mat.name, {
         description = mat.desc,
         tiles = {mat.texture},
@@ -52,12 +52,12 @@ for _, mat in ipairs(is_core.base_materials) do
         sounds = mat_sounds,
     })
 
-    -- Erz-Varianten (Overlay-Technik)
+    -- Ore variants (overlay technique)
     for _, elem in ipairs(elements) do
         for _, d_data in ipairs(densities) do
 
             minetest.register_node("is_core:" .. mat.name .. "_with_" .. elem.name .. "_" .. d_data.suffix, {
-                description = mat.desc .. " mit " .. elem.desc .. " (" .. d_data.desc .. ")",
+                description = mat.desc .. " with " .. elem.desc .. " (" .. d_data.desc .. ")",
                 tiles = {mat.texture},
                 overlay_tiles = {d_data.texture .. "^[multiply:" .. elem.color},
                 groups = mat.group,
@@ -71,21 +71,21 @@ for _, mat in ipairs(is_core.base_materials) do
     end
 end
 
--- NEU: Externe Kristall-Registrierung laden
+-- NEW: Load external crystal registration
 dofile(modpath .. "/crystals.lua")
 
 -------------------------------------------------------------------------------
--- 4. DROP-OVERRIDES & BRENNSTOFFE (LEHM & TORF)
+-- 4. DROP OVERRIDES & FUELS (CLAY & PEAT)
 -------------------------------------------------------------------------------
 minetest.override_item("is_core:loam_brown",  { drop = "is_core:clay_raw_brown 4" })
 minetest.override_item("is_core:loam_yellow", { drop = "is_core:clay_raw_yellow 4" })
 minetest.override_item("is_core:loam_red",    { drop = "is_core:clay_raw_red 4" })
 minetest.override_item("is_core:loam_grey",   { drop = "is_core:clay_raw_grey 4" })
 
--- Torf blockiert den Eigendrop und wirft stattdessen 4 Torfstücke ab
+-- Peat blocks its own drop and yields 4 peat pieces instead
 minetest.override_item("is_core:peat",        { drop = "is_core:peat_piece 4" })
 
--- Torfstück als Brennstoff definieren
+-- Define peat piece as fuel
 minetest.register_craft({
     type = "fuel",
     recipe = "is_core:peat_piece",
@@ -97,4 +97,4 @@ minetest.register_craft({
 -------------------------------------------------------------------------------
 dofile(modpath .. "/tools_armor.lua")
 
-print("[is_core] Erzmatrix, Materialsystem und Kristallsystem erfolgreich geladen!")
+print("[is_core] Ore matrix, material system, and crystal system successfully loaded!")

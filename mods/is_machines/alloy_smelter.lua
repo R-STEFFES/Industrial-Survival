@@ -1,5 +1,5 @@
 -- =======================================================================
--- ALLOY SMELTER (2 Items + Strom -> Legierung)
+-- ALLOY SMELTER (2 Items + Power -> Alloy)
 -- =======================================================================
 
 minetest.register_node("is_machines:alloy_smelter", {
@@ -7,7 +7,7 @@ minetest.register_node("is_machines:alloy_smelter", {
     tiles = {"stimachines_alloy_top.png", "stimachines_machine_bottom.png", "stimachines_machine_side.png",
              "stimachines_machine_side.png", "stimachines_machine_side.png", "stimachines_alloy_front.png"},
     groups = {cracky=2, technic_machine=1, machine_item=1},
-    is_energy_consumer = true, -- Pflicht: damit push_energy_network ihn findet
+    is_energy_consumer = true, -- Required: so that push_energy_network can find it
 
     on_construct = function(pos)
         local meta = minetest.get_meta(pos)
@@ -15,7 +15,7 @@ minetest.register_node("is_machines:alloy_smelter", {
         meta:get_inventory():set_size("dst", 1)
         meta:set_int("energy", 0)
         meta:set_int("max_energy", 8000)
-        meta:set_string("infotext", "Alloy Smelter: Bereit.")
+        meta:set_string("infotext", "Alloy Smelter: Ready.")
     end,
 
     on_metadata_inventory_put = function(pos)
@@ -26,10 +26,10 @@ minetest.register_node("is_machines:alloy_smelter", {
         local s1 = inv:get_stack("src", 1):get_name()
         local s2 = inv:get_stack("src", 2):get_name()
 
-        -- Beispielrezept: Kupfer + Zinn = Bronze
+        -- Example recipe: Copper + Tin = Bronze
         if (s1 == "is_core:ingot_copper" and s2 == "is_core:ingot_tin") or
            (s1 == "is_core:ingot_tin" and s2 == "is_core:ingot_copper") then
-            -- Schmelzvorgang Logik hier analog zum E-Ofen
+            -- Smelting process logic here, analogous to the electric furnace
         end
         return true
     end,

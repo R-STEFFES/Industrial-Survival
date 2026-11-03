@@ -6,7 +6,7 @@ local default_speed_max = carts.speed_max or 7
 local base_cart = minetest.registered_entities["carts:cart"]
 
 if base_cart then
-	-- 1. PERSISTENZ (IDs speichern)
+	-- 1. PERSISTENCE (Save IDs)
 	local original_get_staticdata = base_cart.get_staticdata
 	function base_cart:get_staticdata()
 		local data = minetest.deserialize(original_get_staticdata(self)) or {}
@@ -28,12 +28,12 @@ if base_cart then
 		self.cart_id = self.cart_id or tostring(math.random(100000, 999999))
 	end
 
-	-- 2. GUMMIBAND-PHYSIK (Verhindert das Ineinanderglitschen)
+	-- 2. RUBBER-BAND PHYSICS (Prevents glitching into each other)
 	local original_on_step = base_cart.on_step
 	function base_cart:on_step(dtime)
 		self.cart_id = self.cart_id or tostring(math.random(100000, 999999))
 
-		-- Vordermann suchen
+		-- Find leader ahead
 		local leader_obj = nil
 		if self.leader_id then
 			for _, obj in ipairs(minetest.get_objects_inside_radius(self.object:get_pos(), 15)) do
@@ -43,7 +43,7 @@ if base_cart then
 					break
 				end
 			end
-			-- Timeout, falls Vordermann gelöscht wurde
+			-- Timeout if leader was deleted
 			if not leader_obj then
 				self.lost_ticks = (self.lost_ticks or 0) + 1
 				if self.lost_ticks > 10 then self.leader_id = nil end
@@ -52,16 +52,16 @@ if base_cart then
 			end
 		end
 
-		-- Eigene Schienen-Physik ausführen (Hält das Cart in der Spur!)
+		-- Run own rail physics (keeps the cart on track!)
 		original_on_step(self, dtime)
 
-		-- GESCHWINDIGKEITS-KONTROLLE (Nur für angehängte Waggons)
+		-- SPEED CONTROL (Only for attached wagons)
 		if leader_obj then
 			local pos = self.object:get_pos()
 			local leader_pos = leader_obj:get_pos()
 			local dist = vector.distance(pos, leader_pos)
 
-			-- ANTI-GLITSCH-NOTBREMSE: Wenn sie fast kollidieren, sofort stehenbleiben
+			-- ANTI-GLITCH EMERGENCY BRAKE: If they almost collide, stop immediately
 			if dist < 0.7 then
 				self.object:set_velocity({x=0, y=0, z=0})
 				return
@@ -73,7 +73,7 @@ if base_cart then
 			local my_vel = self.object:get_velocity()
 			local my_dir = carts:velocity_to_dir(my_vel)
 
-			-- Wenn wir stehen, Blickrichtung zum Vordermann auf Schienenachse einrasten
+			-- If stopped, snap look direction to leader on rail axis
 			if vector.equals(my_dir, {x=0, y=0, z=0}) then
 				local dir_to_leader = vector.direction(pos, leader_pos)
 				if math.abs(dir_to_leader.x) > math.abs(dir_to_leader.z) then
@@ -83,36 +83,36 @@ if base_cart then
 				end
 			end
 
-			-- P-CONTROLLER: Berechnet die nötige Geschwindigkeit anhand des Abstands
-			local target_dist = 1.5 -- Perfekter Abstand zwischen den Loren
+			-- P-CONTROLLER: Calculates required speed based on distance
+			local target_dist = 1.5 -- Perfect distance between minescarts
 			local error_dist = dist - target_dist
 
-			-- Multiplikator bestimmt, wie aggressiv der Waggon Gas gibt, um aufzuholen
+			-- Multiplier determines how aggressively the wagon accelerates to catch up
 			local correction = error_dist * 4.0
 			local target_speed = leader_speed + correction
 
-			-- Rückwärtsfahren durch Überschwingen verbieten
+			-- Forbid reversing due to overshooting
 			if target_speed < 0 then target_speed = 0 end
 
-			-- Speedlimit beachten
+			-- Respect speed limit
 			local max_s = carts.speed_max or 7
 			if target_speed > max_s then target_speed = max_s end
 
-			-- Neue Geschwindigkeit strikt auf der eigenen Schienenachse anwenden
+			-- Apply new speed strictly on own rail axis
 			self.object:set_velocity(vector.multiply(my_dir, target_speed))
 		end
 	end
 end
 
 -- ===================================================================
--- 3. DAS IDIOTENSICHERE KOPPEL-TOOL
+-- 3. THE FOOLPROOF COUPLING TOOL
 -- ===================================================================
 
--- Temporärer Speicher für Klick-Reihenfolgen
+-- Temporary storage for click sequences
 local coupling_memory = {}
 
 minetest.register_craftitem("is_carts:coupling_chain", {
-	description = "Koppelkette\nKlicke erst die Lok, dann Waggon 1, dann Waggon 2...",
+	description = "Coupling Chain\nClick the locomotive first, then wagon 1, then wagon 2...",
 	inventory_image = "is_carts_coupling_chain.png",
 	stack_max = 1,
 	on_use = function(itemstack, user, pointed_thing)
@@ -131,25 +131,25 @@ minetest.register_craftitem("is_carts:coupling_chain", {
 			local prev_ent = prev_obj:get_luaentity()
 
 			if prev_obj == obj then
-				-- Klick auf das SELBE Cart bricht die Kettenbildung ab
+				-- Clicking the SAME cart cancels chain formation
 				coupling_memory[pname] = nil
 				ent.leader_id = nil
-				minetest.chat_send_player(pname, "[Kopplung] Gelöst! Dieses Cart ist jetzt wieder frei.")
+				minetest.chat_send_player(pname, "[Coupling] Released! This cart is now free again.")
 				return
 			end
 
-			-- Das angeklickte Cart an das vorherige anhängen
+			-- Attach clicked cart to the previous one
 			ent.leader_id = prev_ent.cart_id
 
-			-- WICHTIG: Das aktuelle Cart wird nun als neues "Vorheriges" gespeichert.
-			-- So kannst du direkt das nächste Cart anklicken, um einen langen Zug zu bauen!
+			-- IMPORTANT: The current cart is now stored as the new "previous".
+			-- This allows you to directly click the next cart to build a long train!
 			coupling_memory[pname] = obj
 
-			minetest.chat_send_player(pname, "[Kopplung] Verbunden! Klicke jetzt auf den NÄCHSTEN Waggon dahinter (oder klicke diesen Waggon nochmal, um aufzuhören).")
+			minetest.chat_send_player(pname, "[Coupling] Connected! Now click the NEXT wagon behind it (or click this wagon again to stop).")
 		else
-			-- Start der Kettenbildung
+			-- Start of chain formation
 			coupling_memory[pname] = obj
-			minetest.chat_send_player(pname, "[Kopplung] Lokomotive markiert! Klicke jetzt auf den Waggon direkt dahinter.")
+			minetest.chat_send_player(pname, "[Coupling] Locomotive marked! Now click the wagon directly behind it.")
 		end
 
 		return itemstack
@@ -166,10 +166,10 @@ minetest.register_craft({
 })
 
 -- ===================================================================
--- 4. HYPERSPEED-SCHIENE & CUSTOM CARTS
+-- 4. HYPERSPEED RAIL & CUSTOM CARTS
 -- ===================================================================
 carts:register_rail("is_carts:hyperspeed_rail", {
-	description = S("Hyperspeed-Schiene (Kein Boost)"),
+	description = S("Hyperspeed Rail (No Boost)"),
 	tiles = {
 		"is_carts_rail_hyper.png", "is_carts_rail_hyper_curved.png",
 		"is_carts_rail_hyper_t.png", "is_carts_rail_hyper_crossing.png"

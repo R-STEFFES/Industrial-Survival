@@ -1,11 +1,11 @@
 -- =======================================================================
--- QUARRY (MINENBOHRER) - Mit Vorschau, 4 Upgrades (Unstapelbar) & Freiräumung
+-- QUARRY (MINING DRILL) - With Preview, 4 Upgrades (Unstackable) & Clearing
 -- =======================================================================
 
--- Globaler Speicher für aktive Entitäten (verhindert doppeltes Spawnen)
+-- Global storage for active entities (prevents duplicate spawning)
 is_machines.quarry_entities = is_machines.quarry_entities or {}
 
--- Hilfsfunktion: Berechnet die exakten Min/Max Abmessungen basierend auf Blickrichtung
+-- Helper function: Calculates exact min/max dimensions based on facing direction
 local function calculate_dimensions(pos, meta)
     local node = minetest.get_node(pos)
     local dir = minetest.facedir_to_dir(node.param2)
@@ -44,7 +44,7 @@ local function calculate_dimensions(pos, meta)
     return min_x, max_x, min_y, max_y, min_z, max_z
 end
 
--- Hilfsfunktion: Löscht alle platzierten Gerüstblöcke und alle Gantry-Entitäten
+-- Helper function: Clears all placed frame nodes and gantry entities
 local function clear_quarry_frames(pos, meta)
     local queue_str = meta:get_string("frame_queue")
     if queue_str and queue_str ~= "" then
@@ -58,7 +58,7 @@ local function clear_quarry_frames(pos, meta)
         end
     end
 
-    -- Zuerst über die globale Tabelle löschen
+    -- First delete via global table
     local pos_hash = minetest.hash_node_position(pos)
     if is_machines.quarry_entities[pos_hash] then
         local refs = is_machines.quarry_entities[pos_hash]
@@ -68,13 +68,13 @@ local function clear_quarry_frames(pos, meta)
         is_machines.quarry_entities[pos_hash] = nil
     end
 
-    -- Dynamischen Sicherheitsradius für Fallback-Bereinigung berechnen
+    -- Calculate dynamic safety radius for fallback cleanup
     local size_x = meta:get_int("size_x") or 5
     local size_z = meta:get_int("size_z") or 5
     local depth = meta:get_int("depth") or 20
     local search_radius = math.max(30, size_x + size_z + depth + 15)
 
-    -- Alle verbliebenen Gantry/Bohrkopf-Entitäten im Umkreis entfernen
+    -- Remove any remaining gantry/drillhead entities within radius
     for _, obj in ipairs(minetest.get_objects_inside_radius(pos, search_radius)) do
         local ent = obj:get_luaentity()
         if ent and ent.quarry_pos and vector.equals(ent.quarry_pos, pos) then
@@ -87,7 +87,7 @@ local function clear_quarry_frames(pos, meta)
     end
 end
 
--- Formspec-Aktualisierung
+-- Formspec update
 function is_machines.update_quarry_formspec(pos)
     local meta = minetest.get_meta(pos)
     local energy = meta:get_int("energy")
@@ -99,7 +99,7 @@ function is_machines.update_quarry_formspec(pos)
     local limit_depth = meta:get_string("limit_depth")
     local preview = meta:get_string("preview_enabled")
 
-    -- Aktuelles Range-Limit basierend auf den 4 Slots berechnen
+    -- Calculate current range limit based on the 4 slots
     local inv = meta:get_inventory()
     local range_cards = 0
     if inv then
@@ -112,60 +112,60 @@ function is_machines.update_quarry_formspec(pos)
     end
     local max_allowed_size = 16 * math.pow(2, range_cards)
 
-    -- Status-Text übersetzen
-    local status_msg = "Bereit."
-    if status == "building" then status_msg = "Räume & Baue Gerüst..."
-    elseif status == "building_full" then status_msg = "Gerüstbau blockiert: VOLL!"
-    elseif status == "clearing" then status_msg = "Räume Innenraum frei..."
-    elseif status == "clearing_full" then status_msg = "Innenraum blockiert: VOLL!"
-    elseif status == "digging" then status_msg = "Gräbt..."
-    elseif status == "full" then status_msg = "Inventar VOLL! (Warte...)"
-    elseif status == "paused" then status_msg = "Pausiert."
-    elseif status == "completed" then status_msg = "Abgesteckt/Fertig."
+    -- Translate status text
+    local status_msg = "Ready."
+    if status == "building" then status_msg = "Clearing & Building Frame..."
+    elseif status == "building_full" then status_msg = "Framing blocked: FULL!"
+    elseif status == "clearing" then status_msg = "Clearing Interior..."
+    elseif status == "clearing_full" then status_msg = "Interior blocked: FULL!"
+    elseif status == "digging" then status_msg = "Mining..."
+    elseif status == "full" then status_msg = "Inventory FULL! (Waiting...)"
+    elseif status == "paused" then status_msg = "Paused."
+    elseif status == "completed" then status_msg = "Complete."
     end
 
     local formspec = "size[8,12.5]" ..
-        "label[0.5,0.5;--- QUARRY (MINENBOHRER) ---]" ..
+        "label[0.5,0.5;--- QUARRY ---]" ..
 
-        -- Einstellungen
-        "field[0.5,1.5;1.5,1;size_x;Breite (X);" .. size_x .. "]" ..
-        "field[2.3,1.5;1.5,1;size_z;Länge (Z);" .. size_z .. "]"
+        -- Settings
+        "field[0.5,1.5;1.5,1;size_x;Width (X);" .. size_x .. "]" ..
+        "field[2.3,1.5;1.5,1;size_z;Length (Z);" .. size_z .. "]"
 
     if limit_depth == "true" then
-        formspec = formspec .. "field[4.1,1.5;1.5,1;depth;Tiefe (Y);" .. depth .. "]"
+        formspec = formspec .. "field[4.1,1.5;1.5,1;depth;Depth (Y);" .. depth .. "]"
     else
-        formspec = formspec .. "field[4.1,1.5;1.5,1;depth;Tiefe (Y);Unendlich]"
+        formspec = formspec .. "field[4.1,1.5;1.5,1;depth;Depth (Y);Infinite]"
     end
 
-    -- Dynamische Buttons
+    -- Dynamic buttons
     if status == "idle" or status == "completed" then
         formspec = formspec .. "button[6.0,1.2;1.5,0.8;start;Start]"
-        local preview_lbl = (preview == "true") and "Vorschau: AN" or "Vorschau: AUS"
+        local preview_lbl = (preview == "true") and "Preview: ON" or "Preview: OFF"
         formspec = formspec .. "button[6.0,2.1;1.5,0.6;toggle_preview;" .. preview_lbl .. "]"
     elseif status == "paused" then
-        formspec = formspec .. "button[6.0,1.2;1.5,0.6;resume;Fortsetzen]"
-        formspec = formspec .. "button[6.0,2.0;1.5,0.6;stop;Stopp (Abbruch)]"
+        formspec = formspec .. "button[6.0,1.2;1.5,0.6;resume;Resume]"
+        formspec = formspec .. "button[6.0,2.0;1.5,0.6;stop;Stop (Abort)]"
     else
         formspec = formspec .. "button[6.0,1.2;1.5,0.6;pause;Pause]"
-        formspec = formspec .. "button[6.0,2.0;1.5,0.6;stop;Stopp (Abbruch)]"
+        formspec = formspec .. "button[6.0,2.0;1.5,0.6;stop;Stop (Abort)]"
     end
 
-    local limit_btn_label = (limit_depth == "true") and "Limit: AN" or "Limit: AUS"
+    local limit_btn_label = (limit_depth == "true") and "Limit: ON" or "Limit: OFF"
     formspec = formspec .. "button[4.1,2.3;1.5,0.6;toggle_depth;" .. limit_btn_label .. "]"
 
     formspec = formspec ..
-        "label[0.5,2.7;Status: " .. status_msg .. " (Max. Größe: " .. max_allowed_size .. "x" .. max_allowed_size .. ")]" ..
-        "label[0.5,3.2;Energie: " .. energy .. " / " .. max_energy .. " EU]" ..
+        "label[0.5,2.7;Status: " .. status_msg .. " (Max Size: " .. max_allowed_size .. "x" .. max_allowed_size .. ")]" ..
+        "label[0.5,3.2;Energy: " .. energy .. " / " .. max_energy .. " EU]" ..
 
         -- 4 Upgrade Slots
-        "label[0.5,3.8;Erweiterungen (4 Slots max.):]" ..
+        "label[0.5,3.8;Upgrades (4 slots max):]" ..
         "list[context;upgrades;0.5,4.3;4,1;]" ..
 
-        -- Ausgangs-Inventar
-        "label[2.0,5.6;Geförderte Ressourcen:]" ..
+        -- Output Inventory
+        "label[2.0,5.6;Extracted Resources:]" ..
         "list[context;dst;2,6.1;4,2;]" ..
 
-        -- Spieler-Inventar
+        -- Player Inventory
         "list[current_player;main;0,8.3;8,4;]" ..
         "listring[current_player;main]" ..
         "listring[context;dst]" ..
@@ -176,7 +176,7 @@ function is_machines.update_quarry_formspec(pos)
 end
 
 local quarry_def = {
-    description = "Quarry (Minenbohrer)",
+    description = "Quarry",
     paramtype2 = "facedir",
     groups = {cracky = 2, technic_machine = 1, machine_item = 1},
     is_energy_consumer = true,
@@ -335,7 +335,7 @@ local quarry_def = {
             local f_min_z = min_z - 1
             local f_max_z = max_z + 1
 
-            -- Unterer Ring
+            -- Bottom ring
             for x = f_min_x, f_max_x do
                 table.insert(frame_positions, {x=x, y=pos.y, z=f_min_z})
                 table.insert(frame_positions, {x=x, y=pos.y, z=f_max_z})
@@ -345,7 +345,7 @@ local quarry_def = {
                 table.insert(frame_positions, {x=f_max_x, y=pos.y, z=z})
             end
 
-            -- Oberer Ring
+            -- Top ring
             for x = f_min_x, f_max_x do
                 table.insert(frame_positions, {x=x, y=pos.y + 3, z=f_min_z})
                 table.insert(frame_positions, {x=x, y=pos.y + 3, z=f_max_z})
@@ -355,7 +355,7 @@ local quarry_def = {
                 table.insert(frame_positions, {x=f_max_x, y=pos.y + 3, z=z})
             end
 
-            -- Ecksäulen
+            -- Corner pillars
             for y = pos.y + 1, pos.y + 2 do
                 table.insert(frame_positions, {x=f_min_x, y=y, z=f_min_z})
                 table.insert(frame_positions, {x=f_max_x, y=y, z=f_min_z})
@@ -366,7 +366,7 @@ local quarry_def = {
             meta:set_string("frame_queue", minetest.serialize(frame_positions))
             meta:set_int("frame_index", 1)
 
-            -- Initialwerte Abbau
+            -- Initial mining values
             meta:set_int("cur_x", min_x)
             meta:set_int("cur_y", pos.y - 1)
             meta:set_int("cur_z", min_z)
@@ -393,7 +393,7 @@ local quarry_def = {
         local node = minetest.get_node(pos)
         local preview = meta:get_string("preview_enabled") == "true"
 
-        -- Vorschau-Modus (Grüne Punkte lückenlos)
+        -- Preview mode (Seamless green dots)
         if status == "idle" or status == "completed" then
             if preview then
                 local min_x, max_x, _, _, min_z, max_z = calculate_dimensions(pos, meta)
@@ -439,10 +439,10 @@ local quarry_def = {
             end
         end
 
-        -- Arbeits-Modus
+        -- Work mode
         if status ~= "paused" then
 
-            -- Blockaden vorab prüfen
+            -- Check blockages beforehand
             if status == "building_full" then
                 local frame_queue = minetest.deserialize(meta:get_string("frame_queue"))
                 local idx = meta:get_int("frame_index")
@@ -483,7 +483,7 @@ local quarry_def = {
                 if space_found then status = "digging"; meta:set_string("status", "digging") end
             end
 
-            -- Loop-Abarbeitung mit Geschwindigkeitskarten (1 bis 4)
+            -- Loop processing with speed cards (1 to 4)
             if status == "building" or status == "clearing" or status == "digging" then
                 local speed_boost = 0
                 local energy_boost = 0
@@ -517,7 +517,7 @@ local quarry_def = {
                     if status ~= "building" and status ~= "clearing" and status ~= "digging" then break end
                     if energy < current_usage then break end
 
-                    -- PHASE 1: Gerüstbau
+                    -- PHASE 1: Frame building
                     if status == "building" then
                         local frame_queue = minetest.deserialize(meta:get_string("frame_queue"))
                         local idx = meta:get_int("frame_index")
@@ -555,7 +555,7 @@ local quarry_def = {
                                 meta:set_int("frame_index", idx + 1)
                             end
                         else
-                            -- Wechsel in NEUE Phase: Freiräumung des Volumens
+                            -- Switch to NEW phase: Clearing volume
                             status = "clearing"
                             meta:set_string("status", "clearing")
                             meta:set_int("clear_x", meta:get_int("min_x"))
@@ -563,7 +563,7 @@ local quarry_def = {
                             meta:set_int("clear_z", meta:get_int("min_z"))
                         end
 
-                    -- PHASE 2: Volumen innerhalb des Rahmens komplett leeren
+                    -- PHASE 2: Completely empty volume within the frame
                     elseif status == "clearing" then
                         local cx = meta:get_int("clear_x")
                         local cy = meta:get_int("clear_y")
@@ -622,7 +622,7 @@ local quarry_def = {
                         meta:set_int("clear_y", cy)
                         meta:set_int("clear_z", cz)
 
-                    -- PHASE 3: Normales Bohren (Nach unten)
+                    -- PHASE 3: Normal mining (Downward)
                     elseif status == "digging" then
                         local cur_x = meta:get_int("cur_x")
                         local cur_y = meta:get_int("cur_y")
@@ -699,7 +699,7 @@ local quarry_def = {
             end
         end
 
-        -- Spawnen und Tracking der Entitäten über globalen RAM-Speicher & dynamischen Suchradius
+        -- Spawning and tracking entities via global RAM storage & dynamic search radius
         if status == "clearing" or status == "clearing_full" or status == "digging" or status == "full" or status == "paused" then
             local pos_hash = minetest.hash_node_position(pos)
             is_machines.quarry_entities[pos_hash] = is_machines.quarry_entities[pos_hash] or {}
@@ -709,12 +709,12 @@ local quarry_def = {
             local carrier_obj = refs.carrier
             local pipe_obj = refs.pipe
 
-            -- Validierung der gemerkten Objekte (Prüfung auf Gültigkeit)
+            -- Validation of remembered objects (validity check)
             if gantry_x_obj and not gantry_x_obj:get_pos() then gantry_x_obj = nil; refs.gantry_x = nil end
             if carrier_obj and not carrier_obj:get_pos() then carrier_obj = nil; refs.carrier = nil end
             if pipe_obj and not pipe_obj:get_pos() then pipe_obj = nil; refs.pipe = nil end
 
-            -- Fallback: Falls RAM-Speicher leer ist (z.B. Serverneustart), im dynamischen Echtzeit-Radius suchen
+            -- Fallback: If RAM storage is empty (e.g., server restart), search in dynamic real-time radius
             if not gantry_x_obj or not carrier_obj or not pipe_obj then
                 local size_x = meta:get_int("size_x")
                 local size_z = meta:get_int("size_z")
@@ -735,7 +735,7 @@ local quarry_def = {
                 end
             end
 
-            -- Wirklich nur neu spawnen, wenn absolut nirgends auffindbar
+            -- Only respawn if absolutely nowhere to be found
             if not gantry_x_obj then
                 gantry_x_obj = minetest.add_entity({x=pos.x, y=pos.y+3, z=pos.z}, "is_machines:gantry_x")
                 if gantry_x_obj then
@@ -768,7 +768,7 @@ local quarry_def = {
         end
 
         meta:set_int("energy", energy)
-        meta:set_string("infotext", "Quarry: " .. status .. "\nEnergie: " .. energy .. " EU")
+        meta:set_string("infotext", "Quarry: " .. status .. "\nEnergy: " .. energy .. " EU")
         is_machines.update_quarry_formspec(pos)
 
         return true
@@ -776,7 +776,7 @@ local quarry_def = {
 }
 
 -- =======================================================================
--- GANTRY ENTITÄTEN: FLÜSSIGE BEWEGUNG UND SCHUTZ VOR GRAFIK-ARTEFAKTEN
+-- GANTRY ENTITIES: SMOOTH MOVEMENT AND PROTECTION AGAINST GRAPHIC ARTIFACTS
 -- =======================================================================
 
 local entity_base = {
@@ -791,7 +791,7 @@ local entity_base = {
     end,
 }
 
--- 1. X-Achsen Schiene (Gantry X)
+-- 1. X-Axis Rail (Gantry X)
 local gantry_x_def = table.copy(entity_base)
 gantry_x_def.initial_properties = {
     visual = "cube",
@@ -817,14 +817,14 @@ gantry_x_def.on_step = function(self, dtime)
     local target_z = (status == "clearing" or status == "clearing_full") and meta:get_int("clear_z") or meta:get_int("cur_z")
     local center_x = (min_x + max_x) / 2
 
-    -- SET PROPERTIES NUR EINMAL AUFRUFEN
+    -- SET PROPERTIES ONLY CALLED ONCE
     if not self.initialized_size then
         local size_x = (max_x - min_x) + 1
         self.object:set_properties({ visual_size = {x = size_x, y = 0.2, z = 0.2} })
         self.initialized_size = true
     end
 
-    -- Beim allerersten Initialisieren sofort teleportieren, um diagonales Fliegen zu verhindern
+    -- Teleport immediately upon initial load to prevent diagonal flying
     if not self.initialized_pos then
         self.object:set_pos({x = center_x, y = top_y, z = target_z})
         self.initialized_pos = true
@@ -845,7 +845,7 @@ gantry_x_def.on_step = function(self, dtime)
 end
 minetest.register_entity("is_machines:gantry_x", gantry_x_def)
 
--- 2. Laufkatze (Gantry Carrier)
+-- 2. Carrier (Gantry Carrier)
 local gantry_carrier_def = table.copy(entity_base)
 gantry_carrier_def.initial_properties = {
     visual = "cube",
@@ -877,7 +877,7 @@ gantry_carrier_def.on_step = function(self, dtime)
         target_z = meta:get_int("cur_z")
     end
 
-    -- Beim allerersten Initialisieren sofort teleportieren
+    -- Teleport immediately upon initial load
     if not self.initialized_pos then
         self.object:set_pos({x = target_x, y = top_y, z = target_z})
         self.initialized_pos = true
@@ -898,7 +898,7 @@ gantry_carrier_def.on_step = function(self, dtime)
 end
 minetest.register_entity("is_machines:gantry_carrier", gantry_carrier_def)
 
--- 3. Bohrstange (Drill Pipe)
+-- 3. Drill Pipe
 local drill_pipe_def = table.copy(entity_base)
 drill_pipe_def.initial_properties = {
     visual = "cube",
@@ -935,7 +935,7 @@ drill_pipe_def.on_step = function(self, dtime)
         self.last_height = height
     end
 
-    -- Beim allerersten Initialisieren sofort teleportieren
+    -- Teleport immediately upon initial load
     if not self.initialized_pos then
         self.object:set_pos({x = cur_x, y = top_y - (height / 2), z = cur_z})
         self.initialized_pos = true
@@ -957,11 +957,11 @@ end
 minetest.register_entity("is_machines:drill_pipe", drill_pipe_def)
 
 -- =======================================================================
--- REGISTRIERUNG RAHMEN-NODE & QUARRY NODES
+-- REGISTRATION OF FRAME NODE & QUARRY NODES
 -- =======================================================================
 
 minetest.register_node("is_machines:quarry_frame", {
-    description = "Quarry Gerüst",
+    description = "Quarry Frame",
     drawtype = "nodebox",
     tiles = {"stimachines_quarry_frame.png"},
     paramtype = "light", sunlight_propagates = true, light_source = 4,
@@ -999,19 +999,19 @@ q_active.light_source = 7
 minetest.register_node("is_machines:quarry_active", q_active)
 
 -- =======================================================================
--- CRAFTITEMS REGISTRIERUNG (UNSTAPELBAR: stack_max = 1)
+-- CRAFTITEMS REGISTRATION (UNSTACKABLE: stack_max = 1)
 -- =======================================================================
 
 for i = 1, 10 do
     minetest.register_craftitem("is_machines:upgrade_speed_" .. i, {
-        description = "Quarry Geschwindigkeits-Upgrade (Stufe " .. i .. ")\n+ " .. (i * 10) .. "% Tempo, + " .. (i * 20) .. "% Stromverbrauch",
+        description = "Quarry Speed Upgrade (Tier " .. i .. ")\n+ " .. (i * 10) .. "% Speed, + " .. (i * 20) .. "% Power Consumption",
         inventory_image = "stimachines_upgrade_speed.png^[colorize:#ff0000:" .. math.floor(i * 25.5),
         stack_max = 1,
     })
 end
 
 minetest.register_craftitem("is_machines:upgrade_range", {
-    description = "Quarry Reichweiten-Upgrade\nVerdoppelt die maximale Baugröße",
+    description = "Quarry Range Upgrade\nDoubles the maximum build size",
     inventory_image = "stimachines_upgrade_range.png^[colorize:#0000ff:150",
     stack_max = 1,
 })

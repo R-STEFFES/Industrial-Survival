@@ -1,24 +1,24 @@
 -- is_terrain/geology.lua
--- Geologische Gesteinsschichten
+-- Geological rock strata
 --
--- SCHICHTMODELL (von oben nach unten):
+-- STRATA MODEL (from top to bottom):
 --
---   y > 0      Lockersedimente: Torf, Lehm, Kies, Sand, Schluff, Ton
---   y 0..-30   Übergang Lockergestein → Festgestein, Lehmlinsen
---   y -20..-80  Obere Kalksteinbank (Sedimentgestein)
---   y -80..-200 Untere Kalksteinbank + erste Basalt-Intrusionen
---  y -80..-400 Granit-Körper beginnen (plutonisches Gestein)
---   y -200..-600 Basalt dominiert (ozeanische/vulkanische Kruste)
---   y < -400   Granit-Batholithen (tiefstes kontinentales Gestein)
+--   y > 0      Unconsolidated sediments: peat, loam, gravel, sand, silt, clay
+--   y 0..-30   Transition unconsolidated rock → bedrock, loam lenses
+--   y -20..-80 Upper limestone bed (sedimentary rock)
+--   y -80..-200 Lower limestone bed + initial basalt intrusions
+--   y -80..-400 Granite bodies begin (plutonic rock)
+--   y -200..-600 Basalt dominates (oceanic/volcanic crust)
+--   y < -400   Granite batholiths (deepest continental rock)
 --
--- REIHENFOLGE: Stratum zuerst, dann Blob.
--- Blob-Registrierungen überschreiben Stratum-Füllungen lokal.
+-- ORDER: Stratum first, then blob.
+-- Blob registrations locally override stratum fills.
 
 -------------------------------------------------------------------------------
--- STRATUM: KALKSTEIN-BÄNKE (horizontale Sedimentschichten)
+-- STRATUM: LIMESTONE BEDS (horizontal sedimentary layers)
 -------------------------------------------------------------------------------
 
--- Obere Kalksteinbank: y -20 bis -80, variiert per Noise
+-- Upper limestone bed: y -20 to -80, varies per noise
 minetest.register_ore({
     ore_type          = "stratum",
     ore               = "is_core:limestone",
@@ -36,7 +36,7 @@ minetest.register_ore({
     stratum_thickness = 14,
 })
 
--- Mittlere Kalksteinbank: y -100 bis -200
+-- Middle limestone bed: y -100 to -200
 minetest.register_ore({
     ore_type          = "stratum",
     ore               = "is_core:limestone",
@@ -54,7 +54,7 @@ minetest.register_ore({
     stratum_thickness = 20,
 })
 
--- Tiefe Kalksteinlinse: y -250 bis -350 (verkarstete Tiefzone)
+-- Deep limestone lens: y -250 to -350 (karstified deep zone)
 minetest.register_ore({
     ore_type          = "stratum",
     ore               = "is_core:limestone",
@@ -73,10 +73,10 @@ minetest.register_ore({
 })
 
 -------------------------------------------------------------------------------
--- BLOB: LOCKERSEDIMENTE (nahe Oberfläche, y +30 bis -80)
+-- BLOB: UNCONSOLIDATED SEDIMENTS (near surface, y +30 to -80)
 -------------------------------------------------------------------------------
 
--- Torf: Feuchtgebiete / Wälder, sehr oberflächennah
+-- Peat: Wetlands / forests, very near surface
 minetest.register_ore({
     ore_type        = "blob",
     ore             = "is_core:peat",
@@ -91,7 +91,7 @@ minetest.register_ore({
     biomes = {"st_swamp","st_deciduous_forest","st_taiga","st_rainforest"},
 })
 
--- Schotter (grob): Flusstal / Schotterfelder
+-- Gravel (coarse): River valley / scree fields
 minetest.register_ore({
     ore_type        = "blob",
     ore             = "is_core:gravel_coarse",
@@ -105,7 +105,7 @@ minetest.register_ore({
                        seed=3345, octaves=1, persist=0.0},
 })
 
--- Kies (fein): häufig in Sedimenten
+-- Gravel (fine): common in sediments
 minetest.register_ore({
     ore_type        = "blob",
     ore             = "is_core:gravel",
@@ -119,7 +119,7 @@ minetest.register_ore({
                        seed=766, octaves=1, persist=0.0},
 })
 
--- Sand-Linsen (Aquifer-Analoga)
+-- Sand lenses (aquifer analogues)
 minetest.register_ore({
     ore_type        = "blob",
     ore             = "is_core:sand",
@@ -133,7 +133,7 @@ minetest.register_ore({
                        seed=2316, octaves=1, persist=0.0},
 })
 
--- Silt/Schluff: feinkörnige Flussablagerungen
+-- Silt: fine-grained river deposits
 minetest.register_ore({
     ore_type        = "blob",
     ore             = "is_core:silt",
@@ -147,7 +147,7 @@ minetest.register_ore({
                        seed=4421, octaves=1, persist=0.0},
 })
 
--- Lehmsand-Gemisch: Übergangsböden
+-- Loamy sand mixture: transitional soils
 minetest.register_ore({
     ore_type        = "blob",
     ore             = "is_core:loamy_sand",
@@ -161,7 +161,7 @@ minetest.register_ore({
                        seed=17676, octaves=1, persist=0.0},
 })
 
--- Ton: reine Tonfraktion, nass und fein
+-- Clay: pure clay fraction, wet and fine
 minetest.register_ore({
     ore_type        = "blob",
     ore             = "is_core:clay",
@@ -176,10 +176,10 @@ minetest.register_ore({
 })
 
 -------------------------------------------------------------------------------
--- BLOB: LEHM-VARIANTEN (nach Eisenoxid-Gehalt und Klima, y -5 bis -80)
+-- BLOB: LOAM VARIANTS (by iron oxide content and climate, y -5 to -80)
 -------------------------------------------------------------------------------
 
--- Brauner Lehm: eisenreicher Lehm, allgemein häufig
+-- Brown loam: iron-rich loam, generally common
 minetest.register_ore({
     ore_type        = "blob",
     ore             = "is_core:loam_brown",
@@ -193,7 +193,7 @@ minetest.register_ore({
                        seed=8855, octaves=1, persist=0.0},
 })
 
--- Gelber Lehm: kalkhaltig, Löss (windabgelagert)
+-- Yellow loam: calcareous, loess (wind-deposited)
 minetest.register_ore({
     ore_type        = "blob",
     ore             = "is_core:loam_yellow",
@@ -207,7 +207,7 @@ minetest.register_ore({
                        seed=7742, octaves=1, persist=0.0},
 })
 
--- Roter Lehm: stark eisenoxidiert (Laterit), warme/tropische Klimate
+-- Red loam: heavily iron-oxidized (laterite), warm/tropical climates
 minetest.register_ore({
     ore_type        = "blob",
     ore             = "is_core:loam_red",
@@ -222,7 +222,7 @@ minetest.register_ore({
     biomes = {"st_savanna","st_desert","st_rainforest"},
 })
 
--- Grauer Lehm: reduziert, tonig, kalt (Gley-Böden)
+-- Grey loam: reduced, clayey, cold (gley soils)
 minetest.register_ore({
     ore_type        = "blob",
     ore             = "is_core:loam_grey",
@@ -237,10 +237,10 @@ minetest.register_ore({
 })
 
 -------------------------------------------------------------------------------
--- BLOB: BASALT-INTRUSIONEN (magmatische Gänge und Plutone)
+-- BLOB: BASALT INTRUSIONS (magmatic dikes and plutons)
 -------------------------------------------------------------------------------
 
--- Flache Basalt-Gänge (Dykes/Sills nahe vulkanischer Oberfläche)
+-- Shallow basalt dikes (dykes/sills near volcanic surface)
 minetest.register_ore({
     ore_type        = "blob",
     ore             = "is_core:basalt",
@@ -254,7 +254,7 @@ minetest.register_ore({
                        seed=9901, octaves=1, persist=0.0},
 })
 
--- Mittlere Basalt-Körper
+-- Medium basalt bodies
 minetest.register_ore({
     ore_type        = "blob",
     ore             = "is_core:basalt",
@@ -268,7 +268,7 @@ minetest.register_ore({
                        seed=9912, octaves=1, persist=0.0},
 })
 
--- Tiefe Basalt-Massen (ozeanische Kruste, sehr groß)
+-- Deep basalt masses (oceanic crust, very large)
 minetest.register_ore({
     ore_type        = "blob",
     ore             = "is_core:basalt",
@@ -283,10 +283,10 @@ minetest.register_ore({
 })
 
 -------------------------------------------------------------------------------
--- BLOB: GRANIT-KÖRPER (plutonisches Tiefengestein)
+-- BLOB: GRANITE BODIES (plutonic deep rock)
 -------------------------------------------------------------------------------
 
--- Mittlere Granit-Körper (Stocks, kleinere Plutone)
+-- Medium granite bodies (stocks, smaller plutons)
 minetest.register_ore({
     ore_type        = "blob",
     ore             = "is_core:granite",
@@ -300,7 +300,7 @@ minetest.register_ore({
                        seed=3301, octaves=1, persist=0.0},
 })
 
--- Tiefe Granit-Batholithen (dominierendes kontinentales Tiefengestein)
+-- Deep granite batholiths (dominant continental deep rock)
 minetest.register_ore({
     ore_type        = "blob",
     ore             = "is_core:granite",
@@ -314,4 +314,4 @@ minetest.register_ore({
                        seed=3302, octaves=1, persist=0.0},
 })
 
-minetest.log("action", "[is_terrain] Geologische Schichten registriert.")
+minetest.log("action", "[is_terrain] Geological strata registered.")

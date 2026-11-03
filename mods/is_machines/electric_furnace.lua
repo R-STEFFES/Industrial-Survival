@@ -1,5 +1,5 @@
 -- =======================================================================
--- 3. ELEKTRISCHER OFEN (Strom -> Items schmelzen) mit Active-State
+-- 3. ELECTRIC FURNACE (Power -> Smelt items) with Active State
 -- =======================================================================
 
 function is_machines.update_elecfurnace_formspec(pos)
@@ -10,12 +10,12 @@ function is_machines.update_elecfurnace_formspec(pos)
     local max_cook_time = meta:get_float("max_cook_time")
 
     local formspec = "size[8,9]" ..
-        "label[0.5,0.5;--- ELEKTRISCHER OFEN ---]" ..
-        "label[1.5,1.2;Eingabe]" ..
+        "label[0.5,0.5;--- ELECTRIC FURNACE ---]" ..
+        "label[1.5,1.2;Input]" ..
         "list[context;src;1.5,1.7;1,1;]" ..
-        "label[5.5,1.2;Ausgabe]" ..
+        "label[5.5,1.2;Output]" ..
         "list[context;dst;5.5,1.7;2,1;]" ..
-        "label[1.5,3.0;Energie: " .. energy .. " / " .. max_energy .. " EU]" ..
+        "label[1.5,3.0;Energy: " .. energy .. " / " .. max_energy .. " EU]" ..
         "box[3.0,2.0;2,0.3;#333333]"
 
     if cook_time > 0 and max_cook_time > 0 then
@@ -33,10 +33,10 @@ function is_machines.update_elecfurnace_formspec(pos)
 end
 
 local furnace_def = {
-    description = "Elektrischer Ofen",
+    description = "Electric Furnace",
     paramtype2 = "facedir",
     groups = {cracky = 2, technic_machine = 1, machine_item = 1},
-    is_energy_consumer = true, -- Direktes Flag für das Kabel
+    is_energy_consumer = true, -- Direct flag for the cable
 
     on_construct = function(pos)
         local meta = minetest.get_meta(pos)
@@ -49,7 +49,7 @@ local furnace_def = {
         meta:set_int("energy_usage", 40)
         meta:set_float("cook_time", 0.0)
         meta:set_float("max_cook_time", 0.0)
-        meta:set_string("infotext", "E-Ofen: Bereit.")
+        meta:set_string("infotext", "E-Furnace: Ready.")
 
         is_machines.update_elecfurnace_formspec(pos)
     end,
@@ -82,7 +82,7 @@ local furnace_def = {
                 cook_time = cook_time + 1.0
                 is_smelting = true
 
-                meta:set_string("infotext", "E-Ofen: Schmilzt... (" .. energy .. " EU)")
+                meta:set_string("infotext", "E-Furnace: Smelting... (" .. energy .. " EU)")
 
                 if cook_time >= max_cook_time then
                     if inv:room_for_item("dst", result.item) then
@@ -91,17 +91,17 @@ local furnace_def = {
                         inv:add_item("dst", result.item)
                         cook_time = 0.0
                     else
-                        meta:set_string("infotext", "E-Ofen: Ausgang voll!")
+                        meta:set_string("infotext", "E-Furnace: Output full!")
                         is_smelting = false
                     end
                 end
             else
-                meta:set_string("infotext", "E-Ofen: Zu wenig Energie! (" .. energy .. " EU)")
+                meta:set_string("infotext", "E-Furnace: Not enough energy! (" .. energy .. " EU)")
             end
         else
             cook_time = 0.0
             max_cook_time = 0.0
-            meta:set_string("infotext", "E-Ofen: Bereit.\nEnergie: " .. energy .. " EU")
+            meta:set_string("infotext", "E-Furnace: Ready.\nEnergy: " .. energy .. " EU")
         end
 
         if is_smelting then

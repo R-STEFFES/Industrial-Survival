@@ -1,38 +1,38 @@
 -- is_terrain/aliases.lua
--- Mapgen-Node-Aliases
--- Verknüpft die internen Mapgen-Namen mit is_core- und default-Nodes.
+-- Mapgen Node Aliases
+-- Links internal mapgen names to is_core and default nodes.
 
 -------------------------------------------------------------------------------
--- PFLICHT: Basis-Gestein des Mapgens
--- Der Mapgen füllt die Welt damit. is_core:stone ersetzt default:stone.
+-- MANDATORY: Base rock of the mapgen
+-- The mapgen fills the world with this. is_core:stone replaces default:stone.
 -------------------------------------------------------------------------------
 minetest.register_alias("mapgen_stone", "is_core:stone")
 
 -------------------------------------------------------------------------------
--- WASSER UND LAVA
--- Falls default vorhanden, werden dessen Nodes genutzt.
--- Sonst müsstest du eigene Wasser-Nodes in is_core anlegen.
+-- WATER AND LAVA
+-- If default is present, its nodes are used.
+-- Otherwise, you would need to create custom water nodes in is_core.
 -------------------------------------------------------------------------------
 if minetest.registered_nodes["default:water_source"] then
     minetest.register_alias("mapgen_water_source",       "default:water_source")
     minetest.register_alias("mapgen_river_water_source", "default:river_water_source")
     minetest.register_alias("mapgen_lava_source",        "default:lava_source")
 else
-    minetest.log("warning", "[is_terrain] default:water_source nicht gefunden! " ..
-        "Bitte mapgen_water_source manuell in aliases.lua setzen.")
+    minetest.log("warning", "[is_terrain] default:water_source not found! " ..
+        "Please set mapgen_water_source manually in aliases.lua.")
 end
 
 -------------------------------------------------------------------------------
--- OBERFLÄCHEN-MATERIALIEN FÜR DEN MAPGEN
--- Diese Aliases werden von Biomen und Dekorationen genutzt.
+-- SURFACE MATERIALS FOR THE MAPGEN
+-- These aliases are used by biomes and decorations.
 -------------------------------------------------------------------------------
 
--- Standardoberfläche → brauner Lehm (allgemeiner Boden)
+-- Standard surface → brown loam (general soil)
 minetest.register_alias("mapgen_dirt",            "is_core:loam_brown")
 
--- Gras-Boden → in is_terrain nutzen wir loam_brown als Basis;
--- Biome überschreiben die Oberfläche mit eigenen Nodes.
--- Falls default:dirt_with_grass existiert, bleibt es für Biom-Kompatibilität.
+-- Grass soil → in is_terrain we use loam_brown as a base;
+-- biomes override the surface with their own nodes.
+-- If default:dirt_with_grass exists, it remains for biome compatibility.
 if minetest.registered_nodes["default:dirt_with_grass"] then
     minetest.register_alias("mapgen_dirt_with_grass", "default:dirt_with_grass")
 end
@@ -40,10 +40,10 @@ end
 -- Sand
 minetest.register_alias("mapgen_sand", "is_core:sand")
 
--- Kies
+-- Gravel
 minetest.register_alias("mapgen_gravel", "is_core:gravel")
 
--- Schnee / Eis (falls default vorhanden)
+-- Snow / Ice (if default is present)
 if minetest.registered_nodes["default:snowblock"] then
     minetest.register_alias("mapgen_dirt_with_snow", "default:dirt_with_snow")
     minetest.register_alias("mapgen_snowblock",      "default:snowblock")
@@ -51,4 +51,4 @@ if minetest.registered_nodes["default:snowblock"] then
     minetest.register_alias("mapgen_ice",            "default:ice")
 end
 
-minetest.log("action", "[is_terrain] Aliases gesetzt.")
+minetest.log("action", "[is_terrain] Aliases set.")

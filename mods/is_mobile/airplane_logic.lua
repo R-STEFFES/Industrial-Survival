@@ -1,20 +1,20 @@
 -- ==========================================================================
--- is_mobile - Flugzeug Logik & Physik (airplane_logic.lua)
+-- is_mobile - Airplane Logic & Physics (airplane_logic.lua)
 -- ==========================================================================
 
--- Lokale Hilfsfunktion für die Formspec (Treibstoff & 16 Frachtslots)
+-- Local helper function for the formspec (fuel & 16 cargo slots)
 local function get_airplane_formspec(id, fuel, fuel_max)
     local inv_name = "is_mobile:airplane_" .. id
     local formspec = "size[9,11.5]" ..
-        "label[0.5,0.5;--- FLUGZEUG COCKPIT ---]" ..
-        "label[0.5,1.2;Treibstoff: " .. math.floor(fuel) .. " / " .. fuel_max .. " L]" ..
+        "label[0.5,0.5;--- AIRPLANE COCKPIT ---]" ..
+        "label[0.5,1.2;Fuel: " .. math.floor(fuel) .. " / " .. fuel_max .. " L]" ..
         "box[0.5,1.6;8,0.3;#333333]" ..
         "box[0.5,1.6;" .. ((fuel / fuel_max) * 8) .. ",0.3;#ffcc00]" ..
 
-        "label[0.5,2.2;Brennstoff (z.B. Kohle):]" ..
+        "label[0.5,2.2;Fuel (e.g., Coal):]" ..
         "list[detached:" .. inv_name .. ";fuel_slot;0.5,2.7;1,1;]" ..
 
-        "label[2.5,2.2;Frachtraum (16 Slots):]" ..
+        "label[2.5,2.2;Cargo Hold (16 Slots):]" ..
         "list[detached:" .. inv_name .. ";cargo;2.5,2.7;4,4;]" ..
 
         "list[current_player;main;0.5,7.2;8,4;]" ..
@@ -31,7 +31,7 @@ minetest.register_entity("is_mobile:airplane", {
     textures = {"is_mobile_flieger.png"},
     stepheight = 0.6,
 
-    -- Interne Zustände & Physik
+    -- Internal states & physics
     driver = nil,
     fuel = 0,
     max_fuel = 100,
@@ -43,7 +43,7 @@ minetest.register_entity("is_mobile:airplane", {
     id = nil,
     aux1_pressed = false,
 
-    -- Initialisierung beim Spawnen / Laden
+    -- Initialization on spawn / load
     on_activate = function(self, staticdata, dtime_s)
         self.object:set_armor_groups({fleshy = 100})
 
@@ -86,7 +86,7 @@ minetest.register_entity("is_mobile:airplane", {
         end
     end,
 
-    -- Daten permanent speichern beim Entladen des Chunks / Server-Stopp
+    -- Save data permanently on chunk unload / server stop
     get_staticdata = function(self)
         local cargo_items = {}
         local fuel_items = {}
@@ -109,7 +109,7 @@ minetest.register_entity("is_mobile:airplane", {
         })
     end,
 
-    -- Interaktion (Rechtsklick = Ein- und Aussteigen)
+    -- Interaction (Right-click = Enter and exit)
     on_rightclick = function(self, clicker)
         if not clicker or not clicker:is_player() then return end
         local name = clicker:get_player_name()
@@ -129,7 +129,7 @@ minetest.register_entity("is_mobile:airplane", {
         end
     end,
 
-    -- Kern-Logik (Flugphysik & Tastenabfrage)
+    -- Core logic (Flight physics & key polling)
     on_step = function(self, dtime)
         local pos = self.object:get_pos()
         local vel = self.object:get_velocity()
@@ -147,7 +147,7 @@ minetest.register_entity("is_mobile:airplane", {
         local ctrl = player:get_player_control()
         local rotation = self.object:get_rotation()
 
-        -- GUI öffnen mit der Taste 'E' (aux1)
+        -- Open GUI using the 'E' key (aux1)
         if ctrl.aux1 then
             if not self.aux1_pressed then
                 self.aux1_pressed = true
@@ -157,7 +157,7 @@ minetest.register_entity("is_mobile:airplane", {
             self.aux1_pressed = false
         end
 
-        -- Automatische Betankung aus dem Slot
+        -- Automatic refueling from the slot
         if self.fuel < self.max_fuel then
             local inv = minetest.get_inventory({type = "detached", name = "is_mobile:airplane_" .. self.id})
             if inv then
@@ -173,7 +173,7 @@ minetest.register_entity("is_mobile:airplane", {
             end
         end
 
-        -- 1. Triebwerk & Beschleunigung (W / S)
+        -- 1. Engine & Acceleration (W / S)
         if ctrl.up and self.fuel > 0 then
             self.current_speed = math.min(self.current_speed + (4.0 * dtime), 22)
             self.fuel = self.fuel - (0.5 * dtime)
@@ -185,26 +185,26 @@ minetest.register_entity("is_mobile:airplane", {
         end
 
         -- ==================================================================
-        -- KORREKTUR: minetest.clamp durch sauberes math.min/math.max ersetzt
+        -- CORRECTION: Replaced minetest.clamp with clean math.min/math.max
         -- ==================================================================
         if ctrl.left then
             rotation.y = rotation.y + (1.2 * dtime)
             self.roll = math.max(self.roll - 0.1, -0.5)
         elseif ctrl.right then
             rotation.y = rotation.y - (1.2 * dtime)
-            self.roll = math.min(self.roll + 0.1, 0.5) -- Hier gefixt!
+            self.roll = math.min(self.roll + 0.1, 0.5) -- Fixed here!
         else
             self.roll = self.roll * 0.9
         end
 
-        -- 3. Höhensteuerung (Jump / Sneak -> Pitch)
+        -- 3. Altitude control (Jump / Sneak -> Pitch)
         if ctrl.jump and self.current_speed > 12 then
             rotation.x = rotation.x + (0.8 * dtime)
         elseif ctrl.sneak then
             rotation.x = rotation.x - (1.0 * dtime)
         end
 
-        -- 4. Auftrieb & Stall-Logik
+        -- 4. Lift & Stall logic
         local lift = (self.current_speed / 12) * 9.81
         if self.current_speed < 10 then
             lift = lift * 0.2
@@ -213,7 +213,7 @@ minetest.register_entity("is_mobile:airplane", {
             self.is_stalled = false
         end
 
-        -- Vektor-Berechnung
+        -- Vector calculation
         local yaw = rotation.y
         local pitch = rotation.x
         local new_vel = {

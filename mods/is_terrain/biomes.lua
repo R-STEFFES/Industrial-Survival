@@ -1,16 +1,16 @@
 -- is_terrain/biomes.lua
--- Biom-Definitionen für is_terrain
--- Nutzt is_core-Materialien als Oberflächen- und Füllmaterial.
--- Nur für nicht-v6 Mapgen relevant.
+-- Biome definitions for is_terrain
+-- Uses is_core materials as surface and filler material.
+-- Only relevant for non-v6 mapgens.
 
 local mg_name = minetest.get_mapgen_setting("mg_name")
 if mg_name == "v6" then
-    minetest.log("action", "[is_terrain] v6-Mapgen: Biome werden übersprungen (v6 nutzt eigene Biome).")
+    minetest.log("action", "[is_terrain] v6 mapgen: Biomes skipped (v6 uses its own biomes).")
     return
 end
 
 -------------------------------------------------------------------------------
--- HILFSFUNKTION: Fallback auf default-Node falls vorhanden
+-- HELPER FUNCTION: Fallback to default node if available
 -------------------------------------------------------------------------------
 local function node_or_fallback(preferred, fallback)
     if minetest.registered_nodes[preferred] then
@@ -28,10 +28,10 @@ local drydirt = node_or_fallback("default:dry_dirt_with_dry_grass", "is_core:loa
 local dess    = node_or_fallback("default:desert_stone",      "is_core:stone")
 
 -------------------------------------------------------------------------------
--- GEMÄSSIGTE / FEUCHTE ZONEN
+-- TEMPERATE / HUMID ZONES
 -------------------------------------------------------------------------------
 
--- Grasland (Mitteleuropäisch standard)
+-- Grassland (Central European standard)
 minetest.register_biome({
     name           = "st_grassland",
     node_top       = grass,
@@ -45,7 +45,7 @@ minetest.register_biome({
     humidity_point = 50,
 })
 
--- Laubwald (Etwas feuchter und wärmer als Grasland)
+-- Deciduous forest (Slightly more humid and warmer than grassland)
 minetest.register_biome({
     name           = "st_deciduous_forest",
     node_top       = grass,
@@ -59,7 +59,7 @@ minetest.register_biome({
     humidity_point = 68,
 })
 
--- Sumpf / Bruchwald (Sehr feucht, tief gelegen)
+-- Swamp / Carr forest (Very humid, low-lying)
 minetest.register_biome({
     name           = "st_swamp",
     node_top       = "is_core:silt",
@@ -74,10 +74,10 @@ minetest.register_biome({
 })
 
 -------------------------------------------------------------------------------
--- KALTE / ARKTISCHE ZONEN
+-- COLD / ARCTIC ZONES
 -------------------------------------------------------------------------------
 
--- Taiga / Nadelwald (Kalt, mäßig feucht)
+-- Taiga / Coniferous forest (Cold, moderately humid)
 minetest.register_biome({
     name           = "st_taiga",
     node_top       = "default:dirt_with_coniferous_litter",
@@ -91,7 +91,7 @@ minetest.register_biome({
     humidity_point = 55,
 })
 
--- Verschneites Grasland
+-- Snowy grassland
 minetest.register_biome({
     name           = "st_snowy_grassland",
     node_top       = snow_d,
@@ -105,7 +105,7 @@ minetest.register_biome({
     humidity_point = 45,
 })
 
--- Tundra (Sehr kalt, trocken, Permafrost)
+-- Tundra (Very cold, dry, permafrost)
 minetest.register_biome({
     name           = "st_tundra",
     node_top       = "is_core:loam_grey",
@@ -119,7 +119,7 @@ minetest.register_biome({
     humidity_point = 25,
 })
 
--- Alpine Zone (Hochgebirge, nackter Fels und Geröll)
+-- Alpine zone (High mountains, bare rock and scree)
 minetest.register_biome({
     name           = "st_alpine",
     node_top       = "is_core:gravel",
@@ -134,10 +134,10 @@ minetest.register_biome({
 })
 
 -------------------------------------------------------------------------------
--- WARME / TROCKENE / TROPISCHE ZONEN
+-- WARM / DRY / TROPICAL ZONES
 -------------------------------------------------------------------------------
 
--- Savanne (Heiß, wechselfeucht, Laterit-Böden)
+-- Savanna (Hot, seasonally humid, laterite soils)
 minetest.register_biome({
     name           = "st_savanna",
     node_top       = drydirt,
@@ -151,7 +151,7 @@ minetest.register_biome({
     humidity_point = 35,
 })
 
--- Tropischer Regenwald (Sehr heiß, sehr feucht)
+-- Tropical rainforest (Very hot, very humid)
 minetest.register_biome({
     name           = "st_rainforest",
     node_top       = "default:dirt_with_rainforest_litter",
@@ -165,7 +165,7 @@ minetest.register_biome({
     humidity_point = 85,
 })
 
--- Sandwüste (Heiß, extrem trocken)
+-- Sand desert (Hot, extremely dry)
 minetest.register_biome({
     name           = "st_desert",
     node_top       = "is_core:sand",
@@ -179,7 +179,7 @@ minetest.register_biome({
     humidity_point = 10,
 })
 
--- Felswüste / Badlands (Heiß, trocken, nackter Ton/Kalkstein)
+-- Rocky desert / Badlands (Hot, dry, bare clay/limestone)
 minetest.register_biome({
     name           = "st_rocky_desert",
     node_top       = "is_core:loam_red",
@@ -194,10 +194,10 @@ minetest.register_biome({
 })
 
 -------------------------------------------------------------------------------
--- KÜSTEN / GEWÄSSER
+-- COASTS / BODIES OF WATER
 -------------------------------------------------------------------------------
 
--- Strand (Sand, Kies darunter, Stein darunter)
+-- Beach (Sand, gravel below, stone below)
 minetest.register_biome({
     name           = "st_beach",
     node_top       = "is_core:sand",
@@ -211,7 +211,7 @@ minetest.register_biome({
     humidity_point = 48,
 })
 
--- Schlickwatt (Silt/Schluff an Küste)
+-- Mudflat (Silt at the coast)
 minetest.register_biome({
     name           = "st_mudflat",
     node_top       = "is_core:silt",
@@ -225,7 +225,7 @@ minetest.register_biome({
     humidity_point = 70,
 })
 
--- Unterwasser / Ozean-Boden (Kies und Sand)
+-- Underwater / Ocean floor (Gravel and sand)
 minetest.register_biome({
     name           = "st_ocean",
     node_top       = "is_core:sand",
@@ -240,7 +240,7 @@ minetest.register_biome({
 })
 
 -------------------------------------------------------------------------------
--- EXPORT FÜR DEN CUSTOM MAPGEN
+-- EXPORT FOR THE CUSTOM MAPGEN
 -------------------------------------------------------------------------------
 is_terrain = is_terrain or {}
 is_terrain.biome_list = {
@@ -250,4 +250,4 @@ is_terrain.biome_list = {
     "st_mudflat", "st_ocean"
 }
 
-minetest.log("action", "[is_terrain] " .. tostring(#is_terrain.biome_list) .. " Biome erfolgreich für Engine und Mapgen bereitgestellt.")
+minetest.log("action", "[is_terrain] " .. tostring(#is_terrain.biome_list) .. " biomes successfully provided for engine and mapgen.")

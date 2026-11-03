@@ -1,11 +1,11 @@
 -- is_machines/recipes.lua
--- Rezepte für alle Maschinen unter Verwendung von is_core Materialien.
+-- Recipes for all machines using is_core materials.
 
 -------------------------------------------------------------------------------
--- 1. ENERGIE-ERZEUGUNG & SPEICHERUNG
+-- 1. ENERGY GENERATION & STORAGE
 -------------------------------------------------------------------------------
 
--- Kohle-Generator
+-- Coal Generator
 minetest.register_craft({
     output = "is_machines:generator",
     recipe = {
@@ -15,7 +15,7 @@ minetest.register_craft({
     }
 })
 
--- Akku (Batterie)
+-- Accumulator (Battery)
 minetest.register_craft({
     output = "is_machines:battery",
     recipe = {
@@ -25,7 +25,7 @@ minetest.register_craft({
     }
 })
 
--- Ladestation
+-- Charging Station
 minetest.register_craft({
     output = "is_machines:charging_station",
     recipe = {
@@ -36,10 +36,10 @@ minetest.register_craft({
 })
 
 -------------------------------------------------------------------------------
--- 2. VERARBEITUNGSMASCHINEN
+-- 2. PROCESSING MACHINES
 -------------------------------------------------------------------------------
 
--- Pulverizer (Erzverdoppler)
+-- Pulverizer (Ore Doubler)
 minetest.register_craft({
     output = "is_machines:pulverizer",
     recipe = {
@@ -49,7 +49,7 @@ minetest.register_craft({
     }
 })
 
--- Elektrischer Ofen
+-- Electric Furnace
 minetest.register_craft({
     output = "is_machines:electric_furnace",
     recipe = {
@@ -70,10 +70,10 @@ minetest.register_craft({
 })
 
 -------------------------------------------------------------------------------
--- 3. FLÜSSIGKEITEN & SPEZIALMASCHINEN
+-- 3. FLUIDS & SPECIAL MACHINES
 -------------------------------------------------------------------------------
 
--- Dampfpumpe
+-- Steam Pump
 minetest.register_craft({
     output = "is_machines:steam_pump",
     recipe = {
@@ -93,7 +93,7 @@ minetest.register_craft({
     }
 })
 
--- Goldwaschanlage
+-- Gold Washer
 minetest.register_craft({
     output = "is_machines:gold_washer",
     recipe = {
@@ -103,7 +103,7 @@ minetest.register_craft({
     }
 })
 
--- Fluid Filler (Abfüller)
+-- Fluid Filler
 minetest.register_craft({
     output = "is_machines:fluid_filler",
     recipe = {
@@ -113,7 +113,7 @@ minetest.register_craft({
     }
 })
 
--- Quary
+-- Quarry
 minetest.register_craft({
     output = "is_machines:quarry",
     recipe = {
@@ -123,7 +123,7 @@ minetest.register_craft({
     }
 })
 
--- Quary
+-- Range Upgrade
 minetest.register_craft({
     output = "is_machines:upgrade_range",
     recipe = {
@@ -132,4 +132,3 @@ minetest.register_craft({
         {"is_core:block_magnesium", "is_core:block_aluminum", "is_core:block_magnesium"},
     }
 })
-

@@ -1,16 +1,16 @@
 -- is_terrain/decorations.lua
--- Oberflächendekorationen
--- Felsbrocken, Gesteinsaufschlüsse, Rohstofflinsen an der Oberfläche.
--- Gibt der Welt geologische Oberflächendetails.
+-- Surface decorations
+-- Boulders, rock outcrops, surface mineral lenses.
+-- Gives the world geological surface details.
 
 local mg_name = minetest.get_mapgen_setting("mg_name")
 if mg_name == "v6" then
-    minetest.log("action", "[is_terrain] v6-Mapgen: Biom-Dekorationen übersprungen.")
+    minetest.log("action", "[is_terrain] v6 mapgen: Biome decorations skipped.")
     return
 end
 
 -------------------------------------------------------------------------------
--- HILFSFUNKTION: Einzelnen Felsbrocken registrieren
+-- HELPER FUNCTION: Register a single boulder
 -------------------------------------------------------------------------------
 local function register_boulder(node, place_on, biomes, fill_ratio, y_max, y_min, seed_offset)
     minetest.register_decoration({
@@ -34,8 +34,8 @@ local function register_boulder(node, place_on, biomes, fill_ratio, y_max, y_min
 end
 
 -------------------------------------------------------------------------------
--- KALKSTEIN-AUFSCHLÜSSE
--- Typisch in Tälern, Hügeln, wo Sedimentgestein erodiert ist.
+-- LIMESTONE OUTCROPS
+-- Typical in valleys, hills, where sedimentary rock has eroded.
 -------------------------------------------------------------------------------
 register_boulder(
     "is_core:limestone",
@@ -45,8 +45,8 @@ register_boulder(
 )
 
 -------------------------------------------------------------------------------
--- GRANIT-AUFSCHLÜSSE
--- Typisch im Hochgebirge / erodierten Schildgebieten.
+-- GRANITE OUTCROPS
+-- Typical in high mountains / eroded shield areas.
 -------------------------------------------------------------------------------
 register_boulder(
     "is_core:granite",
@@ -55,7 +55,7 @@ register_boulder(
     nil, 31000, 60, 200
 )
 
--- Einzelne Granitbrocken auch im Tiefland (Findlinge / glazial)
+-- Individual granite boulders also in lowlands (erratics / glacial)
 register_boulder(
     "is_core:granite",
     {"default:dirt_with_grass","is_core:loam_brown","is_core:gravel"},
@@ -64,8 +64,8 @@ register_boulder(
 )
 
 -------------------------------------------------------------------------------
--- BASALT-AUFSCHLÜSSE
--- Typisch in Vulkangebieten, auf Lavafeldern.
+-- BASALT OUTCROPS
+-- Typical in volcanic areas, on lava fields.
 -------------------------------------------------------------------------------
 register_boulder(
     "is_core:basalt",
@@ -75,8 +75,8 @@ register_boulder(
 )
 
 -------------------------------------------------------------------------------
--- SCHOTTER-FELDER
--- Ausgedehnte Schotter-Dekorationen in Flussnähe / Gebirgsvorland.
+-- SCREE FIELDS
+-- Extensive gravel decorations near rivers / mountain foothills.
 -------------------------------------------------------------------------------
 minetest.register_decoration({
     deco_type  = "simple",
@@ -90,7 +90,7 @@ minetest.register_decoration({
 })
 
 -------------------------------------------------------------------------------
--- KIESBÄNKE (im Flussbett / Strand)
+-- GRAVEL BARS (in riverbeds / beaches)
 -------------------------------------------------------------------------------
 minetest.register_decoration({
     deco_type  = "simple",
@@ -104,7 +104,7 @@ minetest.register_decoration({
 })
 
 -------------------------------------------------------------------------------
--- TORF-LINSEN AN DER OBERFLÄCHE (Mooraugen)
+-- PEAT LENSES ON THE SURFACE (Fen eyes)
 -------------------------------------------------------------------------------
 minetest.register_decoration({
     deco_type  = "simple",
@@ -127,7 +127,7 @@ minetest.register_decoration({
 })
 
 -------------------------------------------------------------------------------
--- TON-LINSEN AN SEENUFERN / FLACHKÜSTEN
+-- CLAY LENSES ON LAKE SHORES / SHALLOW COASTS
 -------------------------------------------------------------------------------
 minetest.register_decoration({
     deco_type  = "simple",
@@ -143,8 +143,8 @@ minetest.register_decoration({
 })
 
 -------------------------------------------------------------------------------
--- GERÖLL-STREUUNG im Hochgebirge (Alpine Zone)
--- Kleine Steinblöcke auf Granitoberfläche
+-- SCREE SCATTER in high mountains (Alpine zone)
+-- Small stone blocks on granite surface
 -------------------------------------------------------------------------------
 minetest.register_decoration({
     deco_type  = "simple",
@@ -161,4 +161,4 @@ minetest.register_decoration({
     },
 })
 
-minetest.log("action", "[is_terrain] Dekorationen registriert.")
+minetest.log("action", "[is_terrain] Decorations registered.")

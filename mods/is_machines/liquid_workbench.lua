@@ -1,5 +1,5 @@
 -- =======================================================================
--- Industrial Survival MACHINES - LIQUID WORKBENCH (CRAFTING MIT FLÜSSIGKEIT & STROM)
+-- Industrial Survival MACHINES - LIQUID WORKBENCH (CRAFTING WITH FLUID & POWER)
 -- =======================================================================
 
 local function update_lwb_formspec(pos)
@@ -9,35 +9,35 @@ local function update_lwb_formspec(pos)
     local energy = meta:get_int("energy")
     local energy_max = 8000
 
-    -- Symmetrisches und sauberes GUI
+    -- Symmetrical and clean GUI
     local formspec = "size[9,10]" ..
         "label[0.5,0.3;--- LIQUID WORKBENCH ---]" ..
 
-        -- Flüssigkeits-Tank (Blau)
-        "label[0.5,1.0;Wasser:]" ..
+        -- Fluid Tank (Blue)
+        "label[0.5,1.0;Water:]" ..
         "label[0.5,1.4;" .. tank .. " / " .. tank_max .. " mb]" ..
         "box[0.5,1.8;0.6,3.0;#333333]" ..
         (tank > 0 and "box[0.5," .. (1.8 + (3.0 - (tank / tank_max * 3))) .. ";0.6," .. (tank / tank_max * 3) .. ";#00d4ff]" or "") ..
 
-        -- Energie-Akku (Gelb)
-        "label[1.8,1.0;Energie:]" ..
+        -- Energy Battery (Yellow)
+        "label[1.8,1.0;Energy:]" ..
         "label[1.8,1.4;" .. energy .. " / " .. energy_max .. " EU]" ..
         "box[1.8,1.8;0.6,3.0;#333333]" ..
         (energy > 0 and "box[1.8," .. (1.8 + (3.0 - (energy / energy_max * 3))) .. ";0.6," .. (energy / energy_max * 3) .. ";#ffff00]" or "") ..
 
         -- 3x3 Crafting Grid
-        "label[3.2,1.4;Rezept Grid:]" ..
+        "label[3.2,1.4;Recipe Grid:]" ..
         "list[context;recipe;3.2,1.8;3,3;]" ..
 
-        -- Pfeil-Indikator
+        -- Arrow Indicator
         "image[6.2,2.8;1,1;gui_furnace_arrow_bg.png^[transformR270]" ..
 
         -- Output Slot
-        "label[7.5,2.4;Ausgabe:]" ..
+        "label[7.5,2.4;Output:]" ..
         "list[context;output;7.5,2.8;1,1;]" ..
 
-        -- Spieler-Inventar
-        "label[0.5,5.6;Inventar:]" ..
+        -- Player Inventory
+        "label[0.5,5.6;Inventory:]" ..
         "list[current_player;main;0.5,6.0;8,4;]" ..
         "listring[current_player;main]" ..
         "listring[context;recipe]" ..
@@ -74,7 +74,7 @@ minetest.register_node("is_machines:liquid_workbench", {
         meta:set_int("energy", 0)
         meta:set_int("max_energy", 8000)
 
-        -- Alle Richtungen fest auf Fluid Input (3), damit Leitungen immer andocken
+        -- All directions fixed to Fluid Input (3) so pipes always dock
         meta:set_int("side_top", 3)
         meta:set_int("side_bottom", 3)
         meta:set_int("side_front", 3)
@@ -85,7 +85,7 @@ minetest.register_node("is_machines:liquid_workbench", {
         update_lwb_formspec(pos)
     end,
 
-    -- Callbacks für Itemducts (Eingang/Ausgang)
+    -- Callbacks for itemducts (input/output)
     allow_metadata_inventory_put = function(pos, listname, index, stack, player)
         if listname == "recipe" then return stack:get_count() end
         return 0
@@ -96,7 +96,7 @@ minetest.register_node("is_machines:liquid_workbench", {
         return 0
     end,
 
-    -- FIX: Kommas am Zeilenende hinzugefügt, um Tabellensyntax zu korrigieren
+    -- FIX: Added commas at the end of lines to correct table syntax
     on_metadata_inventory_move = function(pos) minetest.get_node_timer(pos):start(0.2) end,
     on_metadata_inventory_put = function(pos) minetest.get_node_timer(pos):start(0.2) end,
     on_metadata_inventory_take = function(pos) minetest.get_node_timer(pos):start(0.2) end,
@@ -108,7 +108,7 @@ minetest.register_node("is_machines:liquid_workbench", {
         local energy = meta:get_int("energy")
         local recipe = inv:get_list("recipe")
 
-        -- Crafting Logik
+        -- Crafting logic
         if recipe[1] and recipe[1]:get_name() == "default:steel_ingot" then
             if tank >= 1000 and energy >= 200 then
                 if inv:room_for_item("output", "default:obsidian_shard") then

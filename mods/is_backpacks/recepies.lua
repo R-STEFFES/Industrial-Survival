@@ -1,7 +1,5 @@
 -- is_backpacks: recepies.lua
 
--- is_backpacks: recepies.lua
-
 local colors = {
 	"white", "grey", "black", "red", "yellow", "green", "cyan",
 	"blue", "magenta", "orange", "violet", "brown", "pink",

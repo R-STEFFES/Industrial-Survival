@@ -1,17 +1,17 @@
 -- is_terrain/mapgen_custom.lua
--- Benutzerdefinierter Terrain-Generator für den Singlenode-Mapgen.
--- Synchronisiert sich exakt mit den Biomen aus biomes.lua (is_terrain)
--- und patcht die Engine, damit HUD-Mods korrekte Biome anzeigen!
+-- Custom terrain generator for the singlenode mapgen.
+-- Synchronizes precisely with the biomes from biomes.lua (is_terrain)
+-- and patches the engine so HUD mods display correct biomes!
 
 local mg_name = minetest.get_mapgen_setting("mg_name")
 if mg_name ~= "singlenode" then
     return
 end
 
-minetest.log("action", "[is_terrain] Singlenode erkannt – Custom Terrain Generator wird aktiviert.")
+minetest.log("action", "[is_terrain] Singlenode detected – activating Custom Terrain Generator.")
 
 -------------------------------------------------------------------------------
--- DYNAMISCHE NODE-REFERENZEN & BIOM-CACHE
+-- DYNAMIC NODE REFERENCES & BIOME CACHE
 -------------------------------------------------------------------------------
 local function get_node_id(nodename, fallback)
     if nodename and minetest.registered_nodes[nodename] then
@@ -89,10 +89,10 @@ if #cached_biomes == 0 then
     end
 end
 
-minetest.log("action", "[is_terrain] " .. #cached_biomes .. " is_terrain-Biome erfolgreich in Custom Mapgen geladen.")
+minetest.log("action", "[is_terrain] " .. #cached_biomes .. " is_terrain biomes successfully loaded into custom mapgen.")
 
 -------------------------------------------------------------------------------
--- NOISE-PARAMETER
+-- NOISE PARAMETERS
 -------------------------------------------------------------------------------
 local NP_TERRAIN_BASE = {
     offset     = 18,
@@ -134,7 +134,7 @@ local NP_TEMPERATURE = {
     persist    = 0.55,
 }
 
--- MINECRAFT TUNNEL-CAVES (Eng, schmal, verwinkelt)
+-- MINECRAFT TUNNEL CAVES (Narrow, winding)
 local NP_CAVES_A = {
     offset     = 0,
     scale      = 1,
@@ -157,7 +157,7 @@ local NP_CAVES_B = {
     flags      = "defaults",
 }
 
--- NETHER-HÖHLEN AB -1000 (Riesige Hallenstrukturen)
+-- NETHER CAVES BELOW -1000 (Huge hall structures)
 local NP_GIANT_CAVES = {
     offset     = 0,
     scale      = 1,
@@ -170,7 +170,7 @@ local NP_GIANT_CAVES = {
 }
 
 -------------------------------------------------------------------------------
--- VORONOI BIOM-FINDER
+-- VORONOI BIOME FINDER
 -------------------------------------------------------------------------------
 local function get_biome(heat, humidity, y)
     local best_biome = nil
@@ -193,7 +193,7 @@ local function get_biome(heat, humidity, y)
 end
 
 -------------------------------------------------------------------------------
--- ENGINE MONKEY-PATCH (HUD-Biom-Fix)
+-- ENGINE MONKEY-PATCH (HUD Biome Fix)
 -------------------------------------------------------------------------------
 local original_get_biome_data = minetest.get_biome_data
 local perlin_base, perlin_detail, perlin_hum, perlin_temp
@@ -241,7 +241,7 @@ function minetest.get_biome_data(pos)
 end
 
 -------------------------------------------------------------------------------
--- MAPGEN-CALLBACK
+-- MAPGEN CALLBACK
 -------------------------------------------------------------------------------
 local nm_base, nm_detail, nm_hum, nm_temp, nm_caves_a, nm_caves_b, nm_giant
 local last_sx, last_sz, last_sy = 0, 0, 0
@@ -342,7 +342,7 @@ minetest.register_on_generated(function(minp, maxp, seed)
                     end
 
                     -----------------------------------------------------------
-                    -- 3D-TUNNEL & RIESEN-HÖHLEN LOGIK
+                    -- 3D TUNNEL & GIANT CAVES LOGIC
                     -----------------------------------------------------------
                     local is_cave = false
                     local is_lava_lake = false
@@ -351,23 +351,23 @@ minetest.register_on_generated(function(minp, maxp, seed)
                         local yi = y - minp.y
                         local ni3d = zi * sx * sy + yi * sx + xi + 1
 
-                        -- 1. RIESEN-HÖHLEN GENERIERUNG (Ab Y -1000 im Nether-Style)
+                        -- 1. GIANT CAVES GENERATION (Below Y -1000 in Nether style)
                         if y <= -1000 then
                             if nv_giant[ni3d] and nv_giant[ni3d] > 0.25 then
                                 is_cave = true
 
-                                -- Der Lava-Ozean füllt die Riesenhöhlen erst ab -1300 komplett aus
+                                -- Lava ocean completely fills giant caves starting below -1300
                                 if y <= -1300 then
                                     is_lava_lake = true
                                 end
                             end
                         end
 
-                        -- 2. RUNDE WORM-TUNNEL GENERIERUNG (Schmale Minecraft-Gänge)
+                        -- 2. ROUND WORM TUNNEL GENERATION (Narrow Minecraft-style tunnels)
                         if not is_cave and nv_caves_a[ni3d] and nv_caves_b[ni3d] then
                             local tunnel_density = (nv_caves_a[ni3d] ^ 2) + (nv_caves_b[ni3d] ^ 2)
 
-                            -- Niedriger Schwellenwert (0.014) erzwingt schmale Minecraft-Tunnel
+                            -- Low threshold (0.014) forces narrow Minecraft tunnels
                             if tunnel_density < 0.014 then
                                 if y < surface_y - 3 or surface_y > SEA_LEVEL then
                                     is_cave = true
@@ -377,7 +377,7 @@ minetest.register_on_generated(function(minp, maxp, seed)
                     end
 
                     -----------------------------------------------------------
-                    -- BLOCK-SPLATZIERUNG & OPTIMIERTER KRISTALL-SPAWN
+                    -- BLOCK PLACEMENT & OPTIMIZED CRYSTAL SPAWN
                     -----------------------------------------------------------
                     if is_cave then
                         if is_lava_lake then
@@ -387,21 +387,21 @@ minetest.register_on_generated(function(minp, maxp, seed)
                             data[vi] = c_air
                             light[vi] = 0
 
-                            -- Kristall-Logik: Absolut überarbeitet gegen Schweben und Reihen
+                            -- Crystal logic: Completely overhauled against floating and rows
                             if y > minp.y then
                                 local vi_below = area:index(x, y - 1, z)
                                 local node_below = data[vi_below]
 
-                                -- Nur auf solidem Boden (keine Luft, kein Wasser/Lava, keine anderen Kristalle)
+                                -- Only on solid ground (no air, no water/lava, no other crystals)
                                 local is_floor_solid = (node_below == c_stone or node_below == c_basalt or node_below == c_granite)
 
                                 if is_floor_solid and #crystal_ids > 0 then
-                                    -- Hochwertiger Sinus-Fraktal-Hash bricht Linienmuster komplett auf
+                                    -- High-quality sine fractal hash completely breaks line patterns
                                     local dot_product = x * 12.9898 + y * 78.233 + z * 437.585
                                     local sin_hash = math.abs(math.sin(dot_product) * 43758.5453)
                                     local pseudo_rand = math.floor((sin_hash - math.floor(sin_hash)) * 1000)
 
-                                    -- Erhöhte Chance (ca. 2.5% pro passendem Boden-Block)
+                                    -- Increased chance (approx. 2.5% per matching ground block)
                                     if pseudo_rand < 25 then
                                         local c_idx = (math.abs(x + y + z) % #crystal_ids) + 1
                                         data[vi] = crystal_ids[c_idx]
@@ -430,7 +430,7 @@ minetest.register_on_generated(function(minp, maxp, seed)
 end)
 
 -------------------------------------------------------------------------------
--- SPAWN- & RESPAWN-POSITIONIERUNG
+-- SPAWN & RESPAWN POSITIONING
 -------------------------------------------------------------------------------
 local function get_surface_y_spawn(x, z)
     perlin_base   = perlin_base   or minetest.get_perlin(NP_TERRAIN_BASE)
@@ -471,4 +471,4 @@ minetest.register_on_respawnplayer(function(player)
     return true
 end)
 
-minetest.log("action", "[is_terrain] Custom Terrain Generator (Minecraft Caves & Nether Logic) erfolgreich aktualisiert!")
+minetest.log("action", "[is_terrain] Custom Terrain Generator (Minecraft like Caves & Nether Logic) successfully updated!")

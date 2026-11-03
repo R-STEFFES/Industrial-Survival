@@ -18,7 +18,7 @@ local ALL_DIRS = {
     {x=0,y=0,z=1}, {x=0,y=0,z=-1},
 }
 
--- Mapping von Richtung zu Luantis Kachel-Index {up, down, right, left, back, front}
+-- Mapping from direction to Luanti's tile index {up, down, right, left, back, front}
 local TILE_INDICES = {
     top    = 1,
     bottom = 2,
@@ -28,7 +28,7 @@ local TILE_INDICES = {
     front  = 6
 }
 
--- Gegenüberliegende Richtungen für die korrekte Texturprojektion
+-- Opposite directions for correct texture projection
 local OPPOSITE_DIRS = {
     top    = "bottom",
     bottom = "top",
@@ -59,11 +59,11 @@ local connected_nodebox_template = {
 
 local DUCT_TYPES = {
     { suffix = "", desc = "Itemduct", tiles = { "mylogistics_itemduct.png" }, alpha = nil },
-    { suffix = "_transparent", desc = "Transparentes Itemduct", tiles = { "mylogistics_itemduct_transparent.png" }, alpha = "blend" }
+    { suffix = "_transparent", desc = "Transparent Itemduct", tiles = { "mylogistics_itemduct_transparent.png" }, alpha = "blend" }
 }
 
 -- =========================================================
--- Inventar-Helfer
+-- Inventory Helpers
 -- =========================================================
 local function get_inventory_at(pos)
     local meta = minetest.get_meta(pos)
@@ -121,7 +121,7 @@ local function get_item_texture(item_name)
 end
 
 -- =========================================================
--- Netzwerk-Traversierung
+-- Network Traversal
 -- =========================================================
 local function find_network_destinations(start_pos, chest_dir)
     local visited = {}
@@ -173,7 +173,7 @@ local function find_network_destinations(start_pos, chest_dir)
 end
 
 -- =========================================================
--- VISUELLER EFFEKT: 2 Sekunden pro Block Reisegeschwindigkeit
+-- VISUAL EFFECT: 2 seconds per block travel speed
 -- =========================================================
 local step_duration = 2.0
 
@@ -204,40 +204,40 @@ local function animate_item_travel(path, item_name)
 end
 
 -- =========================================================
--- Formspec GUI (MIT AUTOMATISCHER 9-SLOT-MIGRATION)
+-- Formspec GUI (WITH AUTOMATIC 9-SLOT MIGRATION)
 -- =========================================================
 local function open_upgrade_formspec(pos, player, upgrade_type, dir_str)
     local pos_string = pos.x .. "," .. pos.y .. "," .. pos.z
     local meta = minetest.get_meta(pos)
     local inv = meta:get_inventory()
 
-    -- FIX: Automatische Migration für bereits in der Welt platzierte Rohre!
+    -- FIX: Automatic migration for already placed pipes in the world!
     if upgrade_type == "servo" and inv:get_size("servo_filter") ~= 9 then
         inv:set_size("servo_filter", 9)
     elseif upgrade_type == "filter" and inv:get_size("filter_slot") ~= 9 then
         inv:set_size("filter_slot", 9)
     end
 
-    -- Fenstergröße für das 3x3 Gitter
+    -- Window size for the 3x3 grid
     local formspec = "size[8,9.6]" ..
-        "label[0,0;Upgrade am Rohr (" .. string.upper(dir_str) .. ")]"
+        "label[0,0;Upgrade on Pipe (" .. string.upper(dir_str) .. ")]"
 
     local filter_mode = meta:get_int("filter_mode")
-    local filter_text = (filter_mode == 1) and "Modus: Blacklist" or "Modus: Whitelist"
+    local filter_text = (filter_mode == 1) and "Mode: Blacklist" or "Mode: Whitelist"
 
     if upgrade_type == "servo" then
         local mode = meta:get_int("servo_active")
-        local mode_text = (mode == 1) and "Aktiv (Extraktion)" or "Deaktiviert (Passiv)"
+        local mode_text = (mode == 1) and "Active (Extraction)" or "Disabled (Passive)"
 
         formspec = formspec ..
             "button[0,0.6;3.8,0.8;toggle_servo;" .. mode_text .. "]" ..
             "button[4,0.6;3.8,0.8;toggle_filter_mode;" .. filter_text .. "]" ..
-            "label[0,1.6;Filter-Slots (3x3):]" ..
+            "label[0,1.6;Filter Slots (3x3):]" ..
             "list[nodemeta:" .. pos_string .. ";servo_filter;0,2.1;3,3;]"
     elseif upgrade_type == "filter" then
         formspec = formspec ..
             "button[0,0.6;3.8,0.8;toggle_filter_mode;" .. filter_text .. "]" ..
-            "label[0,1.6;Filter-Slots (3x3):]" ..
+            "label[0,1.6;Filter Slots (3x3):]" ..
             "list[nodemeta:" .. pos_string .. ";filter_slot;0,2.1;3,3;]"
     end
 
@@ -258,7 +258,7 @@ end
 -- =======================================================================
 
 minetest.register_craftitem("is_mylogistics:servo", {
-    description = "Servo\nRechtsklicke ein Rohr neben einer Kiste, um es anzuheften.",
+    description = "Servo\nRight-click a pipe next to a chest to attach it.",
     inventory_image = "mylogistics_servo.png",
 
     on_place = function(itemstack, placer, pointed_thing)
@@ -270,7 +270,7 @@ minetest.register_craftitem("is_mylogistics:servo", {
 
         local dir = get_container_direction(pos)
         if not dir then
-            minetest.chat_send_player(placer:get_player_name(), "Keine Kiste am Rohr gefunden!")
+            minetest.chat_send_player(placer:get_player_name(), "No chest found at pipe!")
             return itemstack
         end
 
@@ -286,14 +286,14 @@ minetest.register_craftitem("is_mylogistics:servo", {
         local inv = meta:get_inventory()
         inv:set_size("servo_filter", 9)
 
-        minetest.chat_send_player(placer:get_player_name(), "Servo zur Kiste installiert!")
+        minetest.chat_send_player(placer:get_player_name(), "Servo installed on chest!")
         if not minetest.settings:get_bool("creative_mode") then itemstack:take_item() end
         return itemstack
     end,
 })
 
 minetest.register_craftitem("is_mylogistics:filter", {
-    description = "Filter\nRechtsklicke ein Rohr neben einer Kiste, um es anzuheften.",
+    description = "Filter\nRight-click a pipe next to a chest to attach it.",
     inventory_image = "mylogistics_filter.png",
 
     on_place = function(itemstack, placer, pointed_thing)
@@ -305,7 +305,7 @@ minetest.register_craftitem("is_mylogistics:filter", {
 
         local dir = get_container_direction(pos)
         if not dir then
-            minetest.chat_send_player(placer:get_player_name(), "Keine Kiste am Rohr gefunden!")
+            minetest.chat_send_player(placer:get_player_name(), "No chest found at pipe!")
             return itemstack
         end
 
@@ -320,7 +320,7 @@ minetest.register_craftitem("is_mylogistics:filter", {
         local inv  = meta:get_inventory()
         inv:set_size("filter_slot", 9)
 
-        minetest.chat_send_player(placer:get_player_name(), "Filter zur Kiste installiert!")
+        minetest.chat_send_player(placer:get_player_name(), "Filter installed on chest!")
         if not minetest.settings:get_bool("creative_mode") then itemstack:take_item() end
         return itemstack
     end,
@@ -366,7 +366,7 @@ for _, t in ipairs(DUCT_TYPES) do
         servo_tiles[servo_side] = "mylogistics_itemduct_servo.png"
 
         minetest.register_node("is_mylogistics:itemduct" .. t.suffix .. "_servo_" .. dname, {
-            description = t.desc .. " mit Servo",
+            description = t.desc .. " with Servo",
             drawtype = "nodebox",
             paramtype = "light",
             sunlight_propagates = true,
@@ -403,7 +403,7 @@ for _, t in ipairs(DUCT_TYPES) do
         filter_tiles[servo_side] = "mylogistics_itemduct_filter.png"
 
         minetest.register_node("is_mylogistics:itemduct" .. t.suffix .. "_filter_" .. dname, {
-            description = t.desc .. " mit Filter",
+            description = t.desc .. " with Filter",
             drawtype = "nodebox",
             paramtype = "light",
             sunlight_propagates = true,
@@ -439,7 +439,7 @@ for _, t in ipairs(DUCT_TYPES) do
 end
 
 -- =======================================================================
--- TRANSPORT LOGIK
+-- TRANSPORT LOGIC
 -- =======================================================================
 
 local timer = 0

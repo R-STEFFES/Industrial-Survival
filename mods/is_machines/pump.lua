@@ -1,5 +1,5 @@
 -- =======================================================================
--- Industrial Survival MACHINES - DAMPFPUMPE (MIT INTERNEM TANK & STATUS-MONITOR)
+-- Industrial Survival MACHINES - STEAM PUMP (WITH INTERNAL TANK & STATUS MONITOR)
 -- =======================================================================
 
 local function get_fuel_time(itemstack)
@@ -9,30 +9,30 @@ local function get_fuel_time(itemstack)
 end
 
 local function get_side_color(mode)
-    if mode == 1 then return "#3366ff" end -- Blau (Input)
+    if mode == 1 then return "#3366ff" end -- Blue (Input)
     if mode == 2 then return "#ffaa00" end -- Orange (Output)
-    return "#555555" -- Grau
+    return "#555555" -- Gray
 end
 
 local sides = {"top", "bottom", "front", "back", "left", "right"}
 
--- GUI UPDATE (Mit dynamischer Statusmeldung und Tankanzeige)
+-- GUI UPDATE (With dynamic status message and tank gauge)
 function is_machines.update_pump_formspec(pos)
     local meta = minetest.get_meta(pos)
     local burn_time = meta:get_int("burn_time")
     local max_burn_time = meta:get_int("max_burn_time")
 
-    -- Tank-Werte auslesen
+    -- Read tank values
     local tank_amount = meta:get_int("tank_amount")
     local tank_max = 8000
-    local status_text = meta:get_string("status_msg") or "Bereit"
+    local status_text = meta:get_string("status_msg") or "Ready"
 
-    -- Farbige Markierung für den Status im GUI
+    -- Colored marker for status in GUI
     local status_color = "#ffffff"
-    if status_text:find("Aktiv") or status_text:find("Fördert") then
-        status_color = "#00ff00" -- Grün für Betrieb
-    elseif status_text:find("Keine Kohle") or status_text:find("voll") then
-        status_color = "#ffaa00" -- Orange für Warnung/Stop
+    if status_text:find("Active") or status_text:find("Pumping") then
+        status_color = "#00ff00" -- Green for operation
+    elseif status_text:find("No coal") or status_text:find("full") then
+        status_color = "#ffaa00" -- Orange for warning/stop
     end
 
     local m_top    = meta:get_int("side_top")
@@ -43,23 +43,23 @@ function is_machines.update_pump_formspec(pos)
     local m_right  = meta:get_int("side_right")
 
     local formspec = "size[9,9.5]" ..
-        "label[0.5,0.3;--- DAMPFPUMPE KONTROLLE ---]" ..
+        "label[0.5,0.3;--- STEAM PUMP CONTROL ---]" ..
 
-        -- STATUS UND TANKANZEIGE
+        -- STATUS AND TANK GAUGE
         "label[0.5,0.9;Status:]" ..
         "label[1.5,0.9;" .. status_text .. "]" ..
-        "label[0.5,1.4;Interner Tank: " .. tank_amount .. " / " .. tank_max .. " mb]" ..
+        "label[0.5,1.4;Internal Tank: " .. tank_amount .. " / " .. tank_max .. " mb]" ..
         "box[0.5,1.8;3.5,0.2;#333333]"
 
-    -- Fortschrittsbalken für den internen Wassertank (Hellblau)
+    -- Progress bar for the internal water tank (Light blue)
     if tank_amount > 0 then
         local tank_bar = (tank_amount / tank_max) * 3.5
         formspec = formspec .. "box[0.5,1.8;" .. tank_bar .. ",0.2;#00d4ff]"
     end
 
-    -- BRENNSTOFF-ANZEIGE
+    -- FUEL GAUGE
     formspec = formspec ..
-        "label[0.5,2.3;Brennstoff-Slot:]" ..
+        "label[0.5,2.3;Fuel Slot:]" ..
         "list[context;fuel;0.5,2.7;1,1;]" ..
         "box[0.5,4.0;1.5,0.2;#333333]"
 
@@ -68,30 +68,30 @@ function is_machines.update_pump_formspec(pos)
         formspec = formspec .. "box[0.5,4.0;" .. fuel_bar .. ",0.2;#ffaa00]"
     end
 
-    -- SEITEN-KONFIGURATOR MATRIX
+    -- SIDE CONFIGURATION MATRIX
     formspec = formspec ..
-        "label[4.5,1.0;Seiten-Konfiguration (Klicken):]" ..
-        "label[4.5,1.3;Blau = Input | Orange = Output | Grau = Aus]" ..
+        "label[4.5,1.0;Side Configuration (Click):]" ..
+        "label[4.5,1.3;Blue = Input | Orange = Output | Gray = Off]" ..
 
         "style[btn_top;bgcolor=" .. get_side_color(m_top) .. ";textcolor=#ffffff]" ..
-        "button[5.5,1.8;1.2,0.8;btn_top;Oben]" ..
+        "button[5.5,1.8;1.2,0.8;btn_top;Top]" ..
 
         "style[btn_left;bgcolor=" .. get_side_color(m_left) .. ";textcolor=#ffffff]" ..
-        "button[4.2,2.7;1.2,0.8;btn_left;Links]" ..
+        "button[4.2,2.7;1.2,0.8;btn_left;Left]" ..
 
         "style[btn_front;bgcolor=" .. get_side_color(m_front) .. ";textcolor=#ffffff]" ..
-        "button[5.5,2.7;1.2,0.8;btn_front;Vorne]" ..
+        "button[5.5,2.7;1.2,0.8;btn_front;Front]" ..
 
         "style[btn_right;bgcolor=" .. get_side_color(m_right) .. ";textcolor=#ffffff]" ..
-        "button[6.8,2.7;1.2,0.8;btn_right;Rechts]" ..
+        "button[6.8,2.7;1.2,0.8;btn_right;Right]" ..
 
         "style[btn_back;bgcolor=" .. get_side_color(m_back) .. ";textcolor=#ffffff]" ..
-        "button[8.1,2.7;1.2,0.8;btn_back;Hinten]" ..
+        "button[8.1,2.7;1.2,0.8;btn_back;Back]" ..
 
         "style[btn_bottom;bgcolor=" .. get_side_color(m_bottom) .. ";textcolor=#ffffff]" ..
-        "button[5.5,3.6;1.2,0.8;btn_bottom;Unten]"
+        "button[5.5,3.6;1.2,0.8;btn_bottom;Bottom]"
 
-    -- Spieler-Inventar
+    -- Player Inventory
     formspec = formspec ..
         "list[current_player;main;0.5,5.3;8,4;]" ..
         "listring[current_player;main]" ..
@@ -100,9 +100,9 @@ function is_machines.update_pump_formspec(pos)
     meta:set_string("formspec", formspec)
 end
 
--- REGISTRIERUNG DER PUMPE
+-- PUMP REGISTRATION
 minetest.register_node("is_machines:steam_pump", {
-    description = "Dampfbetriebene Wasserpumpe (Mit 8000mb Tank)",
+    description = "Steam-powered Water Pump (With 8000mb tank)",
     tiles = {"stimachines_pump_top.png", "stimachines_pump_bottom.png",
              "stimachines_pump_side.png", "stimachines_pump_side.png",
              "stimachines_pump_side.png", "stimachines_pump_side.png"},
@@ -114,14 +114,14 @@ minetest.register_node("is_machines:steam_pump", {
         local inv = meta:get_inventory()
         inv:set_size("fuel", 1)
 
-        -- Standard-Zustände setzen
-        meta:set_int("side_front", 2) -- Vorne = Output
+        -- Set default states
+        meta:set_int("side_front", 2) -- Front = Output
         meta:set_int("burn_time", 0)
         meta:set_int("max_burn_time", 0)
 
-        -- Tank initialisieren
+        -- Initialize tank
         meta:set_int("tank_amount", 0)
-        meta:set_string("status_msg", "Bereit. Wartet auf Kohle.")
+        meta:set_string("status_msg", "Ready. Waiting for coal.")
 
         is_machines.update_pump_formspec(pos)
     end,
@@ -160,17 +160,17 @@ minetest.register_node("is_machines:steam_pump", {
         local tank_amount = meta:get_int("tank_amount")
         local tank_max = 8000
 
-        -- 1. PRÜFUNG: Wenn der interne Tank randvoll ist, pausiert die Pumpe brennstoffsparend
+        -- 1. CHECK: If the internal tank is full to the brim, the pump pauses to save fuel
         if tank_amount >= tank_max then
-            meta:set_string("status_msg", "Pausiert: Interner Tank voll.")
-            meta:set_string("infotext", "Pumpe: Tank voll (8000mb)")
+            meta:set_string("status_msg", "Paused: Internal tank full.")
+            meta:set_string("infotext", "Pump: Tank full (8000mb)")
             is_machines.update_pump_formspec(pos)
-            return true -- Timer bleibt aktiv, um auf Entleerung zu warten
+            return true -- Timer stays active to wait for drainage
         end
 
         local active = false
 
-        -- 2. BRENNSTOFF-VERARBEITUNG
+        -- 2. FUEL PROCESSING
         if burn_time <= 0 then
             local fuel_stack = inv:get_stack("fuel", 1)
             local fuel_duration = get_fuel_time(fuel_stack)
@@ -189,16 +189,16 @@ minetest.register_node("is_machines:steam_pump", {
 
         meta:set_int("burn_time", burn_time)
 
-        -- 3. PUMP-LOGIK (Füllt den internen Tank auf)
+        -- 3. PUMP LOGIC (Fills the internal tank)
         if active then
-            -- Wir generieren 400mb Wasser pro Sekunde aus dem Boden/der Luft
+            -- We generate 400mb of water per second from the ground/air
             local new_amount = math.min(tank_max, tank_amount + 400)
             meta:set_int("tank_amount", new_amount)
 
-            meta:set_string("status_msg", "Aktiv: Fördert Wasser... (+400mb/s)")
-            meta:set_string("infotext", "Pumpe: Aktiv - Tank: " .. new_amount .. " mb")
+            meta:set_string("status_msg", "Active: Pumping water... (+400mb/s)")
+            meta:set_string("infotext", "Pump: Active - Tank: " .. new_amount .. " mb")
 
-            -- Berechne absolute Richtungen für das visuelle Partikel-Feedback an den Outputs
+            -- Calculate absolute directions for visual particle feedback at the outputs
             local node = minetest.get_node(pos)
             local p2 = node.param2
             local relative_dirs = {
@@ -228,10 +228,10 @@ minetest.register_node("is_machines:steam_pump", {
             is_machines.update_pump_formspec(pos)
             return true
         else
-            meta:set_string("status_msg", "Wartet: Keine Kohle vorhanden.")
-            meta:set_string("infotext", "Pumpe: Fehlender Brennstoff.")
+            meta:set_string("status_msg", "Waiting: No coal present.")
+            meta:set_string("infotext", "Pump: Missing fuel.")
             is_machines.update_pump_formspec(pos)
-            return false -- Schaltet den Timer ab, bis neue Kohle reingelegt wird
+            return false -- Turns off the timer until new coal is inserted
         end
     end
 })

@@ -1,11 +1,11 @@
 -- mylogistics/recipes.lua
--- Diese Datei definiert die Crafting-Rezepte für My Logistics unter Verwendung von is_core Materialien.
+-- This file defines crafting recipes for My Logistics using is_core materials.
 
 -------------------------------------------------------------------------------
--- 1. FLUIDUCTS (Flüssigkeitsrohre)
+-- 1. FLUIDUCTS (Fluid Pipes)
 -------------------------------------------------------------------------------
 
--- Standard Fluiduct (Eisen)
+-- Standard Fluiduct (Iron)
 minetest.register_craft({
     output = "is_mylogistics:fluiduct 6",
     recipe = {
@@ -15,7 +15,7 @@ minetest.register_craft({
     }
 })
 
--- Fluiduct mit Glas (Eisen + Glas)
+-- Fluiduct with Glass (Iron + Glass)
 minetest.register_craft({
     output = "is_mylogistics:fluiduct_glass 6",
     recipe = {
@@ -26,10 +26,10 @@ minetest.register_craft({
 })
 
 -------------------------------------------------------------------------------
--- 2. ITEMDUCTS (Gegenstandstransport)
+-- 2. ITEMDUCTS (Item Transport)
 -------------------------------------------------------------------------------
 
--- Standard Itemduct (Zinn/Tin - falls nicht vorhanden, Eisen als Fallback)
+-- Standard Itemduct (Tin - falls back to iron if unavailable)
 minetest.register_craft({
     output = "is_mylogistics:itemduct 6",
     recipe = {
@@ -39,7 +39,7 @@ minetest.register_craft({
     }
 })
 
--- Itemduct Transparent (Zinn + Glas)
+-- Transparent Itemduct (Tin + Glass)
 minetest.register_craft({
     output = "is_mylogistics:itemduct_transparent 6",
     recipe = {
@@ -50,10 +50,10 @@ minetest.register_craft({
 })
 
 -------------------------------------------------------------------------------
--- 3. ENERGIEKABEL
+-- 3. ENERGY CABLES
 -------------------------------------------------------------------------------
 
--- Stromkabel (Kupfer)
+-- Power Cable (Copper)
 minetest.register_craft({
     output = "is_mylogistics:cable 6",
     recipe = {
@@ -64,10 +64,10 @@ minetest.register_craft({
 })
 
 -------------------------------------------------------------------------------
--- 4. UPGRADES (Servos & Filter)
+-- 4. UPGRADES (Servos & Filters)
 -------------------------------------------------------------------------------
 
--- Servo (Extraktion) - Nutzt Kupfer-Nuggets für die Mechanik
+-- Servo (Extraction) - Uses copper nuggets for mechanics
 minetest.register_craft({
     output = "is_mylogistics:servo",
     recipe = {
@@ -77,7 +77,7 @@ minetest.register_craft({
     }
 })
 
--- Filter - Nutzt Gold-Nuggets für Präzision
+-- Filter - Uses gold nuggets for precision
 minetest.register_craft({
     output = "is_mylogistics:filter",
     recipe = {

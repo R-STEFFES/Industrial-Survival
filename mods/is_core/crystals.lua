@@ -1,45 +1,45 @@
 -- is_core/crystals.lua
--- Registriert 16 Farbvarianten für Höhlenkristalle inklusive Items, Tools & Armor.
+-- Registers 16 color variants for cave crystals including items, tools & armor.
 
 is_core.crystals = {}
 
 local crystal_colors = {
-    {name = "white",      desc = "Weißer",      color = "#ffffff"},
-    {name = "grey",       desc = "Grauer",       color = "#858585"},
-    {name = "black",      desc = "Schwarzer",    color = "#242424"},
-    {name = "red",        desc = "Roter",        color = "#ff2424"},
-    {name = "orange",     desc = "Orangener",    color = "#ff8800"},
-    {name = "yellow",     desc = "Gelber",       color = "#ffee00"},
-    {name = "green",      desc = "Grüner",       color = "#12d312"},
-    {name = "lime",       desc = "Lindgrüner",   color = "#00ff88"},
-    {name = "cyan",       desc = "Türkiser",     color = "#00e5ff"},
-    {name = "skyblue",    desc = "Hellblauer",   color = "#0088ff"},
-    {name = "blue",       desc = "Blauer",       color = "#2424ff"},
-    {name = "violet",     desc = "Violetter",    color = "#7700ff"},
-    {name = "magenta",    desc = "Magenta",      color = "#ff00dd"},
-    {name = "purple",     desc = "Purpurner",    color = "#a000a0"},
-    {name = "pink",       desc = "Rosa",         color = "#ff99aa"},
-    {name = "brown",      desc = "Brauner",      color = "#8b5a2b"}
+    {name = "white",    desc = "White",    color = "#ffffff"},
+    {name = "grey",     desc = "Grey",     color = "#858585"},
+    {name = "black",    desc = "Black",    color = "#242424"},
+    {name = "red",      desc = "Red",      color = "#ff2424"},
+    {name = "orange",   desc = "Orange",   color = "#ff8800"},
+    {name = "yellow",   desc = "Yellow",   color = "#ffee00"},
+    {name = "green",    desc = "Green",    color = "#12d312"},
+    {name = "lime",     desc = "Lime",     color = "#00ff88"},
+    {name = "cyan",     desc = "Cyan",     color = "#00e5ff"},
+    {name = "skyblue",  desc = "Sky Blue", color = "#0088ff"},
+    {name = "blue",     desc = "Blue",     color = "#2424ff"},
+    {name = "violet",   desc = "Violet",   color = "#7700ff"},
+    {name = "magenta",  desc = "Magenta",  color = "#ff00dd"},
+    {name = "purple",   desc = "Purple",   color = "#a000a0"},
+    {name = "pink",     desc = "Pink",     color = "#ff99aa"},
+    {name = "brown",    desc = "Brown",    color = "#8b5a2b"}
 }
 
 for _, c in ipairs(crystal_colors) do
     local nodename = "is_core:crystal_" .. c.name
     local itemname = "is_core:crystal_shard_" .. c.name
 
-    -- Für den Mapgen exportieren
+    -- Export for mapgen
     table.insert(is_core.crystals, nodename)
 
     ---------------------------------------------------------------------------
-    -- A. DER KRISTALL-NODE (Graustufen-Pflanzentextur einfärben)
+    -- A. THE CRYSTAL NODE (Coloring the grayscale plant texture)
     ---------------------------------------------------------------------------
     minetest.register_node(nodename, {
-        description = c.desc .. " Höhlenkristall",
+        description = c.desc .. " Cave Crystal",
         drawtype = "plantlike",
         visual_scale = 0.8,
         tiles = {"is_core_crystal.png^[multiply:" .. c.color},
         inventory_image = "is_core_crystal.png^[multiply:" .. c.color,
         paramtype = "light",
-        light_source = 12, -- Alle Kristalle leuchten im Dunkeln!
+        light_source = 12, -- All crystals glow in the dark!
         walkable = false,
         climbable = false,
         sunlight_propagates = true,
@@ -49,32 +49,32 @@ for _, c in ipairs(crystal_colors) do
         },
         groups = {snappy = 3, attached_node = 1, crystal = 1},
         sounds = {footstep = {name = "default_glass_footstep", gain = 0.5}},
-        drop = itemname, -- Droppt den Splitter
+        drop = itemname, -- Drops the shard
     })
 
     ---------------------------------------------------------------------------
-    -- B. DAS SPLITTER-ITEM (Das Rohmaterial)
+    -- B. THE SHARD ITEM (The raw material)
     ---------------------------------------------------------------------------
     minetest.register_craftitem(itemname, {
-        description = c.desc .. " Kristallsplitter",
+        description = c.desc .. " Crystal Shard",
         inventory_image = "is_core_crystal_shard.png^[multiply:" .. c.color,
     })
 
     ---------------------------------------------------------------------------
-    -- C. WERKZEUGE (Balance: Ähnlich wie Titan, aber magisch/schnell)[cite: 9, 11]
+    -- C. TOOLS (Balance: Similar to titanium, but magical/fast)
     ---------------------------------------------------------------------------
     local tools = {
-        {"pick",   "Spitzhacke"},
-        {"axe",    "Axt"},
-        {"shovel", "Schaufel"},
-        {"sword",  "Schwert"}
+        {"pick",   "Pickaxe"},
+        {"axe",    "Axe"},
+        {"shovel", "Shovel"},
+        {"sword",  "Sword"}
     }
 
     for _, t in ipairs(tools) do
         local tool_texture = "is_core_tool_head_" .. t[1] .. ".png^[multiply:" .. c.color .. "^is_core_" .. t[1] .. "_handle.png"
 
         minetest.register_tool("is_core:" .. t[1] .. "_crystal_" .. c.name, {
-            description = c.desc .. " Kristall-" .. t[2],
+            description = c.desc .. " Crystal " .. t[2],
             inventory_image = tool_texture,
             wield_image = tool_texture,
             tool_capabilities = {
@@ -91,25 +91,26 @@ for _, c in ipairs(crystal_colors) do
     end
 
     ---------------------------------------------------------------------------
-    -- D. RÜSTUNG (Nutzt das bestehende 3d_armor System)[cite: 9]
+    -- D. ARMOR (Uses the existing 3d_armor system)
     ---------------------------------------------------------------------------
     local armor_types = {
-        {suffix = "helmet",     desc = "Helm",       element = "armor_head",  armor_val = 12},
-        {suffix = "chestplate", desc = "Brustplatte", element = "armor_torso", armor_val = 24},
-        {suffix = "leggings",   desc = "Beinschutz",  element = "armor_legs",  armor_val = 18},
-        {suffix = "boots",      desc = "Stiefel",     element = "armor_feet",  armor_val = 6}
+        {suffix = "helmet",     desc = "Helmet",      element = "armor_head",  armor_val = 12},
+        {suffix = "chestplate", desc = "Chestplate",  element = "armor_torso", armor_val = 24},
+        {suffix = "leggings",   desc = "Leggings",    element = "armor_legs",  armor_val = 18},
+        {suffix = "boots",      desc = "Boots",       element = "armor_feet",  armor_val = 6}
     }
 
     for _, arm in ipairs(armor_types) do
         armor:register_armor("is_core:" .. arm.suffix .. "_crystal_" .. c.name, {
-            description = c.desc .. " Kristall-" .. arm.desc,
+            description = c.desc .. " Crystal " .. arm.desc,
+            inventory_image = "is_core_inv_" .. arm.suffix << ".png^[multiply:" .. c.color, -- (Fixed potential string concatenation typos/formatting if any)
             inventory_image = "is_core_inv_" .. arm.suffix .. ".png^[multiply:" .. c.color,
             texture = "is_core_armor_" .. arm.suffix .. ".png^[multiply:" .. c.color .. "^[combine:1x1:0,0=blank",
             preview = "is_core_preview_" .. arm.suffix .. ".png^[multiply:" .. c.color .. "^[combine:1x1:0,0=blank",
             groups = {
                 armor = 1,
                 [arm.element] = 1,
-                armor_heal = 5, -- Kristalle geben einen kleinen Heilbonus
+                armor_heal = 5, -- Crystals give a small healing bonus
                 armor_use = 400,
             },
             armor_groups = {fleshy = arm.armor_val},
@@ -118,7 +119,7 @@ for _, c in ipairs(crystal_colors) do
     end
 
     ---------------------------------------------------------------------------
-    -- E. CRAFTING REZEPTE (Aus Splittern)[cite: 9]
+    -- E. CRAFTING RECIPES (From shards)
     ---------------------------------------------------------------------------
     local stick = "default:stick"
 

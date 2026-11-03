@@ -1,20 +1,20 @@
--- tools_armor.lua
+-- is_core/tools_armor.lua
 
--- Schleife durch alle Elemente aus deiner init.lua
+-- Loop through all elements from your init.lua
 for _, elem in ipairs(elements) do
 
     ---------------------------------------------------------------------------
-    -- 1. WERKZEUGE REGISTRIEREN
+    -- 1. REGISTER TOOLS
     ---------------------------------------------------------------------------
     local tools = {
-        {"pick",   "Spitzhacke"},
-        {"axe",    "Axt"},
-        {"shovel", "Schaufel"},
-        {"sword",  "Schwert"}
+        {"pick",   "Pickaxe"},
+        {"axe",    "Axe"},
+        {"shovel", "Shovel"},
+        {"sword",  "Sword"}
     }
 
     for _, t in ipairs(tools) do
-        -- DYNAMISCHER STIEL: Baut den Handle-Dateinamen passend zum Werkzeugtyp (t[1])
+        -- Dynamic handle: Builds the handle filename matching the tool type (t[1])
         local tool_texture = "is_core_tool_head_" .. t[1] .. ".png^[multiply:" .. elem.color .. "^is_core_" .. t[1] .. "_handle.png"
 
         minetest.register_tool("is_core:" .. t[1] .. "_" .. elem.name, {
@@ -36,22 +36,22 @@ for _, elem in ipairs(elements) do
     end
 
     ---------------------------------------------------------------------------
-    -- 2. RÜSTUNGEN REGISTRIEREN (Der saubere Luanti-Texture-Hack)
+    -- 2. REGISTER ARMOR (The clean Luanti texture hack)
     ---------------------------------------------------------------------------
     local armor_types = {
-        {suffix = "helmet",     desc = "Helm",       element = "armor_head",  armor_val = 10},
-        {suffix = "chestplate", desc = "Brustplatte", element = "armor_torso", armor_val = 20},
-        {suffix = "leggings",   desc = "Beinschutz",  element = "armor_legs",  armor_val = 15},
-        {suffix = "boots",      desc = "Stiefel",     element = "armor_feet",  armor_val = 5}
+        {suffix = "helmet",     desc = "Helmet",      element = "armor_head",  armor_val = 10},
+        {suffix = "chestplate", desc = "Chestplate",  element = "armor_torso", armor_val = 20},
+        {suffix = "leggings",   desc = "Leggings",    element = "armor_legs",  armor_val = 15},
+        {suffix = "boots",      desc = "Boots",       element = "armor_feet",  armor_val = 5}
     }
 
     for _, arm in ipairs(armor_types) do
         local armor_name = "is_core:" .. arm.suffix .. "_" .. elem.name
 
-        -- Das Inventar-Icon
+        -- The inventory icon
         local inv_image = "is_core_inv_" .. arm.suffix .. ".png^[multiply:" .. elem.color
 
-        -- Der 3d_armor Konsolen-Fehler-Fix
+        -- The 3d_armor console error fix
         local dynamic_texture = "is_core_armor_" .. arm.suffix .. ".png^[multiply:" .. elem.color .. "^[combine:1x1:0,0=blank"
         local dynamic_preview = "is_core_preview_" .. arm.suffix .. ".png^[multiply:" .. elem.color .. "^[combine:1x1:0,0=blank"
 
@@ -74,12 +74,12 @@ for _, elem in ipairs(elements) do
     end
 
     ---------------------------------------------------------------------------
-    -- 3. CRAFTING REZEPTE
+    -- 3. CRAFTING RECIPES
     ---------------------------------------------------------------------------
     local ingot = "is_core:ingot_" .. elem.name
     local stick = "default:stick"
 
-    -- Werkzeuge
+    -- Tools
     minetest.register_craft({
         output = "is_core:pick_" .. elem.name,
         recipe = {
@@ -116,7 +116,7 @@ for _, elem in ipairs(elements) do
         }
     })
 
-    -- Rüstungen
+    -- Armor
     minetest.register_craft({
         output = "is_core:helmet_" .. elem.name,
         recipe = {

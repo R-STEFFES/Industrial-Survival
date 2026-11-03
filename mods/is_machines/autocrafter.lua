@@ -1,27 +1,27 @@
 -- =======================================================================
--- Industrial Survival MACHINES - AUTOCRAFTER (3x3 AUTOMATISCHE FERTIGUNG MIT SEITENSTEUERUNG)
+-- Industrial Survival MACHINES - AUTOCRAFTER (3x3 AUTOMATIC CRAFTING WITH SIDE CONTROL)
 -- =======================================================================
 
 local sides = {"top", "bottom", "front", "back", "left", "right"}
 
--- Farbdefinitionen für die Item-Zustände (Synchronisiert mit deinen restlichen Maschinen)
+-- Color definitions for item states (synchronized with your remaining machines)
 local function get_side_color(mode)
-    if mode == 1 then return "#3366ff" end -- Blau (Item Input -> Vorrat)
-    if mode == 2 then return "#ffaa00" end -- Orange (Item Output -> Auswurf)
-    return "#555555" -- Grau (Aus / Keine Interaktion)
+    if mode == 1 then return "#3366ff" end -- Blue (Item Input -> Storage)
+    if mode == 2 then return "#ffaa00" end -- Orange (Item Output -> Eject)
+    return "#555555" -- Gray (Off / No interaction)
 end
 
 local function get_side_text(mode)
     if mode == 1 then return "Item In" end
     if mode == 2 then return "Item Out" end
-    return "Aus"
+    return "Off"
 end
 
 local function update_autocrafter_formspec(pos)
     local meta = minetest.get_meta(pos)
     local energy = meta:get_int("energy")
     local max_energy = meta:get_int("max_energy")
-    local status = meta:get_string("status_msg") or "Bereit"
+    local status = meta:get_string("status_msg") or "Ready"
 
     local m_top    = meta:get_int("side_top")
     local m_bottom = meta:get_int("side_bottom")
@@ -34,44 +34,45 @@ local function update_autocrafter_formspec(pos)
         "label[0.5,0.2;--- AUTOCRAFTER ---]" ..
         "label[0.5,0.6;Status: " .. status .. "]" ..
 
-        -- Rezept-Muster (Ändert sich nicht durch Automation)
-        "label[0.5,1.2;Rezept-Muster:]" ..
+        -- Recipe Pattern (Does not change through automation)
+        "label[0.5,1.2;Recipe Pattern:]" ..
         "list[context;recipe;0.5,1.6;3,3;]" ..
         "image[3.7,2.6;1,1;gui_furnace_arrow_bg.png^[transformR270]" ..
 
-        -- Energieanzeige (Auf max_energy angepasst)
-        "label[0.5,4.7;Energie: " .. energy .. " / " .. max_energy .. " EU]" ..
+        -- Energy display (Adapted to max_energy)
+        "label[0.5,4.7;Energy: " .. energy << " / " .. max_energy .. " EU]" .. -- korrigiert zu ..
+        "label[0.5,4.7;Energy: " .. energy .. " / " .. max_energy .. " EU]" ..
         "box[0.5,5.1;3.0,0.2;#333333]" ..
         (energy > 0 and "box[0.5,5.1;" .. (energy / max_energy * 3.0) .. ",0.2;#ffff00]" or "") ..
 
-        -- Material-Vorrat
-        "label[5.0,1.2;Material-Vorrat:]" ..
+        -- Material Storage
+        "label[5.0,1.2;Material Storage:]" ..
         "list[context;main_inv;5.0,1.6;4,3;]" ..
 
-        -- Ausgabe-Slot
-        "label[5.0,4.7;Ausgabe:]" ..
+        -- Output Slot
+        "label[5.0,4.7;Output:]" ..
         "list[context;dst;6.5,4.7;1,1;]" ..
 
-        -- Seiten-Konfiguration (Kompaktes D-Pad für Itemducts)
-        "label[9.3,1.2;Richtungen:]" ..
+        -- Side Configuration (Compact D-Pad for Itemducts)
+        "label[9.3,1.2;Directions:]" ..
         "style[btn_top;bgcolor=" .. get_side_color(m_top) .. "]" ..
-        "button[9.5,1.6;1.0,0.5;btn_top;Oben]" ..
+        "button[9.5,1.6;1.0,0.5;btn_top;Top]" ..
         "style[btn_bottom;bgcolor=" .. get_side_color(m_bottom) .. "]" ..
-        "button[9.5,2.8;1.0,0.5;btn_bottom;Unten]" ..
+        "button[9.5,2.8;1.0,0.5;btn_bottom;Bottom]" ..
         "style[btn_left;bgcolor=" .. get_side_color(m_left) .. "]" ..
-        "button[8.4,2.2;1.0,0.5;btn_left;Links]" ..
+        "button[8.4,2.2;1.0,0.5;btn_left;Left]" ..
         "style[btn_front;bgcolor=" .. get_side_color(m_front) .. "]" ..
-        "button[9.5,2.2;1.0,0.5;btn_front;Vorn]" ..
+        "button[9.5,2.2;1.0,0.5;btn_front;Front]" ..
         "style[btn_right;bgcolor=" .. get_side_color(m_right) .. "]" ..
-        "button[10.6,2.2;1.0,0.5;btn_right;Rechts]" ..
+        "button[10.6,2.2;1.0,0.5;btn_right;Right]" ..
         "style[btn_back;bgcolor=" .. get_side_color(m_back) .. "]" ..
-        "button[9.5,3.4;1.0,0.5;btn_back;Hinten]" ..
+        "button[9.5,3.4;1.0,0.5;btn_back;Back]" ..
 
-        -- Legenden-Anzeige für die Knöpfe
-        "label[9.2,4.1;Blau: In]" ..
+        -- Legend display for buttons
+        "label[9.2,4.1;Blue: In]" ..
         "label[9.2,4.4;Orange: Out]" ..
 
-        -- Spieler-Inventar
+        -- Player Inventory
         "list[current_player;main;0.5,5.8;8,4;]" ..
         "listring[current_player;main]" ..
         "listring[context;main_inv]"
@@ -88,7 +89,7 @@ minetest.register_node("is_machines:autocrafter", {
     },
     paramtype2 = "facedir",
 
-    -- FIX: groups erweitert um machine_power für Stromkabel
+    -- FIX: groups expanded to include machine_power for power cables
     groups = {
         cracky = 2,
         technic_machine = 1,
@@ -104,20 +105,20 @@ minetest.register_node("is_machines:autocrafter", {
         inv:set_size("main_inv", 12)
         inv:set_size("dst", 1)
 
-        -- FIX: Umstellung auf globale Variable 'max_energy' passend zum Kabelnetzwerk
+        -- FIX: Switched to global variable 'max_energy' matching the cable network
         meta:set_int("energy", 0)
         meta:set_int("max_energy", 8000)
-        meta:set_string("status_msg", "Bereit.")
+        meta:set_string("status_msg", "Ready.")
 
-        -- Standard-Seitenmodi für Items (0 = Aus, 1 = Item In, 2 = Item Out)
+        -- Default side modes for items (0 = Off, 1 = Item In, 2 = Item Out)
         meta:set_int("side_top", 0)
         meta:set_int("side_bottom", 0)
         meta:set_int("side_front", 0)
         meta:set_int("side_back", 0)
-        meta:set_int("side_left", 1)   -- Links standardmäßig Input (Blau)
-        meta:set_int("side_right", 2)  -- Rechts standardmäßig Output (Orange)
+        meta:set_int("side_left", 1)   -- Left default Input (Blue)
+        meta:set_int("side_right", 2)  -- Right default Output (Orange)
 
-        minetest.get_node_timer(pos):start(0.5) -- Schnellerer Intervall für flüssige Automation
+        minetest.get_node_timer(pos):start(0.5) -- Faster interval for fluid automation
         update_autocrafter_formspec(pos)
     end,
 
@@ -126,19 +127,19 @@ minetest.register_node("is_machines:autocrafter", {
         for _, side in ipairs(sides) do
             if fields["btn_" .. side] then
                 local mode = meta:get_int("side_" .. side)
-                -- Schaltet durch: 0 (Aus) -> 1 (Item In) -> 2 (Item Out)
+                -- Cycles through: 0 (Off) -> 1 (Item In) -> 2 (Item Out)
                 meta:set_int("side_" .. side, (mode + 1) % 3)
                 update_autocrafter_formspec(pos)
             end
         end
     end,
 
-    -- Logik für ankommende Items aus Itemducts (NUR in den Materialvorrat!)
+    -- Logic for incoming items from itemducts (ONLY into material storage!)
     allow_metadata_inventory_put = function(pos, listname, index, stack, player)
         if listname == "main_inv" then
             return stack:get_count()
         end
-        return 0 -- Verhindert, dass Rohre das Rezept-Muster überschreiben
+        return 0 -- Prevents pipes from overwriting the recipe pattern
     end,
 
     allow_metadata_inventory_take = function(pos, listname, index, stack, player)
@@ -154,10 +155,10 @@ minetest.register_node("is_machines:autocrafter", {
         local energy = meta:get_int("energy")
         local max_energy = meta:get_int("max_energy")
 
-        -- 1. AUTOMATISCHER AUSWURF (Falls etwas im dst-Slot liegt)
+        -- 1. AUTOMATIC EJECTION (If something is in the dst slot)
         local dst_stack = inv:get_stack("dst", 1)
         if not dst_stack:is_empty() then
-            -- Suche nach Itemducts an den konfigurierten "Item Out"-Seiten (Mode 2)
+            -- Search for itemducts on the configured "Item Out" sides (Mode 2)
             local node = minetest.get_node(pos)
             local p2 = node.param2 or 0
 
@@ -170,21 +171,21 @@ minetest.register_node("is_machines:autocrafter", {
             }
 
             for side, dir in pairs(directions) do
-                if meta:get_int("side_" .. side) == 2 then -- Wenn Seite auf "Item Out" steht
+                if meta:get_int("side_" .. side) == 2 then -- If side is set to "Item Out"
                     local target_pos = vector.add(pos, dir)
                     local target_node = minetest.get_node(target_pos)
 
-                    -- Prüfen, ob dort ein Itemduct liegt
+                    -- Check if an itemduct is located there
                     if minetest.get_item_group(target_node.name, "machine_item") > 0 or
                        minetest.get_item_group(target_node.name, "itemduct") > 0 then
 
                         local target_meta = minetest.get_meta(target_pos)
                         local target_inv = target_meta:get_inventory()
 
-                        -- Wenn das Rohr/die Ziel-Maschine Platz hat, drücke das Item rein
+                        -- If the pipe/target machine has room, push the item in
                         if target_inv and target_inv:room_for_item("main", dst_stack) then
                             target_inv:add_item("main", dst_stack)
-                            inv:set_stack("dst", 1, "") -- Slot leeren
+                            inv:set_stack("dst", 1, "") -- Clear slot
                             break
                         end
                     end
@@ -192,15 +193,15 @@ minetest.register_node("is_machines:autocrafter", {
             end
         end
 
-        -- 2. CRAFTING LOGIK
+        -- 2. CRAFTING LOGIC
         local recipe_list = inv:get_list("recipe")
         local craft_result, _ = minetest.get_craft_result({method = "normal", width = 3, items = recipe_list})
 
         if not craft_result.item:is_empty() then
             if energy < 100 then
-                meta:set_string("status_msg", "Zu wenig Energie!")
+                meta:set_string("status_msg", "Not enough energy!")
             else
-                -- Zählen, welche Materialien das Rezept fordert
+                -- Count which materials the recipe requires
                 local needed_items = {}
                 for _, item in ipairs(recipe_list) do
                     if not item:is_empty() then
@@ -209,7 +210,7 @@ minetest.register_node("is_machines:autocrafter", {
                     end
                 end
 
-                -- Prüfen, ob alle benötigten Materialien im VORRAT (main_inv) liegen
+                -- Check if all required materials are in STORAGE (main_inv)
                 local has_all = true
                 for name, count in pairs(needed_items) do
                     if not inv:contains_item("main_inv", name .. " " .. count) then
@@ -218,22 +219,22 @@ minetest.register_node("is_machines:autocrafter", {
                     end
                 end
 
-                -- Crafting ausführen, wenn Vorrat da ist und der Output Platz hat
+                -- Execute crafting if storage is present and output has room
                 if has_all and inv:room_for_item("dst", craft_result.item) then
                     for name, count in pairs(needed_items) do
                         inv:remove_item("main_inv", name .. " " .. count)
                     end
                     inv:add_item("dst", craft_result.item)
                     meta:set_int("energy", energy - 100)
-                    meta:set_string("status_msg", "Produziert...")
+                    meta:set_string("status_msg", "Producing...")
                 elseif not has_all then
-                    meta:set_string("status_msg", "Material fehlt!")
+                    meta:set_string("status_msg", "Missing material!")
                 else
-                    meta:set_string("status_msg", "Ausgang voll!")
+                    meta:set_string("status_msg", "Output full!")
                 end
             end
         else
-            meta:set_string("status_msg", "Kein Rezept.")
+            meta:set_string("status_msg", "No recipe.")
         end
 
         update_autocrafter_formspec(pos)

@@ -1,21 +1,21 @@
 -- =========================================================================
--- Custom HUD Mod für Luanti (Survival Pack) - All in One (v9 - Real Fly & Celsius)
+-- Custom HUD Mod for Luanti (Survival Pack) - All in One (v9 - Real Fly & Celsius)
 -- =========================================================================
 
-survival_hud_data = {}   -- Globale Tabelle für alle HUD-IDs
-local player_states = {} -- Tabelle für Sprint-, Ausdauer- und Verbrauchs-Logik
+survival_hud_data = {}   -- Global table for all HUD IDs
+local player_states = {} -- Table for sprint, stamina, and consumption logic
 
 -- =========================================================================
 -- CONFIGURATION
 -- =========================================================================
-local SPRINT_STAMINA_DRAIN = 2.0  -- Ausdauer-Abzug beim Sprinten
+local SPRINT_STAMINA_DRAIN = 2.0  -- Stamina drain while sprinting
 
--- Wie viele Sekunden vergehen, bis 1 Punkt HUNGER abgezogen wird:
+-- Seconds required to drain 1 point of HUNGER:
 local SECONDS_PER_HUNGER_STAND  = 90.0
 local SECONDS_PER_HUNGER_WALK   = 50.0
 local SECONDS_PER_HUNGER_SPRINT = 15.0
 
--- Wie viele Sekunden vergehen, bis 1 Punkt DURST abgezogen wird:
+-- Seconds required to drain 1 point of THIRST:
 local SECONDS_PER_THIRST_STAND  = 70.0
 local SECONDS_PER_THIRST_WALK   = 40.0
 local SECONDS_PER_THIRST_SPRINT = 10.0
@@ -25,7 +25,7 @@ if minetest.settings then
 end
 
 -- =========================================================================
--- 1. HUD REGISTRIEREN & AUFBAUEN
+-- 1. REGISTER & BUILD HUD
 -- =========================================================================
 
 local function add_hud_element(player, name, def)
@@ -50,7 +50,7 @@ minetest.register_on_joinplayer(function(player)
     local hotbar_width = 360
     local half_hotbar = hotbar_width / 2
 
-    -- LINKS: Leben & Rüstung
+    -- LEFT: Health & Armor
     add_hud_element(player, "health", {
         hud_elem_type = "statbar", position = {x = 0.5, y = 1},
         text = "heart_full.png", background = "heart_empty.png",
@@ -65,7 +65,7 @@ minetest.register_on_joinplayer(function(player)
         offset = {x = -half_hotbar, y = -110}, size = {x = 16, y = 16}, alignment = {x = 1, y = 1},
     })
 
-    -- RECHTS: Hunger & Durst
+    -- RIGHT: Hunger & Thirst
     add_hud_element(player, "hunger", {
         hud_elem_type = "statbar", position = {x = 0.5, y = 1},
         text = "hunger_full.png", background = "hunger_empty.png",
@@ -80,7 +80,7 @@ minetest.register_on_joinplayer(function(player)
         offset = {x = half_hotbar, y = -110}, size = {x = 16, y = 16}, direction = 1, alignment = {x = -1, y = 1},
     })
 
-    -- OBEN: Temperatur, Ausdauer, Sauerstoff
+    -- TOP: Temperature, Stamina, Oxygen
     add_hud_element(player, "temp_bar", {
         hud_elem_type = "statbar", position = {x = 0.5, y = 1},
         text = "bar_temp.png", background = "bar_background.png",
@@ -102,17 +102,17 @@ minetest.register_on_joinplayer(function(player)
         offset = {x = -half_hotbar, y = -150}, size = {x = 76, y = 10}, alignment = {x = 1, y = 0},
     })
 
-    -- Biom & Temperatur Textanzeige
+    -- Biome & Temperature Text Display
     add_hud_element(player, "biome_text", {
         hud_elem_type = "text", position = {x = 0.5, y = 1},
         offset = {x = -half_hotbar, y = -165},
-        text = "Biom: Laden... | 0°C",
+        text = "Biome: Loading... | 0°C",
         number = 0xFFFFFF,
         alignment = {x = 1, y = 0},
         scale = {x = 200, y = 20},
     })
 
-    -- Initiale Werte laden
+    -- Load initial values
     local meta = player:get_meta()
 
     local current_hunger = meta:get_int("survival_hunger")
@@ -147,7 +147,7 @@ end)
 
 
 -- =========================================================================
--- 2. ESSEN & TRINKEN EVENTS
+-- 2. EAT & DRINK EVENTS
 -- =========================================================================
 minetest.register_on_item_eat(function(hp_change, replace_with_item, itemstack, user, pointed_thing)
     if user and user:is_player() then
@@ -173,7 +173,7 @@ end)
 
 
 -- =========================================================================
--- 3. LEBEN EVENT-LISTENER
+-- 3. HEALTH EVENT LISTENER
 -- =========================================================================
 minetest.register_on_player_hpchange(function(player, hp_change, reason)
     local name = player:get_player_name()
@@ -188,7 +188,7 @@ end)
 
 
 -- =========================================================================
--- 4. GLOBALE UPDATES (DTIME STEUERUNG)
+-- 4. GLOBAL UPDATES (DTIME CONTROL)
 -- =========================================================================
 local timer_fast = 0
 local timer_slow = 0
@@ -200,7 +200,7 @@ minetest.register_globalstep(function(dtime)
     timer_temp = timer_temp + dtime
 
     -- ==========================================
-    -- JEVEN FRAME: Minecraft Flugmechanik & Sprinten
+    -- EVERY FRAME: Minecraft Flight Mechanics & Sprinting
     -- ==========================================
     for _, player in ipairs(minetest.get_connected_players()) do
         local name = player:get_player_name()
@@ -210,7 +210,7 @@ minetest.register_globalstep(function(dtime)
         if state then
             local is_creative = minetest.is_creative_enabled(name)
 
-            -- DETEKTION: DOPPEL-LEERTASTE FÜR FLUGMODUS
+            -- DETECTION: DOUBLE SPACE FOR FLIGHT MODE
             if is_creative then
                 local current_time = minetest.get_us_time() / 1000000
                 if controls.jump and not state.was_jump_pressed then
@@ -218,19 +218,19 @@ minetest.register_globalstep(function(dtime)
                         state.is_flying = not state.is_flying
 
                         if state.is_flying then
-                            -- Schwerkraft aufheben und Reibung erhöhen für perfektes Schweben
+                            -- Remove gravity and increase friction for perfect hovering
                             player:set_physics_override({gravity = 0, speed = 1.0})
                         else
-                            -- Normale Physik wiederherstellen
+                            -- Restore normal physics
                             player:set_physics_override({gravity = 1.0, speed = 1.0})
-                            player:set_velocity({x=0, y=-2, z=0}) -- Sanft nach unten bewegen
+                            player:set_velocity({x=0, y=-2, z=0}) -- Gently move downwards
                         end
                     end
                     state.last_jump_press_time = current_time
                 end
                 state.was_jump_pressed = controls.jump
 
-                -- FLUGSTEUERUNG (Minecraft Style Höhenkontrolle)
+                -- FLIGHT CONTROL (Minecraft Style Altitude Control)
                 if state.is_flying then
                     local vel = player:get_velocity() or {x=0, y=0, z=0}
                     local fly_speed = 6.0
@@ -240,19 +240,19 @@ minetest.register_globalstep(function(dtime)
                     elseif controls.sneak then
                         player:set_velocity({x = vel.x, y = -fly_speed, z = vel.z})
                     else
-                        -- Absolut fixes Schweben auf der Y-Achse, wenn nichts gedrückt wird
+                        -- Absolutely fixed hover on the Y-axis when nothing is pressed
                         player:set_velocity({x = vel.x, y = 0, z = vel.z})
                     end
                 end
             else
-                -- Sicherheits-Reset für Survival-Modus
+                -- Safety reset for survival mode
                 if state.is_flying or state.last_creative_state ~= false then
                     state.is_flying = false
                     player:set_physics_override({gravity = 1.0, fly = false, speed = 1.0})
                 end
             end
 
-            -- MODUS-WECHSEL CLEANDOWN
+            -- MODE SWITCH CLEAN-DOWN
             if state.last_creative_state ~= is_creative then
                 local privs = minetest.get_player_privs(name)
                 if is_creative then
@@ -266,7 +266,7 @@ minetest.register_globalstep(function(dtime)
                 state.last_creative_state = is_creative
             end
 
-            -- AUSDAUER & SPRINT LOGIK
+            -- STAMINA & SPRINT LOGIC
             local current_time = minetest.get_us_time() / 1000000
             if controls.up and not state.was_w_pressed then
                 if (current_time - state.last_w_press_time) <= 0.3 then
@@ -310,7 +310,7 @@ minetest.register_globalstep(function(dtime)
                 player:hud_change(survival_hud_data[name]["stamina_bar"], "number", math.floor(state.stamina))
             end
 
-            -- HUNGER & DURST VERBRAUCH
+            -- HUNGER & THIRST CONSUMPTION
             if not is_creative then
                 local hunger_loss_per_second = 1.0 / SECONDS_PER_HUNGER_STAND
                 local thirst_loss_per_second = 1.0 / SECONDS_PER_THIRST_STAND
@@ -333,7 +333,7 @@ minetest.register_globalstep(function(dtime)
     end
 
     -- ==========================================
-    -- SCHNELLE UPDATES (Alle 0.5s - HUD Sync & Biom/Celsius)
+    -- FAST UPDATES (Every 0.5s - HUD Sync & Biome/Celsius)
     -- ==========================================
     if timer_fast >= 0.5 then
         timer_fast = 0
@@ -369,7 +369,7 @@ minetest.register_globalstep(function(dtime)
                     player:hud_change(survival_hud_data[name]["stamina_bar"], "number", math.floor(state.stamina))
                 end
 
-                -- DYNAMISCHER SAUERSTOFF
+                -- DYNAMIC OXYGEN
                 local breath = player:get_breath()
                 if breath >= 10 then
                     player:hud_change(survival_hud_data[name]["oxygen_bar"], "text", "")
@@ -384,22 +384,22 @@ minetest.register_globalstep(function(dtime)
                     player:hud_change(survival_hud_data[name]["oxygen_bar"], "number", display_breath)
                 end
 
-                -- BIOM-ANZEIGE & CELSIUS UMRECHNUNG
+                -- BIOME DISPLAY & CELSIUS CONVERSION
                 local temp_val = meta:get_float("survival_temp")
-                -- Umrechnung: Skala 0 bis 20 wird gemappt auf -15°C bis +45°C
+                -- Conversion: Scale 0 to 20 is mapped to -15°C to +45°C
                 local celsius = math.floor((temp_val * 3) - 15)
 
                 local biome_data = minetest.get_biome_data(pos)
-                local display_biome_name = "Unbekannt"
+                local display_biome_name = "Unknown"
                 if biome_data and biome_data.biome then
-                    local raw_name = minetest.get_biome_name(biome_data.biome) or "Unbekannt"
+                    local raw_name = minetest.get_biome_name(biome_data.biome) or "Unknown"
                     local clean_name = raw_name:match(":(.+)") or raw_name
                     display_biome_name = clean_name:sub(1,1):upper() .. clean_name:sub(2):gsub("_", " ")
                 end
 
-                player:hud_change(survival_hud_data[name]["biome_text"], "text", "Biom: " .. display_biome_name .. " | " .. celsius .. "°C")
+                player:hud_change(survival_hud_data[name]["biome_text"], "text", "Biome: " .. display_biome_name .. " | " .. celsius .. "°C")
 
-                -- RÜSTUNG
+                -- ARMOR
                 if armor and armor.def and armor.def[name] then
                     local armor_level = armor.def[name].level or 0
                     local armor_hud_val = math.floor(armor_level / 5)
@@ -409,7 +409,7 @@ minetest.register_globalstep(function(dtime)
                     player:hud_change(survival_hud_data[name]["armor"], "number", 0)
                 end
 
-                -- TRINKEN
+                -- DRINKING
                 if not is_creative then
                     local node_feet = minetest.get_node({x = pos.x, y = pos.y + 0.1, z = pos.z}).name
                     local node_head = minetest.get_node({x = pos.x, y = pos.y + 1.5, z = pos.z}).name
@@ -430,7 +430,7 @@ minetest.register_globalstep(function(dtime)
     end
 
     -- ==========================================
-    -- MITTELSCHNELLE UPDATES (Alle 2s - Temperatur-Skript)
+    -- MEDIUM UPDATES (Every 2s - Temperature Script)
     -- ==========================================
     if timer_temp >= 2.0 then
         timer_temp = 0
@@ -469,7 +469,7 @@ minetest.register_globalstep(function(dtime)
                 meta:set_float("survival_temp", temp)
                 player:hud_change(survival_hud_data[name]["temp_bar"], "number", temp)
 
-                -- Schutz im Kreativmodus greift absolut!
+                -- Extreme temperature protection in creative mode applies absolutely!
                 if (temp >= 20 or temp <= 0) and not minetest.is_creative_enabled(name) then
                     player:set_hp(player:get_hp() - 1)
                 end
@@ -478,7 +478,7 @@ minetest.register_globalstep(function(dtime)
     end
 
     -- ==========================================
-    -- LANGSAME UPDATES (Alle 10s - Schaden)
+    -- SLOW UPDATES (Every 10s - Damage)
     -- ==========================================
     if timer_slow >= 10.0 then
         timer_slow = 0

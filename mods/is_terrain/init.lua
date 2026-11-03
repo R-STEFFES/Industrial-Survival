@@ -1,63 +1,63 @@
 -- is_terrain/init.lua
--- Einstiegspunkt des Weltgenerator-Mods
--- Lädt alle Teilmodule in der richtigen Reihenfolge
+-- Entry point of the world generator mod
+-- Loads all submodules in the correct order
 
 is_terrain = {}
 
 local modpath = minetest.get_modpath("is_terrain")
 local mg_name = minetest.get_mapgen_setting("mg_name")
 
-minetest.log("action", "[is_terrain] Lade realistischen Weltgenerator (Mapgen: " .. mg_name .. ")")
+minetest.log("action", "[is_terrain] Loading realistic world generator (Mapgen: " .. mg_name .. ")")
 
 -------------------------------------------------------------------------------
--- MAPGEN-ALIASES
+-- MAPGEN ALIASES
 -------------------------------------------------------------------------------
 dofile(modpath .. "/aliases.lua")
 
 -------------------------------------------------------------------------------
--- WICHTIG: BIOME IMMER LADEN!
--- Die Biome müssen zwingend vor allem anderen registriert werden, damit
--- Geologie, Erze, Dekorationen und der Custom-Mapgen darauf zugreifen können.
+-- IMPORTANT: ALWAYS LOAD BIOMES!
+-- Biomes must be registered before everything else so that
+-- geology, ores, decorations, and the custom mapgen can access them.
 -------------------------------------------------------------------------------
 dofile(modpath .. "/biomes.lua")
 
 -------------------------------------------------------------------------------
--- WEICHE: Singlenode vs. normaler Mapgen
+-- BRANCH: Singlenode vs. normal mapgen
 -------------------------------------------------------------------------------
 
 if mg_name == "singlenode" then
     ----------------------------------------------------------------------------
-    -- SINGLENODE-PFAD
+    -- SINGLENODE PATH
     ----------------------------------------------------------------------------
-    minetest.log("action", "[is_terrain] Singlenode-Modus: Custom Terrain Generator Pipeline aktiv.")
+    minetest.log("action", "[is_terrain] Singlenode mode: Custom Terrain Generator Pipeline active.")
 
-    -- Geologische Schichten
+    -- Geological strata
     dofile(modpath .. "/geology.lua")
 
-    -- Erzverteilung
+    -- Ore distribution
     dofile(modpath .. "/ores.lua")
 
-    -- Dekorationen
+    -- Decorations
     dofile(modpath .. "/decorations.lua")
 
-    -- Custom Terrain Generator (on_generated-Callback)
+    -- Custom Terrain Generator (on_generated callback)
     dofile(modpath .. "/mapgen_custom.lua")
 
 else
     ----------------------------------------------------------------------------
-    -- NORMALER MAPGEN-PFAD (v7, v5, flat, carpathian, …)
+    -- NORMAL MAPGEN PATH (v7, v5, flat, carpathian, etc.)
     ----------------------------------------------------------------------------
-    minetest.log("action", "[is_terrain] Normaler Mapgen-Modus (" .. mg_name .. "): Standard-Pipeline aktiv.")
+    minetest.log("action", "[is_terrain] Normal mapgen mode (" .. mg_name .. "): Standard pipeline active.")
 
-    -- Geologische Schichten
+    -- Geological strata
     dofile(modpath .. "/geology.lua")
 
-    -- Erzverteilung
+    -- Ore distribution
     dofile(modpath .. "/ores.lua")
 
-    -- Dekorationen
+    -- Decorations
     dofile(modpath .. "/decorations.lua")
 
 end
 
-minetest.log("action", "[is_terrain] Weltgenerator vollständig geladen.")
+minetest.log("action", "[is_terrain] World generator fully loaded.")

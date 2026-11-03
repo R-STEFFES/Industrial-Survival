@@ -1,22 +1,22 @@
 -- ==========================================================================
--- Mod: is_mobile - Initialisierung
+-- Mod: is_mobile - Initialization
 -- ==========================================================================
 
 is_mobile = {
-    open_planes = {} -- Speichert, welcher Spieler gerade welches Flugzeug-GUI offen hat
+    open_planes = {} -- Stores which player currently has which airplane GUI open
 }
 
 local modpath = minetest.get_modpath(minetest.get_current_modname())
 
--- Lade die Flugzeug-Logik (Entity)
+-- Load airplane logic (entity)
 dofile(modpath .. "/airplane_logic.lua")
 
--- Lade die Rezepte
+-- Load recipes
 dofile(modpath .. "/recipes.lua")
 
--- Spawnhilfe-Item (Das Item, das man in der Hand hält)
+-- Spawn helper item (The item held in hand)
 minetest.register_craftitem("is_mobile:airplane_item", {
-    description = "Flugzeug (is_mobile)",
+    description = "Airplane (is_mobile)",
     inventory_image = "is_mobile_flieger_item.png",
     wield_image = "is_mobile_flieger_item.png",
     stack_max = 1,
@@ -26,7 +26,7 @@ minetest.register_craftitem("is_mobile:airplane_item", {
         local pos = pointed_thing.above
         pos.y = pos.y + 0.5
 
-        -- Entity spawnen
+        -- Spawn entity
         local ent = minetest.add_entity(pos, "is_mobile:airplane")
         if ent and not minetest.settings:get_bool("creative_mode") then
             itemstack:take_item()

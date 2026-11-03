@@ -1,7 +1,7 @@
 -- is_core/recipes.lua
 
 for _, elem in ipairs(elements) do
-    -- NEU: 9 Nuggets direkt zu einem Barren (Ingot) craften
+    -- NEW: Craft 9 nuggets directly into an ingot
     minetest.register_craft({
         output = "is_core:ingot_" .. elem.name,
         recipe = {
@@ -20,15 +20,15 @@ for _, elem in ipairs(elements) do
         }
     })
 
-    -- Schmelzen: Klumpen -> Ingot (Beibehalten als Notlösung, falls kein Pulverizer da ist)
+    -- Smelting: Lump -> Ingot (Kept as a fallback in case there is no pulverizer)
     minetest.register_craft({
         type = "cooking",
         output = "is_core:ingot_" .. elem.name,
         recipe = "is_core:lump_" .. elem.name,
-        cooktime = 7 -- Etwas langsamer, da Pulverisieren effizienter sein soll
+        cooktime = 7 -- Slightly slower, since pulverizing should be more efficient
     })
 
-    -- Schmelzen: Staub (Powder) -> Ingot
+    -- Smelting: Powder -> Ingot
     minetest.register_craft({
         type = "cooking",
         output = "is_core:ingot_" .. elem.name,
@@ -37,13 +37,13 @@ for _, elem in ipairs(elements) do
     })
 end
 -------------------------------------------------------------------------------
--- TON- UND ZIEGEL-REZEPTE (NEU)
+-- CLAY AND BRICK RECIPES (NEW)
 -------------------------------------------------------------------------------
 
 local clay_colors = { "brown", "yellow", "red", "grey" }
 
 for _, color in ipairs(clay_colors) do
-    -- 1. Ofen: Jede Farbe Raw Clay -> Default Tonziegel (deine Notlösung/Standard)
+    -- 1. Furnace: Any color Raw Clay -> Default Clay Brick (your fallback/standard)
     minetest.register_craft({
         type = "cooking",
         output = "default:clay_brick",
@@ -51,8 +51,8 @@ for _, color in ipairs(clay_colors) do
         cooktime = 3,
     })
 
-    -- 2. Crafting: Raw Clay reinigen (z.B. mit einem Sieb oder einfach 1:1, hier als Platzhalter 1:1)
-    -- Tipp: Wenn du einen Pulverizer/Sifter baust, kannst du das später dorthin verlegen.
+    -- 2. Crafting: Clean raw clay (e.g., with a sieve or simply 1:1, used here as a 1:1 placeholder)
+    -- Tip: If you build a pulverizer/sifter, you can move this there later.
     minetest.register_craft({
         output = "is_core:clay_clean_" .. color,
         recipe = {
@@ -60,7 +60,7 @@ for _, color in ipairs(clay_colors) do
         }
     })
 
-    -- 3. Ofen: Clean Clay -> Farbige Clean Clay Bricks (Items)
+    -- 3. Furnace: Clean Clay -> Colored Clean Clay Bricks (Items)
     minetest.register_craft({
         type = "cooking",
         output = "is_core:brick_clean_" .. color,
@@ -68,7 +68,7 @@ for _, color in ipairs(clay_colors) do
         cooktime = 4,
     })
 
-    -- 4. Crafting: 4x Farbige Bricks (2x2) -> Farbiger Ziegelblock
+    -- 4. Crafting: 4x Colored Bricks (2x2) -> Colored Brick Block
     minetest.register_craft({
         output = "is_core:brick_block_" .. color,
         recipe = {

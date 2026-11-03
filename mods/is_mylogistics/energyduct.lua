@@ -1,9 +1,9 @@
 -- =======================================================================
--- 3. STROMKABEL (Aktivierte Energieverteilung)
+-- 3. ENERGY CABLE (Activated Energy Distribution)
 -- =======================================================================
 
 minetest.register_node("is_mylogistics:cable", {
-    description = "Stromkabel (Kupfer)",
+    description = "Energy Cable (Copper)",
     drawtype = "nodebox",
     paramtype = "light",
     tiles = {"mylogistics_cable.png"},
@@ -35,26 +35,26 @@ minetest.register_node("is_mylogistics:cable", {
         local consumers = {}
         local neighbor_cables = {}
 
-        -- Scan der direkten Umgebung
+        -- Scan immediate surroundings
         for _, dir in ipairs(directions) do
             local neighbor_pos = vector.add(pos, dir)
             local n_name = minetest.get_node(neighbor_pos).name
             local n_def = minetest.registered_nodes[n_name]
 
             if n_def then
-                -- Falls es ein anderes Kabel ist, merken zum Aufwecken
+                -- If it's another cable, remember to wake it up
                 if n_name == "is_mylogistics:cable" then
                     table.insert(neighbor_cables, neighbor_pos)
                 else
                     local nmeta = minetest.get_meta(neighbor_pos)
                     if nmeta then
-                        -- Ist es eine explizite Energiequelle?
+                        -- Is it an explicit energy source?
                         if n_def.is_energy_source then
                             local n_energy = nmeta:get_int("energy")
                             if n_energy > 0 then
                                 table.insert(sources, neighbor_pos)
                             end
-                        -- Ist es ein expliziter Verbraucher?
+                        -- Is it an explicit consumer?
                         elseif n_def.is_energy_consumer then
                             local n_energy = nmeta:get_int("energy")
                             local n_max = nmeta:get_int("max_energy")
@@ -67,9 +67,9 @@ minetest.register_node("is_mylogistics:cable", {
             end
         end
 
-        -- Energie-Transfer ausführen
+        -- Execute energy transfer
         if #sources > 0 and #consumers > 0 then
-            -- Jedes Kabel verarbeitet maximal 200 EU pro Sekunde
+            -- Each cable processes a maximum of 200 EU per second
             local max_transfer = 200
             local per_consumer = math.floor(max_transfer / #consumers)
 
@@ -90,11 +90,11 @@ minetest.register_node("is_mylogistics:cable", {
 
                         consumer.meta:set_int("energy", consumer.current + drawn)
 
-                        -- Verbraucher-Timer starten falls nötig
+                        -- Start consumer timer if necessary
                         local t = minetest.get_node_timer(consumer.pos)
                         if not t:is_started() then t:start(1.0) end
 
-                        -- Angrenzende Kabel ebenfalls aufwecken, damit der Strom fließt
+                        -- Wake up adjacent cables as well so energy flows
                         for _, c_pos in ipairs(neighbor_cables) do
                             local ct = minetest.get_node_timer(c_pos)
                             if not ct:is_started() then ct:start(1.0) end
