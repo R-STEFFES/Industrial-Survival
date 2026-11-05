@@ -2,6 +2,8 @@
 -- MYLOGISTICS - FLUIDUCTS (BALANCED FLOW & DIRECTION FIX)
 -- =======================================================================
 
+local S = minetest.get_translator("is_mylogistics")
+
 local directions = {
     {x=0, y=1, z=0},  {x=0, y=-1, z=0}, -- Vertical
     {x=1, y=0, z=0},  {x=-1, y=0, z=0}, -- Horizontal X
@@ -164,9 +166,9 @@ local function process_fluid_transport(pos)
         if minetest.registered_nodes[base_name .. "_" .. fluid] then
             target_node = base_name .. "_" .. fluid
         end
-        meta:set_string("infotext", "Fluiduct (" .. fluid .. ")\nStatus: Active")
+        meta:set_string("infotext", S("Fluiduct (") .. fluid .. S(")\nStatus: Active"))
     else
-        meta:set_string("infotext", "Fluiduct\nStatus: Empty")
+        meta:set_string("infotext", S("Fluiduct\nStatus: Empty"))
     end
 
     if node_name ~= target_node then
@@ -187,7 +189,7 @@ local function register_duct(name, desc, tiles, alpha)
         if v.tex ~= "" then node_tiles[1] = v.tex .. node_tiles[1] end
 
         minetest.register_node(name .. v.suffix, {
-            description = desc,
+            description = S(desc),
             drawtype = "nodebox",
             paramtype = "light",
             use_texture_alpha = alpha,

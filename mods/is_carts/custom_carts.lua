@@ -1,5 +1,5 @@
 -- is_carts/custom_carts.lua
-local S = carts.get_translator
+local S = minetest.get_translator("is_carts")
 
 -- Get base cart as clone template
 local base_cart = minetest.registered_entities["carts:cart"]
@@ -90,9 +90,9 @@ function motor_cart:on_rightclick(clicker)
 
 		-- The formspec (text display instead of faulty image logic)
 		local formspec = "size[8,6.5]" ..
-			"label[1.8,0.3;Motor-Cart Fuel (Coal, Wood, etc.)]" ..
+			"label[1.8,0.3;" .. S("Motor-Cart Fuel (Coal, Wood, etc.)") .. "]" ..
 			"list[detached:" .. inv_name .. ";fuel;3.5,0.8;1,1]" ..
-			"label[3.3,2.0;Energy: " .. percent .. "%]" .. -- Text display: Safe and independent of images!
+			"label[3.3,2.0;" .. S("Energy: ") .. percent .. "%]" .. -- Text display: Safe and independent of images!
 			"list[current_player;main;0,2.5;8,4]" ..
 			"listring[detached:" .. inv_name .. ";fuel]" ..
 			"listring[current_player;main]"
@@ -200,7 +200,7 @@ minetest.register_entity("is_carts:motor_cart", motor_cart)
 
 -- The portable item for placement
 minetest.register_craftitem("is_carts:motor_cart", {
-	description = "Motor-Cart (Industrial Survival Edition)",
+	description = S("Motor-Cart (Industrial Survival Edition)"),
 	inventory_image = "is_carts_motor_cart_item.png",
 	on_place = function(itemstack, placer, pointed_thing)
 		if pointed_thing.type ~= "node" then return end

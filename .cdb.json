@@ -1,0 +1,20 @@
+{
+    "$schema": "https://content.luanti.org/api/cdb_schema/",
+    "type": "GAME",
+    "title": "Industrial Survival",
+    "short_description": "A realistic industrial survival game focused on automation, exploration, resources and complex production chains.",
+    "dev_state": "ACTIVELY_DEVELOPED",
+    "license": "MIT",
+    "media_license": "CC-BY-SA-4.0",
+    "ai_disclosure": "ASSISTED",
+    "tags": [
+        "survival",
+        "technology",
+        "building",
+        "crafting",
+        "transport",
+        "custom_mapgen"
+    ],
+    "content_warnings": [],
+    "long_description": "Industrial Survival is a standalone game for Luanti (formerly Minetest) with a strong focus on realism, automation and exploration.\n\nFrom humble beginnings to complex industrial manufacturing - set the foundation for your own industrial empire.\n\n## Features\n\n* **Complex industry** - fluid tanks, ducts and intricate production chains built on a full energy network.\n* **Geology based worldgen** - rock strata of limestone, basalt and granite with 43 geologically placed elements instead of a flat ore list.\n* **Machines** - coal generator, battery, electric furnace, pulverizer, alloy smelter, autocrafter, gold washer, fluid filler, quarry and steam pump.\n* **Logistics** - item, fluid and energy ducts with servo and filter upgrades.\n* **Mobility** - motorised minecarts with coupling chains, hyperspeed rails and a coal powered airplane.\n* **Survival systems** - health, oxygen, hunger, stamina and temperature, plus armor and tools made from every element.\n\n## Languages\n\nThe source strings are English. A German translation is included, and the game is ready for additional community translations.\n\n## Note\n\nIndustrial Survival runs on the Luanti engine and is built on top of Minetest Game."
+}

@@ -112,7 +112,7 @@ end
 local coupling_memory = {}
 
 minetest.register_craftitem("is_carts:coupling_chain", {
-	description = "Coupling Chain\nClick the locomotive first, then wagon 1, then wagon 2...",
+	description = S("Coupling Chain\nClick the locomotive first, then wagon 1, then wagon 2..."),
 	inventory_image = "is_carts_coupling_chain.png",
 	stack_max = 1,
 	on_use = function(itemstack, user, pointed_thing)
@@ -134,7 +134,7 @@ minetest.register_craftitem("is_carts:coupling_chain", {
 				-- Clicking the SAME cart cancels chain formation
 				coupling_memory[pname] = nil
 				ent.leader_id = nil
-				minetest.chat_send_player(pname, "[Coupling] Released! This cart is now free again.")
+				minetest.chat_send_player(pname, S("[Coupling] Released! This cart is now free again."))
 				return
 			end
 
@@ -145,11 +145,11 @@ minetest.register_craftitem("is_carts:coupling_chain", {
 			-- This allows you to directly click the next cart to build a long train!
 			coupling_memory[pname] = obj
 
-			minetest.chat_send_player(pname, "[Coupling] Connected! Now click the NEXT wagon behind it (or click this wagon again to stop).")
+			minetest.chat_send_player(pname, S("[Coupling] Connected! Now click the NEXT wagon behind it (or click this wagon again to stop)."))
 		else
 			-- Start of chain formation
 			coupling_memory[pname] = obj
-			minetest.chat_send_player(pname, "[Coupling] Locomotive marked! Now click the wagon directly behind it.")
+			minetest.chat_send_player(pname, S("[Coupling] Locomotive marked! Now click the wagon directly behind it."))
 		end
 
 		return itemstack

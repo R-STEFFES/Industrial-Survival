@@ -2,18 +2,20 @@
 -- 2. BATTERY BLOCK (Configurable: Input / Output)
 -- =======================================================================
 
+local S = minetest.get_translator("is_machines")
+
 function is_machines.update_battery_formspec(pos)
     local meta = minetest.get_meta(pos)
     local energy = meta:get_int("energy")
     local max_energy = meta:get_int("max_energy")
     local mode = meta:get_string("mode")
 
-    local mode_label = mode == "input" and "MODE: CHARGING (INPUT)" or "MODE: DISCHARGING (OUTPUT)"
-    local button_label = mode == "input" and "Switch to Output" or "Switch to Input"
+    local mode_label = mode == "input" and S("MODE: CHARGING (INPUT)") or S("MODE: DISCHARGING (OUTPUT)")
+    local button_label = mode == "input" and S("Switch to Output") or S("Switch to Input")
 
     local formspec = "size[8,5]" ..
-        "label[0.5,0.5;--- RECONFIGURABLE BATTERY ---]" ..
-        "label[0.5,1.2;Storage: " .. energy .. " / " .. max_energy .. " EU]" ..
+        "label[0.5,0.5;" .. S("--- RECONFIGURABLE BATTERY ---") .. "]" ..
+        "label[0.5,1.2;" .. S("Storage: ") .. energy .. " / " .. max_energy .. " EU]" ..
         "label[0.5,1.8;" .. mode_label .. "]" ..
         "button[0.5,2.3;4,0.8;toggle_mode;" .. button_label .. "]" ..
         "box[0.5,3.5;7,0.3;#333333]"
@@ -27,8 +29,8 @@ function is_machines.update_battery_formspec(pos)
 end
 
 minetest.register_node("is_machines:battery", {
-    description = "Accumulator (Configurable)",
-    tiles = {"stimachines_battery_top.png", "stimachines_battery_bottom.png", "stimachines_battery_side.png"},
+    description = S("Accumulator (Configurable)"),
+    tiles = {"is_machines_battery_top.png", "is_machines_battery_bottom.png", "is_machines_battery_side.png"},
     groups = {cracky = 2, technic_machine = 1, machine_power = 1},
     is_energy_consumer = true, -- In input mode: Receive energy from the grid
 
@@ -37,7 +39,7 @@ minetest.register_node("is_machines:battery", {
         meta:set_int("energy", 0)
         meta:set_int("max_energy", 50000)
         meta:set_string("mode", "input")
-        meta:set_string("infotext", "Battery: Ready.\nMode: INPUT")
+        meta:set_string("infotext", S("Battery: Ready.\nMode: INPUT"))
         is_machines.update_battery_formspec(pos)
     end,
 
@@ -59,7 +61,7 @@ minetest.register_node("is_machines:battery", {
         local energy = meta:get_int("energy")
         local max_energy = meta:get_int("max_energy")
 
-        meta:set_string("infotext", "Battery: Active (" .. mode:upper() .. ")\nEnergy: " .. energy .. " / " .. max_energy .. " EU")
+        meta:set_string("infotext", S("Battery: Active (") .. mode:upper() .. S(")\nEnergy: ") .. energy .. " / " .. max_energy .. " EU")
 
         -- If the battery is in output mode, it actively charges neighboring machines
         if mode == "output" and energy > 0 then

@@ -1,0 +1,26 @@
+# textdomain: is_mylogistics
+Fluiduct (=Fluiduct (
+)@nStatus: Active=)@nStatus: Aktiv
+Fluiduct@nStatus: Empty=Fluiduct@nStatus: Leer
+Fluiduct (Standard)=Fluiduct (Standard)
+Fluiduct (Glass)=Fluiduct (Glas)
+Upgrade on Pipe (=Upgrade am Rohr (
+Mode: Blacklist=Modus: Blacklist
+Mode: Whitelist=Modus: Whitelist
+Active (Extraction)=Aktiv (Extraktion)
+Disabled (Passive)=Deaktiviert (Passiv)
+Filter Slots (3x3):=Filter-Slots (3x3):
+Servo@nRight-click a pipe next to a chest to attach it.=Servo@nRechtsklick auf ein Rohr neben einer Truhe zum Anbringen.
+No chest found at pipe!=Keine Truhe am Rohr gefunden!
+Servo installed on chest!=Servo an Truhe angebracht!
+Filter@nRight-click a pipe next to a chest to attach it.=Filter@nRechtsklick auf ein Rohr neben einer Truhe zum Anbringen.
+Filter installed on chest!=Filter an Truhe angebracht!
+Itemduct=Itemduct
+Transparent Itemduct=Transparentes Itemduct
+Itemduct with Servo=Itemduct mit Servo
+Transparent Itemduct with Servo=Transparentes Itemduct mit Servo
+Itemduct with Filter=Itemduct mit Filter
+Transparent Itemduct with Filter=Transparentes Itemduct mit Filter
+Energy Cable (Copper)=Energiekabel (Kupfer)
+Industrial Survival Logistics=Industrial Survival Logistik
+Adds item, fluid and energy ducts with servo and filter upgrades for automated transport.=Fügt Item- - Fluid- und Energieleitungen mit Servo- und Filter-Upgrades für automatisierten Transport hinzu.

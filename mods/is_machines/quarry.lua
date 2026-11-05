@@ -2,6 +2,8 @@
 -- QUARRY (MINING DRILL) - With Preview, 4 Upgrades (Unstackable) & Clearing
 -- =======================================================================
 
+local S = minetest.get_translator("is_machines")
+
 -- Global storage for active entities (prevents duplicate spawning)
 is_machines.quarry_entities = is_machines.quarry_entities or {}
 
@@ -113,56 +115,56 @@ function is_machines.update_quarry_formspec(pos)
     local max_allowed_size = 16 * math.pow(2, range_cards)
 
     -- Translate status text
-    local status_msg = "Ready."
-    if status == "building" then status_msg = "Clearing & Building Frame..."
-    elseif status == "building_full" then status_msg = "Framing blocked: FULL!"
-    elseif status == "clearing" then status_msg = "Clearing Interior..."
-    elseif status == "clearing_full" then status_msg = "Interior blocked: FULL!"
-    elseif status == "digging" then status_msg = "Mining..."
-    elseif status == "full" then status_msg = "Inventory FULL! (Waiting...)"
-    elseif status == "paused" then status_msg = "Paused."
-    elseif status == "completed" then status_msg = "Complete."
+    local status_msg = S("Ready.")
+    if status == "building" then status_msg = S("Clearing & Building Frame...")
+    elseif status == "building_full" then status_msg = S("Framing blocked: FULL!")
+    elseif status == "clearing" then status_msg = S("Clearing Interior...")
+    elseif status == "clearing_full" then status_msg = S("Interior blocked: FULL!")
+    elseif status == "digging" then status_msg = S("Mining...")
+    elseif status == "full" then status_msg = S("Inventory FULL! (Waiting...)")
+    elseif status == "paused" then status_msg = S("Paused.")
+    elseif status == "completed" then status_msg = S("Complete.")
     end
 
     local formspec = "size[8,12.5]" ..
-        "label[0.5,0.5;--- QUARRY ---]" ..
+        "label[0.5,0.5;" .. S("--- QUARRY ---") .. "]" ..
 
         -- Settings
-        "field[0.5,1.5;1.5,1;size_x;Width (X);" .. size_x .. "]" ..
-        "field[2.3,1.5;1.5,1;size_z;Length (Z);" .. size_z .. "]"
+        "field[0.5,1.5;1.5,1;size_x;" .. S("Width (X)") .. ";" .. size_x .. "]" ..
+        "field[2.3,1.5;1.5,1;size_z;" .. S("Length (Z)") .. ";" .. size_z .. "]"
 
     if limit_depth == "true" then
-        formspec = formspec .. "field[4.1,1.5;1.5,1;depth;Depth (Y);" .. depth .. "]"
+        formspec = formspec .. "field[4.1,1.5;1.5,1;depth;" .. S("Depth (Y)") .. ";" .. depth .. "]"
     else
-        formspec = formspec .. "field[4.1,1.5;1.5,1;depth;Depth (Y);Infinite]"
+        formspec = formspec .. "field[4.1,1.5;1.5,1;depth;" .. S("Depth (Y)") .. ";" .. S("Infinite") .. "]"
     end
 
     -- Dynamic buttons
     if status == "idle" or status == "completed" then
-        formspec = formspec .. "button[6.0,1.2;1.5,0.8;start;Start]"
-        local preview_lbl = (preview == "true") and "Preview: ON" or "Preview: OFF"
+        formspec = formspec .. "button[6.0,1.2;1.5,0.8;start;" .. S("Start") .. "]"
+        local preview_lbl = (preview == "true") and S("Preview: ON") or S("Preview: OFF")
         formspec = formspec .. "button[6.0,2.1;1.5,0.6;toggle_preview;" .. preview_lbl .. "]"
     elseif status == "paused" then
-        formspec = formspec .. "button[6.0,1.2;1.5,0.6;resume;Resume]"
-        formspec = formspec .. "button[6.0,2.0;1.5,0.6;stop;Stop (Abort)]"
+        formspec = formspec .. "button[6.0,1.2;1.5,0.6;resume;" .. S("Resume") .. "]"
+        formspec = formspec .. "button[6.0,2.0;1.5,0.6;stop;" .. S("Stop (Abort)") .. "]"
     else
-        formspec = formspec .. "button[6.0,1.2;1.5,0.6;pause;Pause]"
-        formspec = formspec .. "button[6.0,2.0;1.5,0.6;stop;Stop (Abort)]"
+        formspec = formspec .. "button[6.0,1.2;1.5,0.6;pause;" .. S("Pause") .. "]"
+        formspec = formspec .. "button[6.0,2.0;1.5,0.6;stop;" .. S("Stop (Abort)") .. "]"
     end
 
-    local limit_btn_label = (limit_depth == "true") and "Limit: ON" or "Limit: OFF"
+    local limit_btn_label = (limit_depth == "true") and S("Limit: ON") or S("Limit: OFF")
     formspec = formspec .. "button[4.1,2.3;1.5,0.6;toggle_depth;" .. limit_btn_label .. "]"
 
     formspec = formspec ..
-        "label[0.5,2.7;Status: " .. status_msg .. " (Max Size: " .. max_allowed_size .. "x" .. max_allowed_size .. ")]" ..
-        "label[0.5,3.2;Energy: " .. energy .. " / " .. max_energy .. " EU]" ..
+        "label[0.5,2.7;" .. S("Status: ") .. status_msg .. S(" (Max Size: ") .. max_allowed_size .. "x" .. max_allowed_size .. ")]" ..
+        "label[0.5,3.2;" .. S("Energy: ") .. energy .. " / " .. max_energy .. " EU]" ..
 
         -- 4 Upgrade Slots
-        "label[0.5,3.8;Upgrades (4 slots max):]" ..
+        "label[0.5,3.8;" .. S("Upgrades (4 slots max):") .. "]" ..
         "list[context;upgrades;0.5,4.3;4,1;]" ..
 
         -- Output Inventory
-        "label[2.0,5.6;Extracted Resources:]" ..
+        "label[2.0,5.6;" .. S("Extracted Resources:") .. "]" ..
         "list[context;dst;2,6.1;4,2;]" ..
 
         -- Player Inventory
@@ -176,7 +178,7 @@ function is_machines.update_quarry_formspec(pos)
 end
 
 local quarry_def = {
-    description = "Quarry",
+    description = S("Quarry"),
     paramtype2 = "facedir",
     groups = {cracky = 2, technic_machine = 1, machine_item = 1},
     is_energy_consumer = true,
@@ -768,7 +770,7 @@ local quarry_def = {
         end
 
         meta:set_int("energy", energy)
-        meta:set_string("infotext", "Quarry: " .. status .. "\nEnergy: " .. energy .. " EU")
+        meta:set_string("infotext", S("Quarry: ") .. status .. S("\nEnergy: ") .. energy .. " EU")
         is_machines.update_quarry_formspec(pos)
 
         return true
@@ -796,9 +798,9 @@ local gantry_x_def = table.copy(entity_base)
 gantry_x_def.initial_properties = {
     visual = "cube",
     textures = {
-        "stimachines_machine_side.png^[colorize:#ffcc00:180", "stimachines_machine_side.png^[colorize:#111111:200",
-        "stimachines_machine_side.png^[colorize:#ffcc00:180", "stimachines_machine_side.png^[colorize:#ffcc00:180",
-        "stimachines_machine_side.png^[colorize:#ffcc00:180", "stimachines_machine_side.png^[colorize:#ffcc00:180"
+        "is_machines_machine_side.png^[colorize:#ffcc00:180", "is_machines_machine_side.png^[colorize:#111111:200",
+        "is_machines_machine_side.png^[colorize:#ffcc00:180", "is_machines_machine_side.png^[colorize:#ffcc00:180",
+        "is_machines_machine_side.png^[colorize:#ffcc00:180", "is_machines_machine_side.png^[colorize:#ffcc00:180"
     },
     visual_size = {x = 1, y = 0.2, z = 0.2},
     physical = false, pointable = false,
@@ -850,9 +852,9 @@ local gantry_carrier_def = table.copy(entity_base)
 gantry_carrier_def.initial_properties = {
     visual = "cube",
     textures = {
-        "stimachines_machine_top.png^[colorize:#333333:150", "stimachines_machine_bottom.png^[colorize:#ffaa00:180",
-        "stimachines_machine_side.png^[colorize:#333333:150", "stimachines_machine_side.png^[colorize:#333333:150",
-        "stimachines_machine_side.png^[colorize:#333333:150", "stimachines_machine_side.png^[colorize:#333333:150"
+        "is_machines_machine_top.png^[colorize:#333333:150", "is_machines_machine_bottom.png^[colorize:#ffaa00:180",
+        "is_machines_machine_side.png^[colorize:#333333:150", "is_machines_machine_side.png^[colorize:#333333:150",
+        "is_machines_machine_side.png^[colorize:#333333:150", "is_machines_machine_side.png^[colorize:#333333:150"
     },
     visual_size = {x = 0.6, y = 0.3, z = 0.6},
     physical = false, pointable = false,
@@ -903,9 +905,9 @@ local drill_pipe_def = table.copy(entity_base)
 drill_pipe_def.initial_properties = {
     visual = "cube",
     textures = {
-        "stimachines_machine_side.png^[colorize:#555555:200", "stimachines_machine_bottom.png^[colorize:#aa0000:200",
-        "stimachines_machine_side.png^[colorize:#777777:200", "stimachines_machine_side.png^[colorize:#777777:200",
-        "stimachines_machine_side.png^[colorize:#777777:200", "stimachines_machine_side.png^[colorize:#777777:200"
+        "is_machines_machine_side.png^[colorize:#555555:200", "is_machines_machine_bottom.png^[colorize:#aa0000:200",
+        "is_machines_machine_side.png^[colorize:#777777:200", "is_machines_machine_side.png^[colorize:#777777:200",
+        "is_machines_machine_side.png^[colorize:#777777:200", "is_machines_machine_side.png^[colorize:#777777:200"
     },
     visual_size = {x = 0.15, y = 1.0, z = 0.15},
     physical = false, pointable = false,
@@ -961,9 +963,9 @@ minetest.register_entity("is_machines:drill_pipe", drill_pipe_def)
 -- =======================================================================
 
 minetest.register_node("is_machines:quarry_frame", {
-    description = "Quarry Frame",
+    description = S("Quarry Frame"),
     drawtype = "nodebox",
-    tiles = {"stimachines_quarry_frame.png"},
+    tiles = {"is_machines_quarry_frame.png"},
     paramtype = "light", sunlight_propagates = true, light_source = 4,
     groups = {cracky = 3, not_in_creative_inventory = 1},
     pointable = false, walkable = true,
@@ -982,17 +984,17 @@ minetest.register_node("is_machines:quarry_frame", {
 
 local q_inactive = table.copy(quarry_def)
 q_inactive.tiles = {
-    "stimachines_machine_top.png",    "stimachines_machine_bottom.png",
-    "stimachines_machine_side.png",   "stimachines_machine_side.png",
-    "stimachines_machine_side.png",   "stimachines_quarry_front.png"
+    "is_machines_machine_top.png",    "is_machines_machine_bottom.png",
+    "is_machines_machine_side.png",   "is_machines_machine_side.png",
+    "is_machines_machine_side.png",   "is_machines_quarry_front.png"
 }
 minetest.register_node("is_machines:quarry", q_inactive)
 
 local q_active = table.copy(quarry_def)
 q_active.tiles = {
-	"stimachines_machine_top.png",    "stimachines_machine_bottom.png",
-    "stimachines_machine_side.png",   "stimachines_machine_side.png",
-    "stimachines_machine_side.png",   "stimachines_quarry_front_active.png"
+	"is_machines_machine_top.png",    "is_machines_machine_bottom.png",
+    "is_machines_machine_side.png",   "is_machines_machine_side.png",
+    "is_machines_machine_side.png",   "is_machines_quarry_front_active.png"
 }
 q_active.groups = {cracky = 2, technic_machine = 1, machine_item = 1, not_in_creative_inventory = 1}
 q_active.light_source = 7
@@ -1004,14 +1006,14 @@ minetest.register_node("is_machines:quarry_active", q_active)
 
 for i = 1, 10 do
     minetest.register_craftitem("is_machines:upgrade_speed_" .. i, {
-        description = "Quarry Speed Upgrade (Tier " .. i .. ")\n+ " .. (i * 10) .. "% Speed, + " .. (i * 20) .. "% Power Consumption",
-        inventory_image = "stimachines_upgrade_speed.png^[colorize:#ff0000:" .. math.floor(i * 25.5),
+        description = S("Quarry Speed Upgrade (Tier ") .. i .. S(")\n+ ") .. (i * 10) .. S("% Speed") .. ", + " .. (i * 20) .. S("% Power Consumption"),
+        inventory_image = "is_machines_upgrade_speed.png^[colorize:#ff0000:" .. math.floor(i * 25.5),
         stack_max = 1,
     })
 end
 
 minetest.register_craftitem("is_machines:upgrade_range", {
-    description = "Quarry Range Upgrade\nDoubles the maximum build size",
-    inventory_image = "stimachines_upgrade_range.png^[colorize:#0000ff:150",
+    description = S("Quarry Range Upgrade\nDoubles the maximum build size"),
+    inventory_image = "is_machines_upgrade_range.png^[colorize:#0000ff:150",
     stack_max = 1,
 })

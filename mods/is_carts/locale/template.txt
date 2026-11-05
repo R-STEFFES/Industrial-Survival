@@ -1,6 +1,11 @@
-# textdomain: carts
-Cart=
-(Sneak+Click to pick up)=
-Rail=
-Powered Rail=
-Brake Rail=
+# textdomain: is_carts
+Coupling Chain@nClick the locomotive first, then wagon 1, then wagon 2...=
+[Coupling] Released! This cart is now free again.=
+[Coupling] Connected! Now click the NEXT wagon behind it (or click this wagon again to stop).=
+[Coupling] Locomotive marked! Now click the wagon directly behind it.=
+Hyperspeed Rail (No Boost)=
+Motor-Cart Fuel (Coal, Wood, etc.)=
+Energy: =
+Motor-Cart (Industrial Survival Edition)=
+Industrial Survival Carts=
+Adds minecarts with a motor cart, coupling chains and hyperspeed rails.=

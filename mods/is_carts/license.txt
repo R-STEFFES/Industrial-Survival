@@ -6,6 +6,7 @@ The MIT License (MIT)
 Copyright (C) 2012-2016 PilzAdam
 Copyright (C) 2014-2016 SmallJoker
 Copyright (C) 2012-2016 Various Minetest Game developers and contributors
+Copyright (C) 2026 Raphael Steffes / Steffes Industries
 
 Permission is hereby granted, free of charge, to any person obtaining a
 copy of this software and associated documentation files (the "Software"),
@@ -28,27 +29,48 @@ THE SOFTWARE.
 For more details:
 https://opensource.org/licenses/MIT
 
+is_carts is a fork of the "carts" mod (formerly known as boost_cart).
+It adds the motor cart, the coupling chain and the hyperspeed rail.
 
-Licenses of media
------------------
+
+Licenses of media (textures, models, sounds)
+--------------------------------------------
 
 CC-0, see: https://creativecommons.org/share-your-work/public-domain/cc0/, except
-if other license is mentioned.
+if other license is mentioned below.
+
+is_carts additions (motor cart, chest cart, coupling chain, hyperspeed rails):
+Copyright (C) 2026 Raphael Steffes / Steffes Industries
+Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+https://creativecommons.org/licenses/by-sa/4.0/
 
 
-Authors
----------
-Originally from PixelBOX (Gambit):
+Authors and sources
+-------------------
+
+Originally from PixelBOX (Gambit), CC-0:
 	carts_cart_side.png
 	carts_cart_top.png
-	carts_cart_front.png*
-	carts_cart.png*
+	carts_cart_front.png
+	carts_cart.png
 
-sofar + stujones11:
+sofar + stujones11, CC-0:
 	carts_cart.b3d and carts_cart.blend
 
-hexafraction, modified by sofar
+hexafraction, modified by sofar, CC-0:
 	carts_rail_*.png
 
-http://www.freesound.org/people/YleArkisto/sounds/253159/ - YleArkisto - CC-BY-3.0
+YleArkisto, CC-BY-3.0
+http://www.freesound.org/people/YleArkisto/sounds/253159/
 	carts_cart_moving.*.ogg
+
+New in is_carts (Raphael Steffes / Steffes Industries, CC BY-SA 4.0):
+	is_carts_motor_cart.png
+	is_carts_motor_cart_item.png
+	is_carts_chest_cart.png
+	is_carts_chest_cart_item.png
+	is_carts_coupling_chain.png
+	is_carts_rail_hyper.png
+	is_carts_rail_hyper_curved.png
+	is_carts_rail_hyper_t.png
+	is_carts_rail_hyper_crossing.png

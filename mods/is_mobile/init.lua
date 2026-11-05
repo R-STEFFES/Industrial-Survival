@@ -2,6 +2,8 @@
 -- Mod: is_mobile - Initialization
 -- ==========================================================================
 
+local S = minetest.get_translator("is_mobile")
+
 is_mobile = {
     open_planes = {} -- Stores which player currently has which airplane GUI open
 }
@@ -16,9 +18,9 @@ dofile(modpath .. "/recipes.lua")
 
 -- Spawn helper item (The item held in hand)
 minetest.register_craftitem("is_mobile:airplane_item", {
-    description = "Airplane (is_mobile)",
-    inventory_image = "is_mobile_flieger_item.png",
-    wield_image = "is_mobile_flieger_item.png",
+    description = S("Airplane"),
+    inventory_image = "is_mobile_airplane_item.png",
+    wield_image = "is_mobile_airplane_item.png",
     stack_max = 1,
 
     on_place = function(itemstack, placer, pointed_thing)

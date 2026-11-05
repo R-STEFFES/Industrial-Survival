@@ -2,6 +2,8 @@
 -- PULVERIZER (Power -> Doubling ores to dust)
 -- =======================================================================
 
+local S = minetest.get_translator("is_machines")
+
 local function update_formspec(pos)
     local meta = minetest.get_meta(pos)
     local energy = meta:get_int("energy")
@@ -9,14 +11,14 @@ local function update_formspec(pos)
     local progress = meta:get_float("progress")
 
     local formspec = "size[8,9]" ..
-        "label[0.5,0.5;--- PULVERIZER ---]" ..
-        "label[1.5,1.2;Input]" ..
+        "label[0.5,0.5;" .. S("--- PULVERIZER ---") .. "]" ..
+        "label[1.5,1.2;" .. S("Input") .. "]" ..
         "list[context;src;1.5,1.7;1,1;]" ..
-        "label[5.5,1.2;Output]" ..
+        "label[5.5,1.2;" .. S("Output") .. "]" ..
         "list[context;dst;5.5,1.7;2,2;]" ..
 
         -- Energy display (Numbers and bar)
-        "label[1.5,3.0;Energy: " .. energy .. " / " .. max_energy .. " EU]" ..
+        "label[1.5,3.0;" .. S("Energy: ") .. energy .. " / " .. max_energy .. " EU]" ..
         "box[3.0,2.0;2,0.3;#333333]"
 
     -- Progress bar (Orange)
@@ -35,11 +37,11 @@ local function update_formspec(pos)
 end
 
 minetest.register_node("is_machines:pulverizer", {
-    description = "Pulverizer",
+    description = S("Pulverizer"),
     tiles = {
-        "stimachines_pulver_top.png", "stimachines_machine_bottom.png",
-        "stimachines_machine_side.png", "stimachines_machine_side.png",
-        "stimachines_machine_side.png", "stimachines_pulver_front.png"
+        "is_machines_pulver_top.png", "is_machines_machine_bottom.png",
+        "is_machines_machine_side.png", "is_machines_machine_side.png",
+        "is_machines_machine_side.png", "is_machines_pulver_front.png"
     },
     groups = {cracky = 2, technic_machine = 1, machine_item = 1},
     is_energy_consumer = true, -- Ensures that the cable network supplies the power
@@ -53,7 +55,7 @@ minetest.register_node("is_machines:pulverizer", {
         meta:set_int("energy", 0)
         meta:set_int("max_energy", 5000)
         meta:set_float("progress", 0.0)
-        meta:set_string("infotext", "Pulverizer: Ready.")
+        meta:set_string("infotext", S("Pulverizer: Ready."))
 
         update_formspec(pos)
     end,
@@ -84,7 +86,7 @@ minetest.register_node("is_machines:pulverizer", {
                     progress = progress + 0.2
                     energy = energy - 50
                     is_active = true
-                    meta:set_string("infotext", "Pulverizer: Pulverizing... (" .. energy .. " EU)")
+                    meta:set_string("infotext", S("Pulverizer: Pulverizing... (") .. energy .. " EU)")
 
                     -- When processing is complete (1.0 = 100%)
                     if progress >= 1.0 then
@@ -94,16 +96,16 @@ minetest.register_node("is_machines:pulverizer", {
                         progress = 0.0
                     end
                 else
-                    meta:set_string("infotext", "Pulverizer: Output full!")
+                    meta:set_string("infotext", S("Pulverizer: Output full!"))
                     progress = 0.0
                 end
             else
-                meta:set_string("infotext", "Pulverizer: Not enough energy! (" .. energy .. " EU)")
+                meta:set_string("infotext", S("Pulverizer: Not enough energy! (") .. energy .. " EU)")
             end
         else
             -- If no item is present, reset progress and show readiness
             progress = 0.0
-            meta:set_string("infotext", "Pulverizer: Ready.\nEnergy: " .. energy .. " EU")
+            meta:set_string("infotext", S("Pulverizer: Ready.\nEnergy: ") .. energy .. " EU")
         end
 
         -- Save updated values

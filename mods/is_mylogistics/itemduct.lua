@@ -2,6 +2,8 @@
 -- ITEMDUCT SYSTEM WITH PATH-FINDING & PHYSICAL TRAVEL
 -- =======================================================================
 
+local S = minetest.get_translator("is_mylogistics")
+
 local function dir_to_string(dir)
     if dir.y == 1  then return "top"    end
     if dir.y == -1 then return "bottom" end
@@ -220,24 +222,24 @@ local function open_upgrade_formspec(pos, player, upgrade_type, dir_str)
 
     -- Window size for the 3x3 grid
     local formspec = "size[8,9.6]" ..
-        "label[0,0;Upgrade on Pipe (" .. string.upper(dir_str) .. ")]"
+        "label[0,0;" .. S("Upgrade on Pipe (") .. string.upper(dir_str) .. ")]"
 
     local filter_mode = meta:get_int("filter_mode")
-    local filter_text = (filter_mode == 1) and "Mode: Blacklist" or "Mode: Whitelist"
+    local filter_text = (filter_mode == 1) and S("Mode: Blacklist") or S("Mode: Whitelist")
 
     if upgrade_type == "servo" then
         local mode = meta:get_int("servo_active")
-        local mode_text = (mode == 1) and "Active (Extraction)" or "Disabled (Passive)"
+        local mode_text = (mode == 1) and S("Active (Extraction)") or S("Disabled (Passive)")
 
         formspec = formspec ..
             "button[0,0.6;3.8,0.8;toggle_servo;" .. mode_text .. "]" ..
             "button[4,0.6;3.8,0.8;toggle_filter_mode;" .. filter_text .. "]" ..
-            "label[0,1.6;Filter Slots (3x3):]" ..
+            "label[0,1.6;" .. S("Filter Slots (3x3):") .. "]" ..
             "list[nodemeta:" .. pos_string .. ";servo_filter;0,2.1;3,3;]"
     elseif upgrade_type == "filter" then
         formspec = formspec ..
             "button[0,0.6;3.8,0.8;toggle_filter_mode;" .. filter_text .. "]" ..
-            "label[0,1.6;Filter Slots (3x3):]" ..
+            "label[0,1.6;" .. S("Filter Slots (3x3):") .. "]" ..
             "list[nodemeta:" .. pos_string .. ";filter_slot;0,2.1;3,3;]"
     end
 
@@ -258,7 +260,7 @@ end
 -- =======================================================================
 
 minetest.register_craftitem("is_mylogistics:servo", {
-    description = "Servo\nRight-click a pipe next to a chest to attach it.",
+    description = S("Servo\nRight-click a pipe next to a chest to attach it."),
     inventory_image = "mylogistics_servo.png",
 
     on_place = function(itemstack, placer, pointed_thing)
@@ -270,7 +272,7 @@ minetest.register_craftitem("is_mylogistics:servo", {
 
         local dir = get_container_direction(pos)
         if not dir then
-            minetest.chat_send_player(placer:get_player_name(), "No chest found at pipe!")
+            minetest.chat_send_player(placer:get_player_name(), S("No chest found at pipe!"))
             return itemstack
         end
 
@@ -286,14 +288,14 @@ minetest.register_craftitem("is_mylogistics:servo", {
         local inv = meta:get_inventory()
         inv:set_size("servo_filter", 9)
 
-        minetest.chat_send_player(placer:get_player_name(), "Servo installed on chest!")
+        minetest.chat_send_player(placer:get_player_name(), S("Servo installed on chest!"))
         if not minetest.settings:get_bool("creative_mode") then itemstack:take_item() end
         return itemstack
     end,
 })
 
 minetest.register_craftitem("is_mylogistics:filter", {
-    description = "Filter\nRight-click a pipe next to a chest to attach it.",
+    description = S("Filter\nRight-click a pipe next to a chest to attach it."),
     inventory_image = "mylogistics_filter.png",
 
     on_place = function(itemstack, placer, pointed_thing)
@@ -305,7 +307,7 @@ minetest.register_craftitem("is_mylogistics:filter", {
 
         local dir = get_container_direction(pos)
         if not dir then
-            minetest.chat_send_player(placer:get_player_name(), "No chest found at pipe!")
+            minetest.chat_send_player(placer:get_player_name(), S("No chest found at pipe!"))
             return itemstack
         end
 
@@ -320,7 +322,7 @@ minetest.register_craftitem("is_mylogistics:filter", {
         local inv  = meta:get_inventory()
         inv:set_size("filter_slot", 9)
 
-        minetest.chat_send_player(placer:get_player_name(), "Filter installed on chest!")
+        minetest.chat_send_player(placer:get_player_name(), S("Filter installed on chest!"))
         if not minetest.settings:get_bool("creative_mode") then itemstack:take_item() end
         return itemstack
     end,
@@ -332,7 +334,7 @@ minetest.register_craftitem("is_mylogistics:filter", {
 
 for _, t in ipairs(DUCT_TYPES) do
     minetest.register_node("is_mylogistics:itemduct" .. t.suffix, {
-        description = t.desc,
+        description = S(t.desc),
         drawtype = "nodebox",
         paramtype = "light",
         sunlight_propagates = true,
@@ -366,7 +368,7 @@ for _, t in ipairs(DUCT_TYPES) do
         servo_tiles[servo_side] = "mylogistics_itemduct_servo.png"
 
         minetest.register_node("is_mylogistics:itemduct" .. t.suffix .. "_servo_" .. dname, {
-            description = t.desc .. " with Servo",
+            description = S(t.desc .. " with Servo"),
             drawtype = "nodebox",
             paramtype = "light",
             sunlight_propagates = true,
@@ -403,7 +405,7 @@ for _, t in ipairs(DUCT_TYPES) do
         filter_tiles[servo_side] = "mylogistics_itemduct_filter.png"
 
         minetest.register_node("is_mylogistics:itemduct" .. t.suffix .. "_filter_" .. dname, {
-            description = t.desc .. " with Filter",
+            description = S(t.desc .. " with Filter"),
             drawtype = "nodebox",
             paramtype = "light",
             sunlight_propagates = true,

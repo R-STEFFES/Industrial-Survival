@@ -1,5 +1,7 @@
 -- is_core/tools_armor.lua
 
+local S = minetest.get_translator("is_core")
+
 -- Loop through all elements from your init.lua
 for _, elem in ipairs(elements) do
 
@@ -7,10 +9,10 @@ for _, elem in ipairs(elements) do
     -- 1. REGISTER TOOLS
     ---------------------------------------------------------------------------
     local tools = {
-        {"pick",   "Pickaxe"},
-        {"axe",    "Axe"},
-        {"shovel", "Shovel"},
-        {"sword",  "Sword"}
+        {"pick",   S("Pickaxe")},
+        {"axe",    S("Axe")},
+        {"shovel", S("Shovel")},
+        {"sword",  S("Sword")}
     }
 
     for _, t in ipairs(tools) do
@@ -39,10 +41,10 @@ for _, elem in ipairs(elements) do
     -- 2. REGISTER ARMOR (The clean Luanti texture hack)
     ---------------------------------------------------------------------------
     local armor_types = {
-        {suffix = "helmet",     desc = "Helmet",      element = "armor_head",  armor_val = 10},
-        {suffix = "chestplate", desc = "Chestplate",  element = "armor_torso", armor_val = 20},
-        {suffix = "leggings",   desc = "Leggings",    element = "armor_legs",  armor_val = 15},
-        {suffix = "boots",      desc = "Boots",       element = "armor_feet",  armor_val = 5}
+        {suffix = "helmet",     desc = S("Helmet"),      element = "armor_head",  armor_val = 10},
+        {suffix = "chestplate", desc = S("Chestplate"),  element = "armor_torso", armor_val = 20},
+        {suffix = "leggings",   desc = S("Leggings"),    element = "armor_legs",  armor_val = 15},
+        {suffix = "boots",      desc = S("Boots"),       element = "armor_feet",  armor_val = 5}
     }
 
     for _, arm in ipairs(armor_types) do

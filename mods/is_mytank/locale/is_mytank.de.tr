@@ -1,0 +1,23 @@
+# textdomain: is_mytank
+None=Keins
+STATUS: INVALID=STATUS: UNGÜLTIG
+STATUS: READY (ACTIVE)=STATUS: BEREIT (AKTIV)
+Fluid: =Flüssigkeit: 
+Amount: =Menge: 
+Size: =Größe: 
+blocks=Blöcke
+Re-measure=Neu messen
+Connect=Verbinden
+Empty into tank:=In Tank entleeren:
+Fill from tank:=Aus Tank füllen:
+Carry Slot / Storage:=Handslot / Speicher:
+[Tank] Structure successfully built!=(Tank) Struktur erfolgreich errichtet!
+[Tank] Invalid structure!=(Tank) Ungültige Struktur!
+Tank Controller=Tank-Controller
+Tank Controller Active=Tank-Controller Aktiv
+Tank Wall=Tankwand
+Tank Glass=Tankglas
+Tank Inlet=Tankzulauf
+Tank Outlet=Tankablauf
+Industrial Survival Fluid Tanks=Industrial Survival Flüssigkeitstanks
+Adds large multi-block fluid tanks and a tank controller.=Fügt große mehrteilige Flüssigkeitstanks und einen Tank-Controller hinzu.

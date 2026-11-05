@@ -20,7 +20,35 @@ Copyright (C) 2026 Raphael Steffes / Steffes Industries (https://www.steffes.ind
 Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
 https://creativecommons.org/licenses/by-sa/4.0/
 
-See the README and license files in the individual mod directories for information about other authors.
+Third-party media that is included or adapted is credited below and remains
+available under its original license.
+
+3D Armor - Visible Player Armor (mods/3d_armor, mods/is_core)
+Copyright (C) 2013-2023 Stuart Jones (source code, LGPL v2.1)
+Armor textures: Copyright (C) 2017-2023 davidthecreator, CC-BY-SA 3.0
+https://github.com/minetest-mods/3d_armor
+
+The "carts" mod (mods/carts, forked as mods/is_carts)
+CC-0, with media by PixelBOX (Gambit), sofar, stujones11 and hexafraction;
+carts_cart_moving.*.ogg by YleArkisto, CC-BY-3.0.
+See mods/is_carts/license.txt for the detailed list.
+
+Every other mod that is bundled with this game keeps its own LICENSE file in
+its mod directory; please read those files for author and license details.
+
+A complete file-by-file credit list for the first-party (is_*) mods is
+available in:
+  - mods/is_core/LICENSE-media.md
+  - mods/is_carts/license.txt
+
+AI assistance
+-------------
+Parts of this package were produced with the help of an AI assistant
+(Hermes Agent by Nous Research): the client side translation layer of the
+first-party mods including the German locale files, the media credit lists,
+and a number of code fixes. No media asset was created by an AI. This matches
+the "AI disclosure: Assisted" setting of the package on ContentDB.
+
 
 
 License of source code

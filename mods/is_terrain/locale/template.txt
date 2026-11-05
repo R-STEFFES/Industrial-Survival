@@ -1,0 +1,3 @@
+# textdomain: is_terrain
+Industrial Survival Terrain=
+Realistic world generation with geology-based rock layers and ore distribution.=

@@ -2,6 +2,8 @@
 -- 3. ELECTRIC FURNACE (Power -> Smelt items) with Active State
 -- =======================================================================
 
+local S = minetest.get_translator("is_machines")
+
 function is_machines.update_elecfurnace_formspec(pos)
     local meta = minetest.get_meta(pos)
     local energy = meta:get_int("energy")
@@ -10,12 +12,12 @@ function is_machines.update_elecfurnace_formspec(pos)
     local max_cook_time = meta:get_float("max_cook_time")
 
     local formspec = "size[8,9]" ..
-        "label[0.5,0.5;--- ELECTRIC FURNACE ---]" ..
-        "label[1.5,1.2;Input]" ..
+        "label[0.5,0.5;" .. S("--- ELECTRIC FURNACE ---") .. "]" ..
+        "label[1.5,1.2;" .. S("Input") .. "]" ..
         "list[context;src;1.5,1.7;1,1;]" ..
-        "label[5.5,1.2;Output]" ..
+        "label[5.5,1.2;" .. S("Output") .. "]" ..
         "list[context;dst;5.5,1.7;2,1;]" ..
-        "label[1.5,3.0;Energy: " .. energy .. " / " .. max_energy .. " EU]" ..
+        "label[1.5,3.0;" .. S("Energy: ") .. energy .. " / " .. max_energy .. " EU]" ..
         "box[3.0,2.0;2,0.3;#333333]"
 
     if cook_time > 0 and max_cook_time > 0 then
@@ -33,7 +35,7 @@ function is_machines.update_elecfurnace_formspec(pos)
 end
 
 local furnace_def = {
-    description = "Electric Furnace",
+    description = S("Electric Furnace"),
     paramtype2 = "facedir",
     groups = {cracky = 2, technic_machine = 1, machine_item = 1},
     is_energy_consumer = true, -- Direct flag for the cable
@@ -49,7 +51,7 @@ local furnace_def = {
         meta:set_int("energy_usage", 40)
         meta:set_float("cook_time", 0.0)
         meta:set_float("max_cook_time", 0.0)
-        meta:set_string("infotext", "E-Furnace: Ready.")
+        meta:set_string("infotext", S("E-Furnace: Ready."))
 
         is_machines.update_elecfurnace_formspec(pos)
     end,
@@ -82,7 +84,7 @@ local furnace_def = {
                 cook_time = cook_time + 1.0
                 is_smelting = true
 
-                meta:set_string("infotext", "E-Furnace: Smelting... (" .. energy .. " EU)")
+                meta:set_string("infotext", S("E-Furnace: Smelting... (") .. energy .. " EU)")
 
                 if cook_time >= max_cook_time then
                     if inv:room_for_item("dst", result.item) then
@@ -91,17 +93,17 @@ local furnace_def = {
                         inv:add_item("dst", result.item)
                         cook_time = 0.0
                     else
-                        meta:set_string("infotext", "E-Furnace: Output full!")
+                        meta:set_string("infotext", S("E-Furnace: Output full!"))
                         is_smelting = false
                     end
                 end
             else
-                meta:set_string("infotext", "E-Furnace: Not enough energy! (" .. energy .. " EU)")
+                meta:set_string("infotext", S("E-Furnace: Not enough energy! (") .. energy .. " EU)")
             end
         else
             cook_time = 0.0
             max_cook_time = 0.0
-            meta:set_string("infotext", "E-Furnace: Ready.\nEnergy: " .. energy .. " EU")
+            meta:set_string("infotext", S("E-Furnace: Ready.\nEnergy: ") .. energy .. " EU")
         end
 
         if is_smelting then
@@ -124,17 +126,17 @@ local furnace_def = {
 
 local furn_inactive = table.copy(furnace_def)
 furn_inactive.tiles = {
-    "stimachines_efurnace_top.png", "stimachines_efurnace_bottom.png",
-    "stimachines_efurnace_side.png", "stimachines_efurnace_side.png",
-    "stimachines_efurnace_side.png", "stimachines_efurnace_front.png"
+    "is_machines_efurnace_top.png", "is_machines_efurnace_bottom.png",
+    "is_machines_efurnace_side.png", "is_machines_efurnace_side.png",
+    "is_machines_efurnace_side.png", "is_machines_efurnace_front.png"
 }
 minetest.register_node("is_machines:electric_furnace", furn_inactive)
 
 local furn_active = table.copy(furnace_def)
 furn_active.tiles = {
-    "stimachines_efurnace_top.png", "stimachines_efurnace_bottom.png",
-    "stimachines_efurnace_side.png", "stimachines_efurnace_side.png",
-    "stimachines_efurnace_side.png", "stimachines_efurnace_front_active.png"
+    "is_machines_efurnace_top.png", "is_machines_efurnace_bottom.png",
+    "is_machines_efurnace_side.png", "is_machines_efurnace_side.png",
+    "is_machines_efurnace_side.png", "is_machines_efurnace_front_active.png"
 }
 furn_active.groups = {cracky = 2, technic_machine = 1, machine_item = 1, not_in_creative_inventory = 1}
 furn_active.light_source = 8

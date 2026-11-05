@@ -2,6 +2,8 @@
 -- Industrial Survival MACHINES - LIQUID WORKBENCH (CRAFTING WITH FLUID & POWER)
 -- =======================================================================
 
+local S = minetest.get_translator("is_machines")
+
 local function update_lwb_formspec(pos)
     local meta = minetest.get_meta(pos)
     local tank = meta:get_int("tank_amount")
@@ -11,33 +13,33 @@ local function update_lwb_formspec(pos)
 
     -- Symmetrical and clean GUI
     local formspec = "size[9,10]" ..
-        "label[0.5,0.3;--- LIQUID WORKBENCH ---]" ..
+        "label[0.5,0.3;" .. S("--- LIQUID WORKBENCH ---") .. "]" ..
 
         -- Fluid Tank (Blue)
-        "label[0.5,1.0;Water:]" ..
+        "label[0.5,1.0;" .. S("Water:") .. "]" ..
         "label[0.5,1.4;" .. tank .. " / " .. tank_max .. " mb]" ..
         "box[0.5,1.8;0.6,3.0;#333333]" ..
         (tank > 0 and "box[0.5," .. (1.8 + (3.0 - (tank / tank_max * 3))) .. ";0.6," .. (tank / tank_max * 3) .. ";#00d4ff]" or "") ..
 
         -- Energy Battery (Yellow)
-        "label[1.8,1.0;Energy:]" ..
+        "label[1.8,1.0;" .. S("Energy:") .. "]" ..
         "label[1.8,1.4;" .. energy .. " / " .. energy_max .. " EU]" ..
         "box[1.8,1.8;0.6,3.0;#333333]" ..
         (energy > 0 and "box[1.8," .. (1.8 + (3.0 - (energy / energy_max * 3))) .. ";0.6," .. (energy / energy_max * 3) .. ";#ffff00]" or "") ..
 
         -- 3x3 Crafting Grid
-        "label[3.2,1.4;Recipe Grid:]" ..
+        "label[3.2,1.4;" .. S("Recipe Grid:") .. "]" ..
         "list[context;recipe;3.2,1.8;3,3;]" ..
 
         -- Arrow Indicator
         "image[6.2,2.8;1,1;gui_furnace_arrow_bg.png^[transformR270]" ..
 
         -- Output Slot
-        "label[7.5,2.4;Output:]" ..
+        "label[7.5,2.4;" .. S("Output:") .. "]" ..
         "list[context;output;7.5,2.8;1,1;]" ..
 
         -- Player Inventory
-        "label[0.5,5.6;Inventory:]" ..
+        "label[0.5,5.6;" .. S("Inventory:") .. "]" ..
         "list[current_player;main;0.5,6.0;8,4;]" ..
         "listring[current_player;main]" ..
         "listring[context;recipe]" ..
@@ -47,11 +49,11 @@ local function update_lwb_formspec(pos)
 end
 
 minetest.register_node("is_machines:liquid_workbench", {
-    description = "Liquid Workbench",
+    description = S("Liquid Workbench"),
     tiles = {
-        "stimachines_lwb_top.png", "stimachines_lwb_bottom.png",
-        "stimachines_lwb_side.png", "stimachines_lwb_side.png",
-        "stimachines_lwb_side.png", "stimachines_lwb_side.png"
+        "is_machines_lwb_top.png", "is_machines_lwb_bottom.png",
+        "is_machines_lwb_side.png", "is_machines_lwb_side.png",
+        "is_machines_lwb_side.png", "is_machines_lwb_side.png"
     },
     paramtype2 = "facedir",
 

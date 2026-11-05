@@ -2,6 +2,8 @@
 -- Industrial Survival MACHINES - GOLD WASHER (INTELLIGENT SIDE CONTROL)
 -- =======================================================================
 
+local S = minetest.get_translator("is_machines")
+
 local sides = {"top", "bottom", "front", "back", "left", "right"}
 
 -- Extended color definitions for side modes
@@ -15,19 +17,19 @@ local function get_side_color(mode)
 end
 
 local function get_side_text(mode)
-    if mode == 1 then return "Item In" end
-    if mode == 2 then return "Item Out" end
-    if mode == 3 then return "Fluid In" end
-    if mode == 4 then return "Fluid Out" end
-    if mode == 5 then return "I/O (ME)" end
-    return "Off"
+    if mode == 1 then return S("Item In") end
+    if mode == 2 then return S("Item Out") end
+    if mode == 3 then return S("Fluid In") end
+    if mode == 4 then return S("Fluid Out") end
+    if mode == 5 then return S("I/O (ME)") end
+    return S("Off")
 end
 
 local function update_washer_formspec(pos)
     local meta = minetest.get_meta(pos)
     local tank_amount = meta:get_int("tank_amount")
     local energy = meta:get_int("energy")
-    local status = meta:get_string("status_msg") or "Ready"
+    local status = meta:get_string("status_msg") or S("Ready")
 
     local m_top    = meta:get_int("side_top")
     local m_bottom = meta:get_int("side_bottom")
@@ -37,44 +39,44 @@ local function update_washer_formspec(pos)
     local m_right  = meta:get_int("side_right")
 
     local formspec = "size[11,9.5]" ..
-        "label[0.5,0.3;--- GOLD WASHER ---]" ..
-        "label[0.5,0.8;Status: " .. status .. "]" ..
+        "label[0.5,0.3;" .. S("--- GOLD WASHER ---") .. "]" ..
+        "label[0.5,0.8;" .. S("Status: ") .. status .. "]" ..
 
         -- Tank & Energy Display
-        "label[0.5,1.3;Water: " .. tank_amount .. " / 8000 mb]" ..
+        "label[0.5,1.3;" .. S("Water: ") .. tank_amount .. " / 8000 mb]" ..
         "box[0.5,1.7;3.5,0.2;#333333]" ..
         (tank_amount > 0 and "box[0.5,1.7;" .. (tank_amount / 8000 * 3.5) .. ",0.2;#00d4ff]" or "") ..
 
-        "label[4.5,1.3;Energy: " .. energy .. " / 4000 EU]" ..
+        "label[4.5,1.3;" .. S("Energy: ") .. energy .. " / 4000 EU]" ..
         "box[4.5,1.7;3.5,0.2;#333333]" ..
         (energy > 0 and "box[4.5,1.7;" .. (energy / 4000 * 3.5) .. ",0.2;#ffff00]" or "") ..
 
         -- Inventory Slots
-        "label[0.5,2.2;Input (Dirt/Sand):]" ..
+        "label[0.5,2.2;" .. S("Input (Dirt/Sand):") .. "]" ..
         "list[context;src;0.5,2.6;1,1;]" ..
-        "label[2.5,2.2;Output (Nuggets/Clay):]" ..
+        "label[2.5,2.2;" .. S("Output (Nuggets/Clay):") .. "]" ..
         "list[context;dst;2.5,2.6;4,2;]" ..
 
         -- Side Configuration (Expanded GUI layout)
-        "label[7.5,2.2;Side Configuration:]" ..
+        "label[7.5,2.2;" .. S("Side Configuration:") .. "]" ..
 
         "style[btn_top;bgcolor=" .. get_side_color(m_top) .. "]" ..
-        "button[7.5,2.6;3.0,0.6;btn_top;Top: " .. get_side_text(m_top) .. "]" ..
+        "button[7.5,2.6;3.0,0.6;btn_top;" .. S("Top: ") .. get_side_text(m_top) .. "]" ..
 
         "style[btn_bottom;bgcolor=" .. get_side_color(m_bottom) .. "]" ..
-        "button[7.5,3.3;3.0,0.6;btn_bottom;Bottom: " .. get_side_text(m_bottom) .. "]" ..
+        "button[7.5,3.3;3.0,0.6;btn_bottom;" .. S("Bottom: ") .. get_side_text(m_bottom) .. "]" ..
 
         "style[btn_front;bgcolor=" .. get_side_color(m_front) .. "]" ..
-        "button[7.5,4.0;3.0,0.6;btn_front;Front: " .. get_side_text(m_front) .. "]" ..
+        "button[7.5,4.0;3.0,0.6;btn_front;" .. S("Front: ") .. get_side_text(m_front) .. "]" ..
 
         "style[btn_back;bgcolor=" .. get_side_color(m_back) .. "]" ..
-        "button[7.5,4.7;3.0,0.6;btn_back;Back: " .. get_side_text(m_back) .. "]" ..
+        "button[7.5,4.7;3.0,0.6;btn_back;" .. S("Back: ") .. get_side_text(m_back) .. "]" ..
 
         "style[btn_left;bgcolor=" .. get_side_color(m_left) .. "]" ..
-        "button[7.5,5.4;3.0,0.6;btn_left;Left: " .. get_side_text(m_left) .. "]" ..
+        "button[7.5,5.4;3.0,0.6;btn_left;" .. S("Left: ") .. get_side_text(m_left) .. "]" ..
 
         "style[btn_right;bgcolor=" .. get_side_color(m_right) .. "]" ..
-        "button[7.5,6.1;3.0,0.6;btn_right;Right: " .. get_side_text(m_right) .. "]" ..
+        "button[7.5,6.1;3.0,0.6;btn_right;" .. S("Right: ") .. get_side_text(m_right) .. "]" ..
 
         "list[current_player;main;0.5,7.0;8,4;]" ..
         "listring[current_player;main]" ..
@@ -85,11 +87,11 @@ local function update_washer_formspec(pos)
 end
 
 minetest.register_node("is_machines:gold_washer", {
-    description = "Gold Washer",
+    description = S("Gold Washer"),
     tiles = {
-        "stimachines_washer_top.png", "stimachines_machine_bottom.png",
-        "stimachines_machine_side.png", "stimachines_machine_side.png",
-        "stimachines_machine_side.png", "stimachines_washer_front.png"
+        "is_machines_washer_top.png", "is_machines_machine_bottom.png",
+        "is_machines_machine_side.png", "is_machines_machine_side.png",
+        "is_machines_machine_side.png", "is_machines_washer_front.png"
     },
     paramtype2 = "facedir",
 
@@ -155,7 +157,7 @@ minetest.register_node("is_machines:gold_washer", {
 
         -- 1. Check for input
         if src_stack:is_empty() then
-            meta:set_string("status_msg", "Waiting for material...")
+            meta:set_string("status_msg", S("Waiting for material..."))
             update_washer_formspec(pos)
             return true
         end
@@ -165,27 +167,27 @@ minetest.register_node("is_machines:gold_washer", {
         local recipe = is_machines.washer_recipes[input_name]
 
         if not recipe then
-            meta:set_string("status_msg", "Recipe not supported!")
+            meta:set_string("status_msg", S("Recipe not supported!"))
             update_washer_formspec(pos)
             return true
         end
 
         -- 3. Resource check (Cost per wash cycle: 100mb water + 50 EU)
         if tank < 100 or energy < 50 then
-            meta:set_string("status_msg", "Lack of water/power!")
+            meta:set_string("status_msg", S("Lack of water/power!"))
             update_washer_formspec(pos)
             return true
         end
 
         -- 4. Space check in output for the guaranteed main product
         if not inv:room_for_item("dst", recipe.output) then
-            meta:set_string("status_msg", "Output full!")
+            meta:set_string("status_msg", S("Output full!"))
             update_washer_formspec(pos)
             return true
         end
 
         -- If all conditions are met, the washing process starts
-        meta:set_string("status_msg", "Washing...")
+        meta:set_string("status_msg", S("Washing..."))
 
         -- Deduct resources
         meta:set_int("tank_amount", tank - 100)

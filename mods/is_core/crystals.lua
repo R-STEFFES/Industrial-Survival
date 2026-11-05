@@ -1,25 +1,27 @@
 -- is_core/crystals.lua
 -- Registers 16 color variants for cave crystals including items, tools & armor.
 
+local S = minetest.get_translator("is_core")
+
 is_core.crystals = {}
 
 local crystal_colors = {
-    {name = "white",    desc = "White",    color = "#ffffff"},
-    {name = "grey",     desc = "Grey",     color = "#858585"},
-    {name = "black",    desc = "Black",    color = "#242424"},
-    {name = "red",      desc = "Red",      color = "#ff2424"},
-    {name = "orange",   desc = "Orange",   color = "#ff8800"},
-    {name = "yellow",   desc = "Yellow",   color = "#ffee00"},
-    {name = "green",    desc = "Green",    color = "#12d312"},
-    {name = "lime",     desc = "Lime",     color = "#00ff88"},
-    {name = "cyan",     desc = "Cyan",     color = "#00e5ff"},
-    {name = "skyblue",  desc = "Sky Blue", color = "#0088ff"},
-    {name = "blue",     desc = "Blue",     color = "#2424ff"},
-    {name = "violet",   desc = "Violet",   color = "#7700ff"},
-    {name = "magenta",  desc = "Magenta",  color = "#ff00dd"},
-    {name = "purple",   desc = "Purple",   color = "#a000a0"},
-    {name = "pink",     desc = "Pink",     color = "#ff99aa"},
-    {name = "brown",    desc = "Brown",    color = "#8b5a2b"}
+    {name = "white",    desc = S("White"),    color = "#ffffff"},
+    {name = "grey",     desc = S("Grey"),     color = "#858585"},
+    {name = "black",    desc = S("Black"),    color = "#242424"},
+    {name = "red",      desc = S("Red"),      color = "#ff2424"},
+    {name = "orange",   desc = S("Orange"),   color = "#ff8800"},
+    {name = "yellow",   desc = S("Yellow"),   color = "#ffee00"},
+    {name = "green",    desc = S("Green"),    color = "#12d312"},
+    {name = "lime",     desc = S("Lime"),     color = "#00ff88"},
+    {name = "cyan",     desc = S("Cyan"),     color = "#00e5ff"},
+    {name = "skyblue",  desc = S("Sky Blue"), color = "#0088ff"},
+    {name = "blue",     desc = S("Blue"),     color = "#2424ff"},
+    {name = "violet",   desc = S("Violet"),   color = "#7700ff"},
+    {name = "magenta",  desc = S("Magenta"),  color = "#ff00dd"},
+    {name = "purple",   desc = S("Purple"),   color = "#a000a0"},
+    {name = "pink",     desc = S("Pink"),     color = "#ff99aa"},
+    {name = "brown",    desc = S("Brown"),    color = "#8b5a2b"}
 }
 
 for _, c in ipairs(crystal_colors) do
@@ -33,7 +35,7 @@ for _, c in ipairs(crystal_colors) do
     -- A. THE CRYSTAL NODE (Coloring the grayscale plant texture)
     ---------------------------------------------------------------------------
     minetest.register_node(nodename, {
-        description = c.desc .. " Cave Crystal",
+        description = c.desc .. " " .. S("Cave Crystal"),
         drawtype = "plantlike",
         visual_scale = 0.8,
         tiles = {"is_core_crystal.png^[multiply:" .. c.color},
@@ -56,7 +58,7 @@ for _, c in ipairs(crystal_colors) do
     -- B. THE SHARD ITEM (The raw material)
     ---------------------------------------------------------------------------
     minetest.register_craftitem(itemname, {
-        description = c.desc .. " Crystal Shard",
+        description = c.desc .. " " .. S("Crystal Shard"),
         inventory_image = "is_core_crystal_shard.png^[multiply:" .. c.color,
     })
 
@@ -64,17 +66,17 @@ for _, c in ipairs(crystal_colors) do
     -- C. TOOLS (Balance: Similar to titanium, but magical/fast)
     ---------------------------------------------------------------------------
     local tools = {
-        {"pick",   "Pickaxe"},
-        {"axe",    "Axe"},
-        {"shovel", "Shovel"},
-        {"sword",  "Sword"}
+        {"pick",   S("Pickaxe")},
+        {"axe",    S("Axe")},
+        {"shovel", S("Shovel")},
+        {"sword",  S("Sword")}
     }
 
     for _, t in ipairs(tools) do
         local tool_texture = "is_core_tool_head_" .. t[1] .. ".png^[multiply:" .. c.color .. "^is_core_" .. t[1] .. "_handle.png"
 
         minetest.register_tool("is_core:" .. t[1] .. "_crystal_" .. c.name, {
-            description = c.desc .. " Crystal " .. t[2],
+            description = c.desc .. " " .. S("Crystal") .. " " .. t[2],
             inventory_image = tool_texture,
             wield_image = tool_texture,
             tool_capabilities = {
@@ -94,16 +96,15 @@ for _, c in ipairs(crystal_colors) do
     -- D. ARMOR (Uses the existing 3d_armor system)
     ---------------------------------------------------------------------------
     local armor_types = {
-        {suffix = "helmet",     desc = "Helmet",      element = "armor_head",  armor_val = 12},
-        {suffix = "chestplate", desc = "Chestplate",  element = "armor_torso", armor_val = 24},
-        {suffix = "leggings",   desc = "Leggings",    element = "armor_legs",  armor_val = 18},
-        {suffix = "boots",      desc = "Boots",       element = "armor_feet",  armor_val = 6}
+        {suffix = "helmet",     desc = S("Helmet"),      element = "armor_head",  armor_val = 12},
+        {suffix = "chestplate", desc = S("Chestplate"),  element = "armor_torso", armor_val = 24},
+        {suffix = "leggings",   desc = S("Leggings"),    element = "armor_legs",  armor_val = 18},
+        {suffix = "boots",      desc = S("Boots"),       element = "armor_feet",  armor_val = 6}
     }
 
     for _, arm in ipairs(armor_types) do
         armor:register_armor("is_core:" .. arm.suffix .. "_crystal_" .. c.name, {
-            description = c.desc .. " Crystal " .. arm.desc,
-            inventory_image = "is_core_inv_" .. arm.suffix << ".png^[multiply:" .. c.color, -- (Fixed potential string concatenation typos/formatting if any)
+            description = c.desc .. " " .. S("Crystal") .. " " .. arm.desc,
             inventory_image = "is_core_inv_" .. arm.suffix .. ".png^[multiply:" .. c.color,
             texture = "is_core_armor_" .. arm.suffix .. ".png^[multiply:" .. c.color .. "^[combine:1x1:0,0=blank",
             preview = "is_core_preview_" .. arm.suffix .. ".png^[multiply:" .. c.color .. "^[combine:1x1:0,0=blank",

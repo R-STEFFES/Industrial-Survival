@@ -1,0 +1,5 @@
+# textdomain: is_backpacks
+Industrial Survival Backpack=
+Inventory=
+Industrial Survival Backpacks=
+Adds wearable backpacks with additional storage.=

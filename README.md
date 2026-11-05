@@ -1,37 +1,52 @@
-Industrial Survival
+# Industrial Survival
 
-Industrial Survival is a standalone game for Luanti (formerly Minetest) with a strong focus on realism, automation, and exploration.
+Industrial Survival is a standalone game for [Luanti](https://www.luanti.org/) (formerly Minetest) with a strong focus on realism, automation and exploration.
 
 From humble beginnings to complex industrial manufacturing: set the foundation for your own industrial empire.
-Features
 
-While the game is currently in active development, it already offers extensive gameplay elements:
+## Features
 
-    Complex Industry: Utilize fluid tanks and intricate production chains.
+While the game is in active development, it already offers extensive gameplay elements:
 
-    Mobility: Engineer motorized carts or take to the skies with custom airplanes.
+* **Complex industry** - fluid tanks, ducts and intricate production chains built on a full energy network.
+* **Geology based world generation** - rock strata of limestone, basalt and granite with 43 geologically placed elements instead of a flat ore list.
+* **Machines** - coal generator, battery, electric furnace, pulverizer, alloy smelter, autocrafter, gold washer, fluid filler, quarry and steam pump.
+* **Logistics** - item, fluid and energy ducts with servo and filter upgrades.
+* **Mobility** - motorised minecarts with coupling chains, hyperspeed rails and a coal powered airplane.
+* **Survival systems** - health, oxygen, hunger, stamina and temperature, plus armor and tools made from every element.
+* **Expeditions** - venture into the wilderness to hunt for rare resources like uranium, specialized sands and rare earth elements.
 
-    Expeditions: Venture into the wilderness to hunt for rare resources like uranium, specialized sands, and rare earth elements.
+Industrial Survival is built upon the Luanti engine and on top of Minetest Game.
 
-Note: Industrial Survival is built upon the Luanti engine.
-Installation
-Manual Installation
+## Installation
 
-    Download the repository as a ZIP file.
+### Manual installation
 
-    Extract the archive.
+1. Download the repository as a ZIP file.
+2. Extract the archive.
+3. Rename the folder to `industrial_survival` (lowercase and underscores are the standard for Luanti game identifiers).
+4. Move the folder into your local Luanti directory under `games/`.
+   * Path example: `.../luanti/games/industrial_survival/`
 
-    Rename the folder to industrial_survival (using lowercase and underscores is the standard for Luanti/Minetest game identifiers).
+## License
 
-    Move the folder into your local Luanti directory under games/.
+* Source code: MIT License.
+* Media (textures, models, sounds): Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), except where noted otherwise.
 
-        Path example: .../luanti/games/industrial_survival/
+The game bundles third-party mods that keep their own licenses; every one of them has its own LICENSE file in its mod directory.
 
-ContentDB
+Media that was taken from or derived from other projects is credited file by file in:
 
-Industrial Survival is not yet available on ContentDB. We are working on a release for the future!
-Resources & Help
+* `mods/is_core/LICENSE-media.md` (Minetest Game and 3D Armor derivatives)
+* `mods/is_carts/license.txt` (fork of the `carts` mod)
 
-    Luanti Engine: Official GitHub Repository
+See `LICENSE.txt` for the full summary.
 
-    General Help: Official Luanti Wiki (Installing Games/Mods)
+## Translations
+
+The source strings of the first-party `is_*` mods are English. Client side translations live in the `locale/` directory of each mod; a German translation is included.
+
+## Resources and help
+
+* Luanti engine: [official repository](https://github.com/luanti-org/luanti)
+* Luanti wiki: [installing games and mods](https://wiki.luanti.org/)

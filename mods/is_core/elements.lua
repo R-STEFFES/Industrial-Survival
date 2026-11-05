@@ -1,12 +1,14 @@
 -- is_core/elements.lua
 
+local S = minetest.get_translator("is_core")
+
 elements = {
     ---------------------------------------------------------------------------
     -- 1. YOUR ORIGINAL 18 ELEMENTS
     ---------------------------------------------------------------------------
     {
         name = "gold",
-        desc = "Gold",
+        desc = S("Gold"),
         color = "#ffd700",
         uses = 15,         -- Soft, breaks quickly
         speed = 4.0,       -- Mines extremely fast
@@ -14,7 +16,7 @@ elements = {
     },
     {
         name = "silver",
-        desc = "Silver",
+        desc = S("Silver"),
         color = "#e5e5e5",
         uses = 22,
         speed = 2.5,
@@ -22,7 +24,7 @@ elements = {
     },
     {
         name = "platinum",
-        desc = "Platinum",
+        desc = S("Platinum"),
         color = "#e5e4e2",
         uses = 40,
         speed = 3.0,
@@ -30,7 +32,7 @@ elements = {
     },
     {
         name = "iron",
-        desc = "Iron",
+        desc = S("Iron"),
         color = "#8b4513",
         uses = 30,
         speed = 2.0,
@@ -38,7 +40,7 @@ elements = {
     },
     {
         name = "copper",
-        desc = "Copper",
+        desc = S("Copper"),
         color = "#d2691e",
         uses = 20,
         speed = 1.8,
@@ -46,7 +48,7 @@ elements = {
     },
     {
         name = "aluminum",
-        desc = "Aluminum",
+        desc = S("Aluminum"),
         color = "#b2beb5",
         uses = 25,
         speed = 2.2,
@@ -54,7 +56,7 @@ elements = {
     },
     {
         name = "titanium",
-        desc = "Titanium",
+        desc = S("Titanium"),
         color = "#708090",
         uses = 65,          -- Very high durability
         speed = 3.2,
@@ -62,7 +64,7 @@ elements = {
     },
     {
         name = "nickel",
-        desc = "Nickel",
+        desc = S("Nickel"),
         color = "#aca79e",
         uses = 28,
         speed = 2.0,
@@ -70,7 +72,7 @@ elements = {
     },
     {
         name = "zinc",
-        desc = "Zinc",
+        desc = S("Zinc"),
         color = "#bac4c8",
         uses = 18,
         speed = 1.8,
@@ -78,7 +80,7 @@ elements = {
     },
     {
         name = "lead",
-        desc = "Lead",
+        desc = S("Lead"),
         color = "#4f5d65",
         uses = 35,
         speed = 1.2,        -- Heavy and sluggish
@@ -86,7 +88,7 @@ elements = {
     },
     {
         name = "tin",
-        desc = "Tin",
+        desc = S("Tin"),
         color = "#ebebeb",
         uses = 15,
         speed = 1.6,
@@ -94,7 +96,7 @@ elements = {
     },
     {
         name = "lithium",
-        desc = "Lithium",
+        desc = S("Lithium"),
         color = "#e0e0e0",
         uses = 12,          -- Extremely reactive/soft
         speed = 1.5,
@@ -102,7 +104,7 @@ elements = {
     },
     {
         name = "tungsten",
-        desc = "Tungsten",
+        desc = S("Tungsten"),
         color = "#3d4246",
         uses = 80,          -- Highest durability (very robust)
         speed = 2.5,
@@ -110,7 +112,7 @@ elements = {
     },
     {
         name = "sulfur",
-        desc = "Sulfur",
+        desc = S("Sulfur"),
         color = "#e6e6fa",
         uses = 10,          -- Brittle
         speed = 1.2,
@@ -118,7 +120,7 @@ elements = {
     },
     {
         name = "silicon",
-        desc = "Silicon",
+        desc = S("Silicon"),
         color = "#555555",
         uses = 15,
         speed = 2.0,
@@ -126,7 +128,7 @@ elements = {
     },
     {
         name = "carbon",
-        desc = "Carbon",
+        desc = S("Carbon"),
         color = "#222222",
         uses = 50,          -- Intended toward diamond/carbon fiber
         speed = 3.5,
@@ -134,7 +136,7 @@ elements = {
     },
     {
         name = "uranium",
-        desc = "Uranium",
+        desc = S("Uranium"),
         color = "#39ff14",
         uses = 45,
         speed = 2.8,
@@ -142,7 +144,7 @@ elements = {
     },
     {
         name = "thorium",
-        desc = "Thorium",
+        desc = S("Thorium"),
         color = "#4a5d4e",
         uses = 50,
         speed = 2.6,
@@ -154,7 +156,7 @@ elements = {
     ---------------------------------------------------------------------------
     {
         name = "magnesium",
-        desc = "Magnesium",
+        desc = S("Magnesium"),
         color = "#e3e4e5",
         uses = 22,          -- Very lightweight metal
         speed = 2.4,
@@ -162,7 +164,7 @@ elements = {
     },
     {
         name = "manganese",
-        desc = "Manganese",
+        desc = S("Manganese"),
         color = "#b5a6a5",
         uses = 45,          -- Important for tough alloys
         speed = 2.2,
@@ -170,7 +172,7 @@ elements = {
     },
     {
         name = "chromium",
-        desc = "Chromium",
+        desc = S("Chromium"),
         color = "#dedffc",
         uses = 55,          -- Very hard
         speed = 2.8,
@@ -178,7 +180,7 @@ elements = {
     },
     {
         name = "cobalt",
-        desc = "Cobalt",
+        desc = S("Cobalt"),
         color = "#2b5182",
         uses = 42,
         speed = 2.4,
@@ -186,7 +188,7 @@ elements = {
     },
     {
         name = "calcium",
-        desc = "Calcium",
+        desc = S("Calcium"),
         color = "#ebe1d2",
         uses = 15,
         speed = 1.5,
@@ -194,7 +196,7 @@ elements = {
     },
     {
         name = "barium",
-        desc = "Barium",
+        desc = S("Barium"),
         color = "#d1ffd1",
         uses = 25,
         speed = 1.8,
@@ -202,7 +204,7 @@ elements = {
     },
     {
         name = "strontium",
-        desc = "Strontium",
+        desc = S("Strontium"),
         color = "#e0eed0",
         uses = 20,
         speed = 1.6,
@@ -214,7 +216,7 @@ elements = {
     ---------------------------------------------------------------------------
     {
         name = "sodium",
-        desc = "Sodium",
+        desc = S("Sodium"),
         color = "#dadbdc",
         uses = 8,           -- Extremely soft
         speed = 1.2,
@@ -222,7 +224,7 @@ elements = {
     },
     {
         name = "potassium",
-        desc = "Potassium",
+        desc = S("Potassium"),
         color = "#b0c4de",
         uses = 7,
         speed = 1.1,
@@ -230,7 +232,7 @@ elements = {
     },
     {
         name = "phosphorus",
-        desc = "Phosphorus",
+        desc = S("Phosphorus"),
         color = "#e6cd91",
         uses = 10,
         speed = 1.0,
@@ -238,7 +240,7 @@ elements = {
     },
     {
         name = "oxygen",
-        desc = "Oxygen",
+        desc = S("Oxygen"),
         color = "#b0e0e6",   -- Light blue (visualized as liquefied element)
         uses = 18,
         speed = 2.5,
@@ -246,7 +248,7 @@ elements = {
     },
     {
         name = "hydrogen",
-        desc = "Hydrogen",
+        desc = S("Hydrogen"),
         color = "#db7093",
         uses = 12,
         speed = 1.8,
@@ -258,7 +260,7 @@ elements = {
     ---------------------------------------------------------------------------
     {
         name = "vanadium",
-        desc = "Vanadium",
+        desc = S("Vanadium"),
         color = "#93a3a3",
         uses = 50,          -- Robust
         speed = 2.5,
@@ -266,7 +268,7 @@ elements = {
     },
     {
         name = "zirconium",
-        desc = "Zirconium",
+        desc = S("Zirconium"),
         color = "#ccd7d7",
         uses = 58,
         speed = 2.7,
@@ -274,7 +276,7 @@ elements = {
     },
     {
         name = "molybdenum",
-        desc = "Molybdenum",
+        desc = S("Molybdenum"),
         color = "#a2b5cd",
         uses = 60,          -- Highly heat- and wear-resistant
         speed = 2.6,
@@ -282,7 +284,7 @@ elements = {
     },
     {
         name = "mercury",
-        desc = "Mercury",
+        desc = S("Mercury"),
         color = "#9c9c9c",   -- Liquid silver-gray
         uses = 10,          -- Poor durability (since it is actually liquid)
         speed = 1.0,
@@ -290,7 +292,7 @@ elements = {
     },
     {
         name = "cadmium",
-        desc = "Cadmium",
+        desc = S("Cadmium"),
         color = "#dfdfdf",
         uses = 20,
         speed = 1.7,
@@ -298,7 +300,7 @@ elements = {
     },
     {
         name = "antimony",
-        desc = "Antimony",
+        desc = S("Antimony"),
         color = "#cd7f32",
         uses = 22,
         speed = 1.9,
@@ -306,7 +308,7 @@ elements = {
     },
     {
         name = "bismuth",
-        desc = "Bismuth",
+        desc = S("Bismuth"),
         color = "#e5c5e5",   -- Shimmering pink/violet tone
         uses = 24,
         speed = 1.5,
@@ -318,7 +320,7 @@ elements = {
     ---------------------------------------------------------------------------
     {
         name = "fluorine",
-        desc = "Fluorine",
+        desc = S("Fluorine"),
         color = "#99ffcc",
         uses = 5,           -- Extremely reactive, wears out instantly
         speed = 1.0,
@@ -326,7 +328,7 @@ elements = {
     },
     {
         name = "chlorine",
-        desc = "Chlorine",
+        desc = S("Chlorine"),
         color = "#ccff99",
         uses = 5,
         speed = 1.0,
@@ -334,7 +336,7 @@ elements = {
     },
     {
         name = "bromine",
-        desc = "Bromine",
+        desc = S("Bromine"),
         color = "#a52a2a",   -- Red-brown
         uses = 8,
         speed = 1.2,
@@ -342,7 +344,7 @@ elements = {
     },
     {
         name = "iodine",
-        desc = "Iodine",
+        desc = S("Iodine"),
         color = "#4b0082",   -- Deep violet
         uses = 12,
         speed = 1.4,
@@ -350,7 +352,7 @@ elements = {
     },
     {
         name = "arsenic",
-        desc = "Arsenic",
+        desc = S("Arsenic"),
         color = "#5f9ea0",
         uses = 14,
         speed = 1.6,
@@ -358,7 +360,7 @@ elements = {
     },
     {
         name = "germanium",
-        desc = "Germanium",
+        desc = S("Germanium"),
         color = "#9fb6cd",
         uses = 25,
         speed = 2.1,

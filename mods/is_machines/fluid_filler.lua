@@ -2,6 +2,8 @@
 -- Industrial Survival MACHINES - FLUID FILLER - FIXED
 -- =======================================================================
 
+local S = minetest.get_translator("is_machines")
+
 local sides = {"top", "bottom", "front", "back", "left", "right"}
 
 -- Extended color definitions (synchronized with the Gold Washer)
@@ -20,7 +22,7 @@ local function update_filler_formspec(pos)
     local tank_max = 8000
     local energy = meta:get_int("energy")
     local energy_max = 4000
-    local status = meta:get_string("status_msg") or "Ready"
+    local status = meta:get_string("status_msg") or S("Ready")
 
     local m_top    = meta:get_int("side_top")
     local m_bottom = meta:get_int("side_bottom")
@@ -30,38 +32,38 @@ local function update_filler_formspec(pos)
     local m_right  = meta:get_int("side_right")
 
     local formspec = "size[9,9.5]" ..
-        "label[0.5,0.3;--- FLUID FILLER ---]" ..
-        "label[0.5,0.8;Status: " .. status .. "]" ..
+        "label[0.5,0.3;" .. S("--- FLUID FILLER ---") .. "]" ..
+        "label[0.5,0.8;" .. S("Status: ") .. status .. "]" ..
 
         -- Tank gauge
-        "label[0.5,1.3;Internal Tank: " .. tank_amount .. " / " .. tank_max .. " mb]" ..
+        "label[0.5,1.3;" .. S("Internal Tank: ") .. tank_amount .. " / " .. tank_max .. " mb]" ..
         "box[0.5,1.7;3.5,0.2;#333333]" ..
         (tank_amount > 0 and "box[0.5,1.7;" .. (tank_amount / tank_max * 3.5) .. ",0.2;#00d4ff]" or "") ..
 
         -- Energy display
-        "label[4.5,1.3;Energy: " .. energy .. " / " .. energy_max .. " EU]" ..
+        "label[4.5,1.3;" .. S("Energy: ") .. energy .. " / " .. energy_max .. " EU]" ..
         "box[4.5,1.7;3.5,0.2;#333333]" ..
         (energy > 0 and "box[4.5,1.7;" .. (energy / energy_max * 3.5) .. ",0.2;#ffff00]" or "") ..
 
         -- Slots
-        "label[0.5,2.3;Empty Vessel:]" ..
+        "label[0.5,2.3;" .. S("Empty Vessel:") .. "]" ..
         "list[context;src;0.5,2.7;1,1;]" ..
         "image[2.0,2.7;1,1;gui_furnace_arrow_bg.png^[transformR270]" ..
-        "label[3.5,2.3;Filled:]" ..
+        "label[3.5,2.3;" .. S("Filled:") .. "]" ..
         "list[context;dst;3.5,2.7;1,1;]" ..
 
         -- Side Configuration (Compact D-Pad retained, colors now cycle through all 6 modes)
-        "label[5.5,2.3;Side Configuration:]" ..
+        "label[5.5,2.3;" .. S("Side Configuration:") .. "]" ..
         "style[btn_top;bgcolor=" .. get_side_color(m_top) .. "]" ..
-        "button[6.5,2.8;1.0,0.6;btn_top;Top]" ..
+        "button[6.5,2.8;1.0,0.6;btn_top;" .. S("Top") .. "]" ..
         "style[btn_bottom;bgcolor=" .. get_side_color(m_bottom) .. "]" ..
-        "button[6.5,4.0;1.0,0.6;btn_bottom;Bottom]" ..
+        "button[6.5,4.0;1.0,0.6;btn_bottom;" .. S("Bottom") .. "]" ..
         "style[btn_left;bgcolor=" .. get_side_color(m_left) .. "]" ..
-        "button[5.3,3.4;1.0,0.6;btn_left;Left]" ..
+        "button[5.3,3.4;1.0,0.6;btn_left;" .. S("Left") .. "]" ..
         "style[btn_front;bgcolor=" .. get_side_color(m_front) .. "]" ..
-        "button[6.5,3.4;1.0,0.6;btn_front;Front]" ..
+        "button[6.5,3.4;1.0,0.6;btn_front;" .. S("Front") .. "]" ..
         "style[btn_right;bgcolor=" .. get_side_color(m_right) .. "]" ..
-        "button[7.7,3.4;1.0,0.6;btn_right;Right]" ..
+        "button[7.7,3.4;1.0,0.6;btn_right;" .. S("Right") .. "]" ..
 
         "list[current_player;main;0.5,5.3;8,4;]" ..
         "listring[current_player;main]" ..
@@ -72,11 +74,11 @@ local function update_filler_formspec(pos)
 end
 
 minetest.register_node("is_machines:fluid_filler", {
-    description = "Fluid Filler",
+    description = S("Fluid Filler"),
     tiles = {
-        "stimachines_machine_top.png", "stimachines_machine_bottom.png",
-        "stimachines_machine_side.png", "stimachines_machine_side.png",
-        "stimachines_machine_side.png", "stimachines_filler_front.png"
+        "is_machines_machine_top.png", "is_machines_machine_bottom.png",
+        "is_machines_machine_side.png", "is_machines_machine_side.png",
+        "is_machines_machine_side.png", "is_machines_filler_front.png"
     },
     paramtype2 = "facedir",
 
@@ -141,7 +143,7 @@ minetest.register_node("is_machines:fluid_filler", {
         local src_stack = inv:get_stack("src", 1)
 
         if src_stack:is_empty() then
-            meta:set_string("status_msg", "Waiting for empty vessels...")
+            meta:set_string("status_msg", S("Waiting for empty vessels..."))
             update_filler_formspec(pos)
             return true
         end
@@ -155,15 +157,15 @@ minetest.register_node("is_machines:fluid_filler", {
                     src_stack:take_item(1)
                     inv:set_stack("src", 1, src_stack)
                     inv:add_item("dst", "bucket:bucket_water")
-                    meta:set_string("status_msg", "Filling bucket...")
+                    meta:set_string("status_msg", S("Filling bucket..."))
                 else
-                    meta:set_string("status_msg", "Output full!")
+                    meta:set_string("status_msg", S("Output full!"))
                 end
             else
-                meta:set_string("status_msg", "Not enough water/energy!")
+                meta:set_string("status_msg", S("Not enough water/energy!"))
             end
         else
-            meta:set_string("status_msg", "Invalid vessel!")
+            meta:set_string("status_msg", S("Invalid vessel!"))
         end
 
         update_filler_formspec(pos)

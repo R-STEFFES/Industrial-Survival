@@ -2,6 +2,8 @@
 -- Custom HUD Mod for Luanti (Survival Pack) - All in One (v9 - Real Fly & Celsius)
 -- =========================================================================
 
+local S = minetest.get_translator("is_gui")
+
 survival_hud_data = {}   -- Global table for all HUD IDs
 local player_states = {} -- Table for sprint, stamina, and consumption logic
 
@@ -106,7 +108,7 @@ minetest.register_on_joinplayer(function(player)
     add_hud_element(player, "biome_text", {
         hud_elem_type = "text", position = {x = 0.5, y = 1},
         offset = {x = -half_hotbar, y = -165},
-        text = "Biome: Loading... | 0°C",
+        text = S("Biome: Loading... | 0°C"),
         number = 0xFFFFFF,
         alignment = {x = 1, y = 0},
         scale = {x = 200, y = 20},
@@ -200,7 +202,7 @@ minetest.register_globalstep(function(dtime)
     timer_temp = timer_temp + dtime
 
     -- ==========================================
-    -- EVERY FRAME: Minecraft Flight Mechanics & Sprinting
+    -- EVERY FRAME: flight mechanics & sprinting
     -- ==========================================
     for _, player in ipairs(minetest.get_connected_players()) do
         local name = player:get_player_name()
@@ -230,7 +232,7 @@ minetest.register_globalstep(function(dtime)
                 end
                 state.was_jump_pressed = controls.jump
 
-                -- FLIGHT CONTROL (Minecraft Style Altitude Control)
+                -- FLIGHT CONTROL (altitude control)
                 if state.is_flying then
                     local vel = player:get_velocity() or {x=0, y=0, z=0}
                     local fly_speed = 6.0
@@ -390,14 +392,14 @@ minetest.register_globalstep(function(dtime)
                 local celsius = math.floor((temp_val * 3) - 15)
 
                 local biome_data = minetest.get_biome_data(pos)
-                local display_biome_name = "Unknown"
+                local display_biome_name = S("Unknown")
                 if biome_data and biome_data.biome then
-                    local raw_name = minetest.get_biome_name(biome_data.biome) or "Unknown"
+                    local raw_name = minetest.get_biome_name(biome_data.biome) or S("Unknown")
                     local clean_name = raw_name:match(":(.+)") or raw_name
                     display_biome_name = clean_name:sub(1,1):upper() .. clean_name:sub(2):gsub("_", " ")
                 end
 
-                player:hud_change(survival_hud_data[name]["biome_text"], "text", "Biome: " .. display_biome_name .. " | " .. celsius .. "°C")
+                player:hud_change(survival_hud_data[name]["biome_text"], "text", S("Biome: ") .. display_biome_name .. " | " .. celsius .. "°C")
 
                 -- ARMOR
                 if armor and armor.def and armor.def[name] then

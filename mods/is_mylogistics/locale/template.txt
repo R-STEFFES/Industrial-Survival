@@ -1,0 +1,26 @@
+# textdomain: is_mylogistics
+Fluiduct (=
+)@nStatus: Active=
+Fluiduct@nStatus: Empty=
+Fluiduct (Standard)=
+Fluiduct (Glass)=
+Upgrade on Pipe (=
+Mode: Blacklist=
+Mode: Whitelist=
+Active (Extraction)=
+Disabled (Passive)=
+Filter Slots (3x3):=
+Servo@nRight-click a pipe next to a chest to attach it.=
+No chest found at pipe!=
+Servo installed on chest!=
+Filter@nRight-click a pipe next to a chest to attach it.=
+Filter installed on chest!=
+Itemduct=
+Transparent Itemduct=
+Itemduct with Servo=
+Transparent Itemduct with Servo=
+Itemduct with Filter=
+Transparent Itemduct with Filter=
+Energy Cable (Copper)=
+Industrial Survival Logistics=
+Adds item, fluid and energy ducts with servo and filter upgrades for automated transport.=

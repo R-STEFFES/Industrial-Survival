@@ -2,19 +2,21 @@
 -- is_mobile - Airplane Logic & Physics (airplane_logic.lua)
 -- ==========================================================================
 
+local S = minetest.get_translator("is_mobile")
+
 -- Local helper function for the formspec (fuel & 16 cargo slots)
 local function get_airplane_formspec(id, fuel, fuel_max)
     local inv_name = "is_mobile:airplane_" .. id
     local formspec = "size[9,11.5]" ..
-        "label[0.5,0.5;--- AIRPLANE COCKPIT ---]" ..
-        "label[0.5,1.2;Fuel: " .. math.floor(fuel) .. " / " .. fuel_max .. " L]" ..
+        "label[0.5,0.5;" .. S("--- AIRPLANE COCKPIT ---") .. "]" ..
+        "label[0.5,1.2;" .. S("Fuel: ") .. math.floor(fuel) .. " / " .. fuel_max .. " L]" ..
         "box[0.5,1.6;8,0.3;#333333]" ..
         "box[0.5,1.6;" .. ((fuel / fuel_max) * 8) .. ",0.3;#ffcc00]" ..
 
-        "label[0.5,2.2;Fuel (e.g., Coal):]" ..
+        "label[0.5,2.2;" .. S("Fuel (e.g., Coal):") .. "]" ..
         "list[detached:" .. inv_name .. ";fuel_slot;0.5,2.7;1,1;]" ..
 
-        "label[2.5,2.2;Cargo Hold (16 Slots):]" ..
+        "label[2.5,2.2;" .. S("Cargo Hold (16 Slots):") .. "]" ..
         "list[detached:" .. inv_name .. ";cargo;2.5,2.7;4,4;]" ..
 
         "list[current_player;main;0.5,7.2;8,4;]" ..
@@ -27,8 +29,8 @@ minetest.register_entity("is_mobile:airplane", {
     physical = true,
     collisionbox = {-1.5, -0.5, -1.5, 1.5, 1.5, 1.5},
     visual = "mesh",
-    mesh = "Platzhalter_flieger.obj",
-    textures = {"is_mobile_flieger.png"},
+    mesh = "placeholder_plane.obj",
+    textures = {"is_mobile_airplane.png"},
     stepheight = 0.6,
 
     -- Internal states & physics

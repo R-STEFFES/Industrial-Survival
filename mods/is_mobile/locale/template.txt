@@ -1,0 +1,8 @@
+# textdomain: is_mobile
+Airplane=
+--- AIRPLANE COCKPIT ---=
+Fuel: =
+Fuel (e.g., Coal):=
+Cargo Hold (16 Slots):=
+Industrial Survival Aviation=
+Adds a controllable coal-powered airplane.=

@@ -2,6 +2,8 @@
 -- Industrial Survival MACHINES - STEAM PUMP (WITH INTERNAL TANK & STATUS MONITOR)
 -- =======================================================================
 
+local S = minetest.get_translator("is_machines")
+
 local function get_fuel_time(itemstack)
     local fuel = minetest.get_craft_result({method = "fuel", width = 1, items = {itemstack}})
     if fuel and fuel.time and fuel.time > 0 then return fuel.time end
@@ -25,14 +27,24 @@ function is_machines.update_pump_formspec(pos)
     -- Read tank values
     local tank_amount = meta:get_int("tank_amount")
     local tank_max = 8000
-    local status_text = meta:get_string("status_msg") or "Ready"
+    local status_text = meta:get_string("status_msg") or S("Ready")
+    -- Language independent status code, used for the colour of the marker below.
+    -- The status message itself is translated, so it must not be matched by text.
+    local status_code = meta:get_string("status_code")
 
     -- Colored marker for status in GUI
     local status_color = "#ffffff"
-    if status_text:find("Active") or status_text:find("Pumping") then
+    if status_code == "active" then
         status_color = "#00ff00" -- Green for operation
-    elseif status_text:find("No coal") or status_text:find("full") then
+    elseif status_code == "warn" then
         status_color = "#ffaa00" -- Orange for warning/stop
+    elseif status_code == "" then
+        -- Fallback for machines that were placed before status_code existed
+        if status_text:find("Active") or status_text:find("Pumping") then
+            status_color = "#00ff00"
+        elseif status_text:find("No coal") or status_text:find("full") then
+            status_color = "#ffaa00"
+        end
     end
 
     local m_top    = meta:get_int("side_top")
@@ -43,12 +55,12 @@ function is_machines.update_pump_formspec(pos)
     local m_right  = meta:get_int("side_right")
 
     local formspec = "size[9,9.5]" ..
-        "label[0.5,0.3;--- STEAM PUMP CONTROL ---]" ..
+        "label[0.5,0.3;" .. S("--- STEAM PUMP CONTROL ---") .. "]" ..
 
         -- STATUS AND TANK GAUGE
-        "label[0.5,0.9;Status:]" ..
+        "label[0.5,0.9;" .. S("Status:") .. "]" ..
         "label[1.5,0.9;" .. status_text .. "]" ..
-        "label[0.5,1.4;Internal Tank: " .. tank_amount .. " / " .. tank_max .. " mb]" ..
+        "label[0.5,1.4;" .. S("Internal Tank: ") .. tank_amount .. " / " .. tank_max .. " mb]" ..
         "box[0.5,1.8;3.5,0.2;#333333]"
 
     -- Progress bar for the internal water tank (Light blue)
@@ -59,7 +71,7 @@ function is_machines.update_pump_formspec(pos)
 
     -- FUEL GAUGE
     formspec = formspec ..
-        "label[0.5,2.3;Fuel Slot:]" ..
+        "label[0.5,2.3;" .. S("Fuel Slot:") .. "]" ..
         "list[context;fuel;0.5,2.7;1,1;]" ..
         "box[0.5,4.0;1.5,0.2;#333333]"
 
@@ -70,26 +82,26 @@ function is_machines.update_pump_formspec(pos)
 
     -- SIDE CONFIGURATION MATRIX
     formspec = formspec ..
-        "label[4.5,1.0;Side Configuration (Click):]" ..
-        "label[4.5,1.3;Blue = Input | Orange = Output | Gray = Off]" ..
+        "label[4.5,1.0;" .. S("Side Configuration (Click):") .. "]" ..
+        "label[4.5,1.3;" .. S("Blue = Input | Orange = Output | Gray = Off") .. "]" ..
 
         "style[btn_top;bgcolor=" .. get_side_color(m_top) .. ";textcolor=#ffffff]" ..
-        "button[5.5,1.8;1.2,0.8;btn_top;Top]" ..
+        "button[5.5,1.8;1.2,0.8;btn_top;" .. S("Top") .. "]" ..
 
         "style[btn_left;bgcolor=" .. get_side_color(m_left) .. ";textcolor=#ffffff]" ..
-        "button[4.2,2.7;1.2,0.8;btn_left;Left]" ..
+        "button[4.2,2.7;1.2,0.8;btn_left;" .. S("Left") .. "]" ..
 
         "style[btn_front;bgcolor=" .. get_side_color(m_front) .. ";textcolor=#ffffff]" ..
-        "button[5.5,2.7;1.2,0.8;btn_front;Front]" ..
+        "button[5.5,2.7;1.2,0.8;btn_front;" .. S("Front") .. "]" ..
 
         "style[btn_right;bgcolor=" .. get_side_color(m_right) .. ";textcolor=#ffffff]" ..
-        "button[6.8,2.7;1.2,0.8;btn_right;Right]" ..
+        "button[6.8,2.7;1.2,0.8;btn_right;" .. S("Right") .. "]" ..
 
         "style[btn_back;bgcolor=" .. get_side_color(m_back) .. ";textcolor=#ffffff]" ..
-        "button[8.1,2.7;1.2,0.8;btn_back;Back]" ..
+        "button[8.1,2.7;1.2,0.8;btn_back;" .. S("Back") .. "]" ..
 
         "style[btn_bottom;bgcolor=" .. get_side_color(m_bottom) .. ";textcolor=#ffffff]" ..
-        "button[5.5,3.6;1.2,0.8;btn_bottom;Bottom]"
+        "button[5.5,3.6;1.2,0.8;btn_bottom;" .. S("Bottom") .. "]"
 
     -- Player Inventory
     formspec = formspec ..
@@ -102,10 +114,10 @@ end
 
 -- PUMP REGISTRATION
 minetest.register_node("is_machines:steam_pump", {
-    description = "Steam-powered Water Pump (With 8000mb tank)",
-    tiles = {"stimachines_pump_top.png", "stimachines_pump_bottom.png",
-             "stimachines_pump_side.png", "stimachines_pump_side.png",
-             "stimachines_pump_side.png", "stimachines_pump_side.png"},
+    description = S("Steam-powered Water Pump (With 8000mb tank)"),
+    tiles = {"is_machines_pump_top.png", "is_machines_pump_bottom.png",
+             "is_machines_pump_side.png", "is_machines_pump_side.png",
+             "is_machines_pump_side.png", "is_machines_pump_side.png"},
     paramtype2 = "facedir",
     groups = {cracky = 2, machine_fluid = 1, machine_item = 1},
 
@@ -121,7 +133,8 @@ minetest.register_node("is_machines:steam_pump", {
 
         -- Initialize tank
         meta:set_int("tank_amount", 0)
-        meta:set_string("status_msg", "Ready. Waiting for coal.")
+        meta:set_string("status_msg", S("Ready. Waiting for coal."))
+        meta:set_string("status_code", "idle")
 
         is_machines.update_pump_formspec(pos)
     end,
@@ -162,8 +175,9 @@ minetest.register_node("is_machines:steam_pump", {
 
         -- 1. CHECK: If the internal tank is full to the brim, the pump pauses to save fuel
         if tank_amount >= tank_max then
-            meta:set_string("status_msg", "Paused: Internal tank full.")
-            meta:set_string("infotext", "Pump: Tank full (8000mb)")
+            meta:set_string("status_msg", S("Paused: Internal tank full."))
+            meta:set_string("status_code", "warn")
+            meta:set_string("infotext", S("Pump: Tank full (8000mb)"))
             is_machines.update_pump_formspec(pos)
             return true -- Timer stays active to wait for drainage
         end
@@ -195,8 +209,9 @@ minetest.register_node("is_machines:steam_pump", {
             local new_amount = math.min(tank_max, tank_amount + 400)
             meta:set_int("tank_amount", new_amount)
 
-            meta:set_string("status_msg", "Active: Pumping water... (+400mb/s)")
-            meta:set_string("infotext", "Pump: Active - Tank: " .. new_amount .. " mb")
+            meta:set_string("status_msg", S("Active: Pumping water... (+400mb/s)"))
+            meta:set_string("status_code", "active")
+            meta:set_string("infotext", S("Pump: Active - Tank: ") .. new_amount .. " mb")
 
             -- Calculate absolute directions for visual particle feedback at the outputs
             local node = minetest.get_node(pos)
@@ -228,8 +243,9 @@ minetest.register_node("is_machines:steam_pump", {
             is_machines.update_pump_formspec(pos)
             return true
         else
-            meta:set_string("status_msg", "Waiting: No coal present.")
-            meta:set_string("infotext", "Pump: Missing fuel.")
+            meta:set_string("status_msg", S("Waiting: No coal present."))
+            meta:set_string("status_code", "warn")
+            meta:set_string("infotext", S("Pump: Missing fuel."))
             is_machines.update_pump_formspec(pos)
             return false -- Turns off the timer until new coal is inserted
         end

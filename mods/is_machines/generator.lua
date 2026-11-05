@@ -2,6 +2,8 @@
 -- 1. FURNACE GENERATOR (Coal -> Power) with Active State (Network Push)
 -- =======================================================
 
+local S = minetest.get_translator("is_machines")
+
 local function get_fuel_time(itemstack)
     local fuel, _ = minetest.get_craft_result({method = "fuel", width = 1, items = {itemstack}})
     if fuel and fuel.time and fuel.time > 0 then
@@ -18,10 +20,10 @@ function is_machines.update_generator_formspec(pos)
     local max_energy = meta:get_int("max_energy")
 
     local formspec = "size[8,9]" ..
-        "label[0.5,0.5;--- COAL GENERATOR ---]" ..
-        "label[3.5,1.2;Fuel]" ..
+        "label[0.5,0.5;" .. S("--- COAL GENERATOR ---") .. "]" ..
+        "label[3.5,1.2;" .. S("Fuel") .. "]" ..
         "list[context;fuel;3.5,1.7;1,1;]" ..
-        "label[0.5,1.7;Storage: " .. energy .. " / " .. max_energy .. " EU]" ..
+        "label[0.5,1.7;" .. S("Storage: ") .. energy .. " / " .. max_energy .. " EU]" ..
         "box[0.5,3.0;7,0.3;#333333]"
 
     if burn_time > 0 and max_burn_time > 0 then
@@ -44,7 +46,7 @@ function is_machines.update_generator_formspec(pos)
 end
 
 local generator_def = {
-    description = "Coal Generator",
+    description = S("Coal Generator"),
     paramtype2 = "facedir",
     groups = {cracky = 2, technic_machine = 1, machine_power = 1},
     is_energy_source = true,
@@ -59,7 +61,7 @@ local generator_def = {
         meta:set_int("energy", 0)
         meta:set_int("max_energy", 10000)
         meta:set_int("production_rate", 50)
-        meta:set_string("infotext", "Generator: Ready.")
+        meta:set_string("infotext", S("Generator: Ready."))
 
         is_machines.update_generator_formspec(pos)
     end,
@@ -109,12 +111,12 @@ local generator_def = {
 
         if burning or burn_time > 0 then
             energy = math.min(energy + production, max_energy)
-            meta:set_string("infotext", "Generator: Active (" .. production .. " EU/s)\nEnergy: " .. energy .. " EU")
+            meta:set_string("infotext", S("Generator: Active (") .. production .. S(" EU/s)\nEnergy: ") .. energy .. " EU")
             if node.name ~= "is_machines:generator_active" then
                 minetest.swap_node(pos, {name = "is_machines:generator_active", param2 = node.param2})
             end
         else
-            meta:set_string("infotext", "Generator: Inactive\nEnergy: " .. energy .. " EU")
+            meta:set_string("infotext", S("Generator: Inactive\nEnergy: ") .. energy .. " EU")
             if node.name ~= "is_machines:generator" then
                 minetest.swap_node(pos, {name = "is_machines:generator", param2 = node.param2})
             end
@@ -146,18 +148,18 @@ local generator_def = {
 -- Register inactive generator
 local def_inactive = table.copy(generator_def)
 def_inactive.tiles = {
-    "stimachines_generator_top.png", "stimachines_generator_bottom.png",
-    "stimachines_generator_side.png", "stimachines_generator_side.png",
-    "stimachines_generator_side.png", "stimachines_generator_front.png"
+    "is_machines_generator_top.png", "is_machines_generator_bottom.png",
+    "is_machines_generator_side.png", "is_machines_generator_side.png",
+    "is_machines_generator_side.png", "is_machines_generator_front.png"
 }
 minetest.register_node("is_machines:generator", def_inactive)
 
 -- Register active generator
 local def_active = table.copy(generator_def)
 def_active.tiles = {
-    "stimachines_generator_top.png", "stimachines_generator_bottom.png",
-    "stimachines_generator_side.png", "stimachines_generator_side.png",
-    "stimachines_generator_side.png", "stimachines_generator_front_active.png"
+    "is_machines_generator_top.png", "is_machines_generator_bottom.png",
+    "is_machines_generator_side.png", "is_machines_generator_side.png",
+    "is_machines_generator_side.png", "is_machines_generator_front_active.png"
 }
 def_active.groups = {cracky = 2, technic_machine = 1, machine_power = 1, not_in_creative_inventory = 1}
 def_active.light_source = 9

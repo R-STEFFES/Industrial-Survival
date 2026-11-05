@@ -1,4 +1,5 @@
 -- is_backpacks: backpack.lua
+local S = minetest.get_translator("is_backpacks")
 
 -- List of all standard Minetest wool colors and their hex color codes
 local colors = {
@@ -45,9 +46,9 @@ local function open_backpack(itemstack, user)
 			end
 
 			local formspec = "size[8,9.5]" ..
-				"label[0,0;Industrial Survival Backpack]" ..
+				"label[0,0;" .. S("Industrial Survival Backpack") .. "]" ..
 				"list[detached:is_backpacks_" .. name .. ";main;0,0.5;8,4;]" ..
-				"label[0,4.75;Inventory]" ..
+				"label[0,4.75;" .. S("Inventory") .. "]" ..
 				"list[current_player;main;0,5.3;8,1;]" ..
 				"list[current_player;main;0,6.5;8,3;8]" ..
 				"listring[detached:is_backpacks_" .. name .. ";main]" ..
@@ -69,7 +70,7 @@ for _, color_data in ipairs(colors) do
 	local uppercase_name = color_name:gsub("^%l", string.upper)
 
 	minetest.register_craftitem("is_backpacks:backpack_" .. color_name, {
-		description = "Industrial Survival Backpack (" .. uppercase_name .. ")",
+		description = S("Industrial Survival Backpack") .. " (" .. uppercase_name .. ")",
 
 		-- Here is the magical texture combination of 2 layers:
 		-- Layer 1 (wool) is multiplied with the hex color (colored)

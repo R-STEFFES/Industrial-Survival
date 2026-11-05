@@ -2,6 +2,8 @@
 -- Industrial Survival MACHINES - AUTOCRAFTER (3x3 AUTOMATIC CRAFTING WITH SIDE CONTROL)
 -- =======================================================================
 
+local S = minetest.get_translator("is_machines")
+
 local sides = {"top", "bottom", "front", "back", "left", "right"}
 
 -- Color definitions for item states (synchronized with your remaining machines)
@@ -12,16 +14,16 @@ local function get_side_color(mode)
 end
 
 local function get_side_text(mode)
-    if mode == 1 then return "Item In" end
-    if mode == 2 then return "Item Out" end
-    return "Off"
+    if mode == 1 then return S("Item In") end
+    if mode == 2 then return S("Item Out") end
+    return S("Off")
 end
 
 local function update_autocrafter_formspec(pos)
     local meta = minetest.get_meta(pos)
     local energy = meta:get_int("energy")
     local max_energy = meta:get_int("max_energy")
-    local status = meta:get_string("status_msg") or "Ready"
+    local status = meta:get_string("status_msg") or S("Ready")
 
     local m_top    = meta:get_int("side_top")
     local m_bottom = meta:get_int("side_bottom")
@@ -31,46 +33,45 @@ local function update_autocrafter_formspec(pos)
     local m_right  = meta:get_int("side_right")
 
     local formspec = "size[11,10]" ..
-        "label[0.5,0.2;--- AUTOCRAFTER ---]" ..
-        "label[0.5,0.6;Status: " .. status .. "]" ..
+        "label[0.5,0.2;" .. S("--- AUTOCRAFTER ---") .. "]" ..
+        "label[0.5,0.6;" .. S("Status: ") .. status .. "]" ..
 
         -- Recipe Pattern (Does not change through automation)
-        "label[0.5,1.2;Recipe Pattern:]" ..
+        "label[0.5,1.2;" .. S("Recipe Pattern:") .. "]" ..
         "list[context;recipe;0.5,1.6;3,3;]" ..
         "image[3.7,2.6;1,1;gui_furnace_arrow_bg.png^[transformR270]" ..
 
         -- Energy display (Adapted to max_energy)
-        "label[0.5,4.7;Energy: " .. energy << " / " .. max_energy .. " EU]" .. -- korrigiert zu ..
-        "label[0.5,4.7;Energy: " .. energy .. " / " .. max_energy .. " EU]" ..
+        "label[0.5,4.7;" .. S("Energy: ") .. energy .. " / " .. max_energy .. " EU]" ..
         "box[0.5,5.1;3.0,0.2;#333333]" ..
         (energy > 0 and "box[0.5,5.1;" .. (energy / max_energy * 3.0) .. ",0.2;#ffff00]" or "") ..
 
         -- Material Storage
-        "label[5.0,1.2;Material Storage:]" ..
+        "label[5.0,1.2;" .. S("Material Storage:") .. "]" ..
         "list[context;main_inv;5.0,1.6;4,3;]" ..
 
         -- Output Slot
-        "label[5.0,4.7;Output:]" ..
+        "label[5.0,4.7;" .. S("Output:") .. "]" ..
         "list[context;dst;6.5,4.7;1,1;]" ..
 
         -- Side Configuration (Compact D-Pad for Itemducts)
-        "label[9.3,1.2;Directions:]" ..
+        "label[9.3,1.2;" .. S("Directions:") .. "]" ..
         "style[btn_top;bgcolor=" .. get_side_color(m_top) .. "]" ..
-        "button[9.5,1.6;1.0,0.5;btn_top;Top]" ..
+        "button[9.5,1.6;1.0,0.5;btn_top;" .. S("Top") .. "]" ..
         "style[btn_bottom;bgcolor=" .. get_side_color(m_bottom) .. "]" ..
-        "button[9.5,2.8;1.0,0.5;btn_bottom;Bottom]" ..
+        "button[9.5,2.8;1.0,0.5;btn_bottom;" .. S("Bottom") .. "]" ..
         "style[btn_left;bgcolor=" .. get_side_color(m_left) .. "]" ..
-        "button[8.4,2.2;1.0,0.5;btn_left;Left]" ..
+        "button[8.4,2.2;1.0,0.5;btn_left;" .. S("Left") .. "]" ..
         "style[btn_front;bgcolor=" .. get_side_color(m_front) .. "]" ..
-        "button[9.5,2.2;1.0,0.5;btn_front;Front]" ..
+        "button[9.5,2.2;1.0,0.5;btn_front;" .. S("Front") .. "]" ..
         "style[btn_right;bgcolor=" .. get_side_color(m_right) .. "]" ..
-        "button[10.6,2.2;1.0,0.5;btn_right;Right]" ..
+        "button[10.6,2.2;1.0,0.5;btn_right;" .. S("Right") .. "]" ..
         "style[btn_back;bgcolor=" .. get_side_color(m_back) .. "]" ..
-        "button[9.5,3.4;1.0,0.5;btn_back;Back]" ..
+        "button[9.5,3.4;1.0,0.5;btn_back;" .. S("Back") .. "]" ..
 
         -- Legend display for buttons
-        "label[9.2,4.1;Blue: In]" ..
-        "label[9.2,4.4;Orange: Out]" ..
+        "label[9.2,4.1;" .. S("Blue: In") .. "]" ..
+        "label[9.2,4.4;" .. S("Orange: Out") .. "]" ..
 
         -- Player Inventory
         "list[current_player;main;0.5,5.8;8,4;]" ..
@@ -81,11 +82,11 @@ local function update_autocrafter_formspec(pos)
 end
 
 minetest.register_node("is_machines:autocrafter", {
-    description = "Autocrafter",
+    description = S("Autocrafter"),
     tiles = {
-        "stimachines_crafter_top.png", "stimachines_machine_bottom.png",
-        "stimachines_machine_side.png", "stimachines_machine_side.png",
-        "stimachines_machine_side.png", "stimachines_crafter_front.png"
+        "is_machines_crafter_top.png", "is_machines_machine_bottom.png",
+        "is_machines_machine_side.png", "is_machines_machine_side.png",
+        "is_machines_machine_side.png", "is_machines_crafter_front.png"
     },
     paramtype2 = "facedir",
 
@@ -108,7 +109,7 @@ minetest.register_node("is_machines:autocrafter", {
         -- FIX: Switched to global variable 'max_energy' matching the cable network
         meta:set_int("energy", 0)
         meta:set_int("max_energy", 8000)
-        meta:set_string("status_msg", "Ready.")
+        meta:set_string("status_msg", S("Ready."))
 
         -- Default side modes for items (0 = Off, 1 = Item In, 2 = Item Out)
         meta:set_int("side_top", 0)
@@ -199,7 +200,7 @@ minetest.register_node("is_machines:autocrafter", {
 
         if not craft_result.item:is_empty() then
             if energy < 100 then
-                meta:set_string("status_msg", "Not enough energy!")
+                meta:set_string("status_msg", S("Not enough energy!"))
             else
                 -- Count which materials the recipe requires
                 local needed_items = {}
@@ -226,15 +227,15 @@ minetest.register_node("is_machines:autocrafter", {
                     end
                     inv:add_item("dst", craft_result.item)
                     meta:set_int("energy", energy - 100)
-                    meta:set_string("status_msg", "Producing...")
+                    meta:set_string("status_msg", S("Producing..."))
                 elseif not has_all then
-                    meta:set_string("status_msg", "Missing material!")
+                    meta:set_string("status_msg", S("Missing material!"))
                 else
-                    meta:set_string("status_msg", "Output full!")
+                    meta:set_string("status_msg", S("Output full!"))
                 end
             end
         else
-            meta:set_string("status_msg", "No recipe.")
+            meta:set_string("status_msg", S("No recipe."))
         end
 
         update_autocrafter_formspec(pos)

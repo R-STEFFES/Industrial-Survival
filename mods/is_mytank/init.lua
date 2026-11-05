@@ -1,5 +1,7 @@
 local tank = {}
 
+local S = minetest.get_translator("is_mytank")
+
 -- =======================================================================
 -- 1. GEOMETRIC MULTIBLOCK DETECTION
 -- =======================================================================
@@ -291,7 +293,7 @@ function tank.show_formspec(pos, player_name)
     local fluid = meta:get_string("fluid")
 
     if fluid == "" then
-        fluid = "None"
+        fluid = S("None")
     end
 
     local amount = meta:get_int("amount")
@@ -312,18 +314,18 @@ function tank.show_formspec(pos, player_name)
         inv:set_size("storage", 1)
     end
 
-    local status = "STATUS: INVALID"
+    local status = S("STATUS: INVALID")
 
     if capacity > 0 then
-        status = "STATUS: READY (ACTIVE)"
+        status = S("STATUS: READY (ACTIVE)")
     end
 
     local formspec =
         "size[8,9]" ..
         "label[0.5,0.2;--- " .. status .. " ---]" ..
-        "label[0.5,1.0;Fluid: " .. fluid .. "]" ..
-        "label[0.5,1.4;Amount: " .. amount .. " mb / " .. capacity .. " mb]" ..
-        "label[0.5,1.8;Size: " .. block_size .. " blocks]" ..
+        "label[0.5,1.0;" .. S("Fluid: ") .. fluid .. "]" ..
+        "label[0.5,1.4;" .. S("Amount: ") .. amount .. " mb / " .. capacity .. " mb]" ..
+        "label[0.5,1.8;" .. S("Size: ") .. block_size .. " " .. S("blocks") .. "]" ..
         "box[0.5,2.4;7,0.3;#333333]"
 
     if capacity > 0 then
@@ -332,23 +334,23 @@ function tank.show_formspec(pos, player_name)
 
         formspec = formspec ..
             "box[0.5,2.4;" .. bar_width .. ",0.3;#00d4ff]" ..
-            "button[5.2,0.9;2.3,0.5;btn_connect;Re-measure]"
+            "button[5.2,0.9;2.3,0.5;btn_connect;" .. S("Re-measure") .. "]"
 
     else
 
         formspec = formspec ..
-            "button[5.2,0.9;2.3,0.5;btn_connect;Connect]"
+            "button[5.2,0.9;2.3,0.5;btn_connect;" .. S("Connect") .. "]"
     end
 
     formspec = formspec ..
 
-        "label[0.5,2.9;Empty into tank:]" ..
+        "label[0.5,2.9;" .. S("Empty into tank:") .. "]" ..
         "list[context;input;0.5,3.4;1,1;]" ..
 
-        "label[3.0,2.9;Fill from tank:]" ..
+        "label[3.0,2.9;" .. S("Fill from tank:") .. "]" ..
         "list[context;output;3.0,3.4;1,1;]" ..
 
-        "label[5.5,2.9;Carry Slot / Storage:]" ..
+        "label[5.5,2.9;" .. S("Carry Slot / Storage:") .. "]" ..
         "list[context;storage;5.5,3.4;1,1;]" ..
 
         "list[current_player;main;0,4.8;8,1;]" ..
@@ -402,12 +404,12 @@ minetest.register_on_player_receive_fields(function(player, formname, fields)
             if success then
                 minetest.chat_send_player(
                     player_name,
-                    "[Tank] Structure successfully built!"
+                    S("[Tank] Structure successfully built!")
                 )
             else
                 minetest.chat_send_player(
                     player_name,
-                    "[Tank] Invalid structure!"
+                    S("[Tank] Invalid structure!")
                 )
             end
 
@@ -423,7 +425,7 @@ end)
 -- =======================================================================
 
 minetest.register_node("is_mytank:controller", {
-    description = "Tank Controller",
+    description = S("Tank Controller"),
     tiles = {"mytank_controller.png"},
     groups = {cracky = 2},
 
@@ -478,7 +480,7 @@ minetest.register_node("is_mytank:controller", {
 })
 
 minetest.register_node("is_mytank:controller_active", {
-    description = "Tank Controller Active",
+    description = S("Tank Controller Active"),
     tiles = {"mytank_controller_active.png"},
     light_source = 8,
     groups = {
@@ -517,13 +519,13 @@ minetest.register_node("is_mytank:controller_active", {
 })
 
 minetest.register_node("is_mytank:wall", {
-    description = "Tank Wall",
+    description = S("Tank Wall"),
     tiles = {"mytank_wall.png"},
     groups = {cracky = 3}
 })
 
 minetest.register_node("is_mytank:glass", {
-    description = "Tank Glass",
+    description = S("Tank Glass"),
     drawtype = "glasslike",
     tiles = {"mytank_glass.png"},
     paramtype = "light",
@@ -536,13 +538,13 @@ minetest.register_node("is_mytank:glass", {
 })
 
 minetest.register_node("is_mytank:inlet", {
-    description = "Tank Inlet",
+    description = S("Tank Inlet"),
     tiles = {"mytank_inlet.png"},
     groups = {cracky = 3}
 })
 
 minetest.register_node("is_mytank:outlet", {
-    description = "Tank Outlet",
+    description = S("Tank Outlet"),
     tiles = {"mytank_outlet.png"},
     groups = {cracky = 3}
 })

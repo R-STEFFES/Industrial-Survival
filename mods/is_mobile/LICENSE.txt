@@ -1,0 +1,20 @@
+Industrial Survival Aviation
+============================
+Copyright (C) 2026 Raphael Steffes / Steffes Industries
+Part of the Industrial Survival game.
+
+License of source code
+----------------------
+MIT License.
+The full license text is in ../../LICENSE.txt.
+
+License of media (textures, models, sounds)
+------------------------------------------
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+unless a file is listed otherwise below.
+
+All media files in this mod were created for Industrial Survival by
+Raphael Steffes / Steffes Industries.
+
+Third-party media: none. The airplane model (placeholder_plane.obj /
+placeholder_plane.mtl) was exported from Blender by the author.

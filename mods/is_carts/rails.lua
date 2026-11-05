@@ -1,5 +1,7 @@
+local S = minetest.get_translator("is_carts")
+
 carts:register_rail("is_carts:hyperspeed_rail", {
-	description = "Hyperspeed Rail (No Boost)",
+	description = S("Hyperspeed Rail (No Boost)"),
 	tiles = {
 		-- Replace these textures with your own PNGs in the /textures folder
 		"is_carts_rail_hyper.png", "is_carts_rail_hyper_curved.png",

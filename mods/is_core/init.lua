@@ -1,6 +1,8 @@
 -- is_core/init.lua
 is_core = {}
 
+local S = minetest.get_translator("is_core")
+
 -------------------------------------------------------------------------------
 -- 1. LOAD EXTERNAL DATA AND MATERIALS (Must be at the very top!)
 -------------------------------------------------------------------------------
@@ -10,25 +12,33 @@ dofile(modpath .. "/materials.lua")
 dofile(modpath .. "/elements.lua") -- Loads the global "elements" table
 
 local densities = {
-    [1] = {suffix = "sparse", desc = "Low density", yield = 1, texture = "is_core_ore_sparse.png"},
-    [2] = {suffix = "medium", desc = "Medium density", yield = 3, texture = "is_core_ore_medium.png"},
-    [3] = {suffix = "dense", desc = "High density", yield = 5, texture = "is_core_ore_dense.png"},
+    [1] = {suffix = "sparse", desc = S("Low density"),    yield = 1, texture = "is_core_ore_sparse.png"},
+    [2] = {suffix = "medium", desc = S("Medium density"), yield = 3, texture = "is_core_ore_medium.png"},
+    [3] = {suffix = "dense",  desc = S("High density"),   yield = 5, texture = "is_core_ore_dense.png"},
 }
 
 -------------------------------------------------------------------------------
 -- 2. PROCESSING ITEMS (ORES)
 -------------------------------------------------------------------------------
+-- Display name of every processing item type
+local item_descs = {
+    nugget = S("Nugget"),
+    powder = S("Powder"),
+    lump   = S("Lump"),
+    ingot  = S("Ingot"),
+}
+
 for _, elem in ipairs(elements) do
     local items = {"nugget", "powder", "lump", "ingot"}
     for _, item in ipairs(items) do
         minetest.register_craftitem("is_core:" .. item .. "_" .. elem.name, {
-            description = elem.desc .. " " .. item:gsub("^%l", string.upper),
+            description = elem.desc .. " " .. item_descs[item],
             inventory_image = "is_core_" .. item .. ".png^[multiply:" .. elem.color,
         })
     end
 
     minetest.register_node("is_core:block_" .. elem.name, {
-        description = elem.desc .. " Block",
+        description = elem.desc .. " " .. S("Block"),
         tiles = {"is_core_block.png^[multiply:" .. elem.color},
         groups = {cracky = 2, stone = 1},
         sounds = default.node_sound_stone_defaults(),
@@ -57,7 +67,7 @@ for _, mat in ipairs(is_core.base_materials) do
         for _, d_data in ipairs(densities) do
 
             minetest.register_node("is_core:" .. mat.name .. "_with_" .. elem.name .. "_" .. d_data.suffix, {
-                description = mat.desc .. " with " .. elem.desc .. " (" .. d_data.desc .. ")",
+                description = mat.desc .. " " .. S("with") .. " " .. elem.desc .. " (" .. d_data.desc .. ")",
                 tiles = {mat.texture},
                 overlay_tiles = {d_data.texture .. "^[multiply:" .. elem.color},
                 groups = mat.group,

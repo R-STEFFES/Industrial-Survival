@@ -134,7 +134,7 @@ local NP_TEMPERATURE = {
     persist    = 0.55,
 }
 
--- MINECRAFT TUNNEL CAVES (Narrow, winding)
+-- NARROW WINDING TUNNEL CAVES
 local NP_CAVES_A = {
     offset     = 0,
     scale      = 1,
@@ -157,7 +157,7 @@ local NP_CAVES_B = {
     flags      = "defaults",
 }
 
--- NETHER CAVES BELOW -1000 (Huge hall structures)
+-- GIANT HALL CAVES BELOW -1000 (huge hall structures)
 local NP_GIANT_CAVES = {
     offset     = 0,
     scale      = 1,
@@ -351,7 +351,7 @@ minetest.register_on_generated(function(minp, maxp, seed)
                         local yi = y - minp.y
                         local ni3d = zi * sx * sy + yi * sx + xi + 1
 
-                        -- 1. GIANT CAVES GENERATION (Below Y -1000 in Nether style)
+                        -- 1. GIANT CAVES GENERATION (below Y -1000, huge hall style)
                         if y <= -1000 then
                             if nv_giant[ni3d] and nv_giant[ni3d] > 0.25 then
                                 is_cave = true
@@ -363,11 +363,11 @@ minetest.register_on_generated(function(minp, maxp, seed)
                             end
                         end
 
-                        -- 2. ROUND WORM TUNNEL GENERATION (Narrow Minecraft-style tunnels)
+                        -- 2. ROUND WORM TUNNEL GENERATION (narrow winding tunnels)
                         if not is_cave and nv_caves_a[ni3d] and nv_caves_b[ni3d] then
                             local tunnel_density = (nv_caves_a[ni3d] ^ 2) + (nv_caves_b[ni3d] ^ 2)
 
-                            -- Low threshold (0.014) forces narrow Minecraft tunnels
+                            -- Low threshold (0.014) forces narrow winding tunnels
                             if tunnel_density < 0.014 then
                                 if y < surface_y - 3 or surface_y > SEA_LEVEL then
                                     is_cave = true
@@ -471,4 +471,4 @@ minetest.register_on_respawnplayer(function(player)
     return true
 end)
 
-minetest.log("action", "[is_terrain] Custom Terrain Generator (Minecraft like Caves & Nether Logic) successfully updated!")
+minetest.log("action", "[is_terrain] Custom Terrain Generator (winding tunnel caves & deep giant hall caves) successfully updated!")

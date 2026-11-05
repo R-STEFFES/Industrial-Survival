@@ -2,10 +2,12 @@
 -- ALLOY SMELTER (2 Items + Power -> Alloy)
 -- =======================================================================
 
+local S = minetest.get_translator("is_machines")
+
 minetest.register_node("is_machines:alloy_smelter", {
-    description = "Alloy Smelter",
-    tiles = {"stimachines_alloy_top.png", "stimachines_machine_bottom.png", "stimachines_machine_side.png",
-             "stimachines_machine_side.png", "stimachines_machine_side.png", "stimachines_alloy_front.png"},
+    description = S("Alloy Smelter"),
+    tiles = {"is_machines_alloy_top.png", "is_machines_machine_bottom.png", "is_machines_machine_side.png",
+             "is_machines_machine_side.png", "is_machines_machine_side.png", "is_machines_alloy_front.png"},
     groups = {cracky=2, technic_machine=1, machine_item=1},
     is_energy_consumer = true, -- Required: so that push_energy_network can find it
 
@@ -15,7 +17,7 @@ minetest.register_node("is_machines:alloy_smelter", {
         meta:get_inventory():set_size("dst", 1)
         meta:set_int("energy", 0)
         meta:set_int("max_energy", 8000)
-        meta:set_string("infotext", "Alloy Smelter: Ready.")
+        meta:set_string("infotext", S("Alloy Smelter: Ready."))
     end,
 
     on_metadata_inventory_put = function(pos)

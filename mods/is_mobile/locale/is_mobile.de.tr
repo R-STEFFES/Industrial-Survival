@@ -1,0 +1,8 @@
+# textdomain: is_mobile
+Airplane=Flugzeug
+--- AIRPLANE COCKPIT ---=--- FLUGZEUG-COCKPIT ---
+Fuel: =Kraftstoff: 
+Fuel (e.g., Coal):=Kraftstoff (z.B. Kohle):
+Cargo Hold (16 Slots):=Frachtraum (16 Plätze):
+Industrial Survival Aviation=Industrial Survival Luftfahrt
+Adds a controllable coal-powered airplane.=Fügt ein steuerbares kohlebetriebenes Flugzeug hinzu.

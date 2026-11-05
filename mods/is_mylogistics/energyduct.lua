@@ -2,8 +2,10 @@
 -- 3. ENERGY CABLE (Activated Energy Distribution)
 -- =======================================================================
 
+local S = minetest.get_translator("is_mylogistics")
+
 minetest.register_node("is_mylogistics:cable", {
-    description = "Energy Cable (Copper)",
+    description = S("Energy Cable (Copper)"),
     drawtype = "nodebox",
     paramtype = "light",
     tiles = {"mylogistics_cable.png"},

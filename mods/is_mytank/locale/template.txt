@@ -1,0 +1,23 @@
+# textdomain: is_mytank
+None=
+STATUS: INVALID=
+STATUS: READY (ACTIVE)=
+Fluid: =
+Amount: =
+Size: =
+blocks=
+Re-measure=
+Connect=
+Empty into tank:=
+Fill from tank:=
+Carry Slot / Storage:=
+[Tank] Structure successfully built!=
+[Tank] Invalid structure!=
+Tank Controller=
+Tank Controller Active=
+Tank Wall=
+Tank Glass=
+Tank Inlet=
+Tank Outlet=
+Industrial Survival Fluid Tanks=
+Adds large multi-block fluid tanks and a tank controller.=
