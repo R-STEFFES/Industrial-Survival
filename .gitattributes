@@ -1,0 +1,4 @@
+# Files that should not end up in a ContentDB release archive
+.github/		export-ignore
+.gitignore		export-ignore
+.gitmodules		export-ignore

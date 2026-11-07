@@ -30,10 +30,10 @@ Industrial Survival is built upon the Luanti engine and on top of Minetest Game.
 
 ## License
 
-* Source code: MIT License.
+* Source code: GNU Lesser General Public License, version 3 only (LGPL-3.0-only) for the package as a whole, because the bundled Minetest Game mods (LGPL v2.1 or later), 3D Armor (LGPL v2.1) and Mesecons (LGPL v3) are LGPL code. The code written for Industrial Survival itself (the `is_*` mods) is additionally available under the MIT License.
 * Media (textures, models, sounds): Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), except where noted otherwise.
 
-The game bundles third-party mods that keep their own licenses; every one of them has its own LICENSE file in its mod directory.
+The game bundles third-party mods that keep their own licenses; every one of them has its own LICENSE file in its mod directory. The code license of each bundled mod is listed in `LICENSE.txt`.
 
 Media that was taken from or derived from other projects is credited file by file in:
 

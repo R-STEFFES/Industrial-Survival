@@ -53,16 +53,52 @@ the "AI disclosure: Assisted" setting of the package on ContentDB.
 
 License of source code
 ----------------------
-For original minetest_game components:
-Copyright (C) 2010-2012 celeron55, Perttu Ahola <celeron55@gmail.com>
-Licensed under the GNU Lesser General Public License version 2.1 (LGPL-2.1).
+The package as a whole is distributed under the
+GNU Lesser General Public License, version 3 only (LGPL-3.0-only).
 
-For Industrial Survival modifications and additions:
+That is necessary because this game bundles third-party code licensed under the
+GNU Lesser General Public License in more than one version:
+
+  * LGPL v2.1 or later - the mods taken from Minetest Game:
+    default, bucket, fire, keys, player_api, screwdriver, stairs, vessels, walls.
+    Copyright (C) 2011-2018 celeron55, Perttu Ahola and the Minetest Game
+    developers and contributors.
+
+  * LGPL v2.1 - 3D Armor, mods/3d_armor, plus the armor helpers derived from it
+    in mods/is_core.
+    Copyright (C) 2013-2023 Stuart Jones.
+
+  * LGPL v3 - mesecons, mods/mesecons.
+    Copyright (C) the Mesecons contributors.
+
+All of these license versions are mutually compatible in the direction used
+here, so the combined work is distributed under LGPL-3.0-only and every
+recipient may use those components under LGPL v3.
+
+The code written for Industrial Survival (all is_* mods, plus the menu and the
+configuration files in the package root) is
 Copyright (C) 2026 Raphael Steffes / Steffes Industries (https://www.steffes.industries)
-Licensed under the MIT License.
+and is additionally available under the MIT License text below. MIT is
+compatible with the (L)GPL, which is why the combined package can be released
+under LGPL-3.0-only.
+
+Code licenses of the bundled third-party mods (the license file inside each mod
+directory is authoritative for that mod):
+
+  MIT: beds, binoculars, boats, bones, butterflies, carts, creative, doors,
+       dungeon_loot, dye, env_sounds, fakelib, farming, fireflies, flowers,
+       game_commands, give_initial_stuff, map, mobs (mobs_redo), mtg_craftguide,
+       sethome, sfinv, spawn, tnt, weather, wool, xcompat, xpanes
+
+  LGPL-3.0: mesecons
+
+  LGPL-2.1-or-later: bucket, default, fire, keys, player_api, screwdriver,
+                     stairs, vessels, walls
+
+  LGPL-2.1: 3d_armor
 
 -------------------------------------------------------------------------------
-MIT License (for modifications and additions by Raphael Steffes / Steffes Industries)
+MIT License (for the code written for Industrial Survival)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

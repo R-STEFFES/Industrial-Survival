@@ -1,3 +1,0 @@
-# textdomain: is_mobs
-Industrial Survival Mobs=
-Adds mobs to the game.=

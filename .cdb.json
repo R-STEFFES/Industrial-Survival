@@ -4,7 +4,7 @@
     "title": "Industrial Survival",
     "short_description": "A realistic industrial survival game focused on automation, exploration, resources and complex production chains.",
     "dev_state": "ACTIVELY_DEVELOPED",
-    "license": "MIT",
+    "license": "LGPL-3.0-only",
     "media_license": "CC-BY-SA-4.0",
     "ai_disclosure": "ASSISTED",
     "tags": [
