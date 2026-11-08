@@ -1,0 +1,53 @@
+# textdomain: is_powerarmor
+# German translation.
+
+# --- armor.lua ---
+Power Armor Helmet=Kraftpanzer-Helm
+Power Armor Chestplate=Kraftpanzer-Brustplatte
+Power Armor Leggings=Kraftpanzer-Beinschienen
+Power Armor Boots=Kraftpanzer-Stiefel
+
+# --- modules.lua ---
+Power Armor Lamp=Kraftpanzer-Lampe
+Oxygen Module=Sauerstoffmodul
+Light Module=Lichtmodul
+Protection Module=Schutzmodul
+Speed Module=Tempo-Modul
+Consumes =Verbraucht 
+ EU/s while the suit is worn.= EU/s, solange der Anzug getragen wird.
+Right-click to install it into the worn chestplate.=Rechtsklick, um es in die getragene Brustplatte einzusetzen.
+[Power Armor] Wear the chestplate first.=[Kraftpanzer] Zuerst die Brustplatte anlegen.
+[Power Armor] This module is already installed.=[Kraftpanzer] Dieses Modul ist bereits eingebaut.
+[Power Armor] No free module slot.=[Kraftpanzer] Kein freier Modulplatz.
+[Power Armor] Module installed: =[Kraftpanzer] Modul eingebaut: 
+Unknown module.=Unbekanntes Modul.
+No chestplate worn.=Keine Brustplatte getragen.
+Module not installed.=Modul nicht eingebaut.
+
+# --- dock.lua ---
+--- POWER DOCK ---=--- ENERGIE-DOCK ---
+Power Dock=Energie-Dockstation
+Fills the Power Armor energy store from the grid.=Fuellt den Energiespeicher des Kraftpanzers aus dem Netz.
+Dock storage: =Dock-Speicher: 
+Suit storage: =Anzug-Speicher: 
+Suit piece to charge:=Zu ladendes Anzugteil:
+Charge worn suit=Getragenen Anzug laden
+Installed modules:=Eingebaute Module:
+No modules installed.=Keine Module eingebaut.
+Remove =Entfernen: 
+Power Dock: idle=Energie-Dock: bereit
+Power Dock: =Energie-Dock: 
+ EU (=
+idle=bereit
+charging=laden
+piece full=Teil voll
+no power=kein Strom
+[Power Armor] The dock has no energy.=[Kraftpanzer] Das Dock hat keine Energie.
+[Power Armor] The suit is already full.=[Kraftpanzer] Der Anzug ist bereits voll.
+
+# --- hud.lua ---
+Power Armor: not worn=Kraftpanzer: nicht getragen
+Power: =Energie: 
+% | =% | 
+ EU=
+  (empty)=  (leer)

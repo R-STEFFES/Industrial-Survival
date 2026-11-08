@@ -5,13 +5,11 @@
 local S = minetest.get_translator("is_gui")
 
 survival_hud_data = {}   -- Global table for all HUD IDs
-local player_states = {} -- Table for sprint, stamina, and consumption logic
+local player_states = {} -- Table for sprint and consumption logic
 
 -- =========================================================================
 -- CONFIGURATION
 -- =========================================================================
-local SPRINT_STAMINA_DRAIN = 2.0  -- Stamina drain while sprinting
-
 -- Seconds required to drain 1 point of HUNGER:
 local SECONDS_PER_HUNGER_STAND  = 90.0
 local SECONDS_PER_HUNGER_WALK   = 50.0
@@ -29,6 +27,36 @@ end
 -- =========================================================================
 -- 1. REGISTER & BUILD HUD
 -- =========================================================================
+
+-- HUD-Geometrie der Hotbar, aus der Engine abgeleitet (src/hud_element.h:
+-- HOTBAR_IMAGE_SIZE = 48; src/client/hud.cpp: padding = imagesize/12, Breite =
+-- 8 * (imagesize + 2*padding)). Datei-Local, weil auch der Globalstep sie braucht.
+local hud_scaling  = tonumber(minetest.settings:get("hud_scaling")) or 1.0
+-- Die Breite der Blockauswahl haengt zusaetzlich von der Bild-Dichte des Clients
+-- ab (dpi/96 * display_density_factor, siehe RenderingEngine::getDisplayDensity).
+-- Der Server kann sie nicht abfragen; 1.07 ist auf Raphaels Bildschirm gemessen
+-- und laesst sich per Setting nachziehen.
+local hotbar_density = tonumber(minetest.settings:get("is_gui_hotbar_density")) or 1.0
+local hotbar_img   = 48 * hud_scaling * hotbar_density
+local HOTBAR_WIDTH = 8 * (hotbar_img + 2 * (hotbar_img / 12))
+local HALF_HOTBAR  = math.floor(HOTBAR_WIDTH / 2)
+-- Symbolgroesse: linke und rechte Reihe treffen sich in der Mitte mit ~24 px
+-- Abstand und schliessen aussen mit der Blockauswahl ab (Vorgabe Raphael,
+-- 08.11.2026). Dafuer werden beide Reihen an der Bildschirmmitte verankert -
+-- das ist unabhaengig von der Bild-Dichte des Clients exakt.
+local MITTE_ABSTAND = 12
+local HOTBAR_SLOT  = math.floor((HOTBAR_WIDTH / 2 - MITTE_ABSTAND) / 10)
+local HOTBAR_HEIGHT = math.floor(56 * hud_scaling * hotbar_density)  -- Zelle + 2*padding
+-- Reihen ueber der Blockauswahl aufbauen (Vorgabe Raphael: Lebens- und
+-- Hungerleiste duerfen die Itembar nicht ueberlappen)
+-- `alignment` 1 laesst ein Element vom Anker nach unten wachsen, deshalb wird
+-- die Unterkante der ersten Symbolreihe gesetzt: Hotbarhoehe + Abstand + Symbol.
+local ROW_SYM1 = -(HOTBAR_HEIGHT + 18 + HOTBAR_SLOT)   -- Herzen / Hunger
+local ROW_SYM2 = ROW_SYM1 - (HOTBAR_SLOT + 6)          -- Ruestung / Durst
+local ROW_BARS = ROW_SYM2 - (HOTBAR_SLOT + 10)         -- Sauerstoffleiste
+local ROW_TEXT = ROW_BARS - 16                         -- Biom, Temperatur, Druck (naeher an die Symbole)
+-- Segmentgroesse der Sauerstoffleiste: number * size = Gesamtbreite
+local SEG_OXYGEN  = math.floor(HOTBAR_WIDTH / 20)
 
 local function add_hud_element(player, name, def)
     local name_str = player:get_player_name()
@@ -49,22 +77,24 @@ minetest.register_on_joinplayer(function(player)
         breathbar = false,
     })
 
-    local hotbar_width = 360
-    local half_hotbar = hotbar_width / 2
+    -- Symbole schliessen mit der Blockauswahl ab und sind in Slotgroesse
+    -- (Vorgabe Raphael, 08.11.2026). Geometrie siehe HALF_HOTBAR oben.
+    local half_hotbar = HALF_HOTBAR
+    local slot = HOTBAR_SLOT
 
     -- LEFT: Health & Armor
     add_hud_element(player, "health", {
         hud_elem_type = "statbar", position = {x = 0.5, y = 1},
         text = "heart_full.png", background = "heart_empty.png",
         number = player:get_hp(), max = 20,
-        offset = {x = -half_hotbar, y = -90}, size = {x = 16, y = 16}, alignment = {x = 1, y = 1},
+        offset = {x = -half_hotbar, y = ROW_SYM1}, size = {x = slot, y = slot}, alignment = {x = 1, y = 1},
     })
 
     add_hud_element(player, "armor", {
         hud_elem_type = "statbar", position = {x = 0.5, y = 1},
         text = "armor_full.png", background = "armor_empty.png",
         number = 0, max = 20,
-        offset = {x = -half_hotbar, y = -110}, size = {x = 16, y = 16}, alignment = {x = 1, y = 1},
+        offset = {x = -half_hotbar, y = ROW_SYM2}, size = {x = slot, y = slot}, alignment = {x = 1, y = 1},
     })
 
     -- RIGHT: Hunger & Thirst
@@ -72,42 +102,28 @@ minetest.register_on_joinplayer(function(player)
         hud_elem_type = "statbar", position = {x = 0.5, y = 1},
         text = "hunger_full.png", background = "hunger_empty.png",
         number = 20, max = 20,
-        offset = {x = half_hotbar, y = -90}, size = {x = 16, y = 16}, direction = 1, alignment = {x = -1, y = 1},
+        offset = {x = half_hotbar, y = ROW_SYM1}, size = {x = slot, y = slot}, direction = 1, alignment = {x = -1, y = 1},
     })
 
     add_hud_element(player, "thirst", {
         hud_elem_type = "statbar", position = {x = 0.5, y = 1},
         text = "thirst_full.png", background = "thirst_empty.png",
         number = 20, max = 20,
-        offset = {x = half_hotbar, y = -110}, size = {x = 16, y = 16}, direction = 1, alignment = {x = -1, y = 1},
+        offset = {x = half_hotbar, y = ROW_SYM2}, size = {x = slot, y = slot}, direction = 1, alignment = {x = -1, y = 1},
     })
 
     -- TOP: Temperature, Stamina, Oxygen
-    add_hud_element(player, "temp_bar", {
-        hud_elem_type = "statbar", position = {x = 0.5, y = 1},
-        text = "bar_temp.png", background = "bar_background.png",
-        number = 20, max = 20,
-        offset = {x = -half_hotbar, y = -125}, size = {x = 38, y = 8}, alignment = {x = 1, y = 0},
-    })
-
-    add_hud_element(player, "stamina_bar", {
-        hud_elem_type = "statbar", position = {x = 0.5, y = 1},
-        text = "bar_stamina.png", background = "bar_background.png",
-        number = 20, max = 20,
-        offset = {x = -half_hotbar, y = -137}, size = {x = 38, y = 8}, alignment = {x = 1, y = 0},
-    })
-
     add_hud_element(player, "oxygen_bar", {
         hud_elem_type = "statbar", position = {x = 0.5, y = 1},
         text = "bar_oxygen.png", background = "bar_background.png",
         number = 10, max = 10,
-        offset = {x = -half_hotbar, y = -150}, size = {x = 76, y = 10}, alignment = {x = 1, y = 0},
+        offset = {x = -half_hotbar, y = ROW_BARS}, size = {x = SEG_OXYGEN, y = 14}, alignment = {x = 1, y = 0},
     })
 
     -- Biome & Temperature Text Display
     add_hud_element(player, "biome_text", {
         hud_elem_type = "text", position = {x = 0.5, y = 1},
-        offset = {x = -half_hotbar, y = -165},
+        offset = {x = -half_hotbar, y = ROW_TEXT},
         text = S("Biome: Loading... | 0°C"),
         number = 0xFFFFFF,
         alignment = {x = 1, y = 0},
@@ -128,7 +144,6 @@ minetest.register_on_joinplayer(function(player)
     meta:set_float("survival_temp", current_temp)
 
     player_states[name] = {
-        stamina = 20,
         last_w_press_time = 0,
         was_w_pressed = false,
         is_sprinting = false,
@@ -192,6 +207,35 @@ end)
 -- =========================================================================
 -- 4. GLOBAL UPDATES (DTIME CONTROL)
 -- =========================================================================
+-- =========================================================================
+-- RESPAWN: Hunger, Durst und Ausdauer zuruecksetzen (Vorgabe Raphael, 08.11.)
+-- Vorher liefen die alten Werte nach dem Tod weiter, sodass man direkt nach
+-- dem Respawn wieder am Verhungern war.
+-- =========================================================================
+local function reset_survival(name, player)
+    local state = player_states[name]
+    if state then
+        state.hunger  = 20
+        state.thirst  = 20
+        state.is_sprinting = false
+    end
+    local meta = player:get_meta()
+    meta:set_int("survival_hunger", 20)
+    meta:set_int("survival_thirst", 20)
+    meta:set_int("is_gas_vacuum_time", 0)
+end
+
+minetest.register_on_respawnplayer(function(player)
+    if not player or not player:is_player() then return end
+    reset_survival(player:get_player_name(), player)
+end)
+
+-- Beim Tod gleich mit zuruecksetzen, damit auch ein spaeterer Join sauber startet.
+minetest.register_on_dieplayer(function(player)
+    if not player or not player:is_player() then return end
+    reset_survival(player:get_player_name(), player)
+end)
+
 local timer_fast = 0
 local timer_slow = 0
 local timer_temp = 0
@@ -272,44 +316,20 @@ minetest.register_globalstep(function(dtime)
             local current_time = minetest.get_us_time() / 1000000
             if controls.up and not state.was_w_pressed then
                 if (current_time - state.last_w_press_time) <= 0.3 then
-                    if state.stamina > 0 or is_creative then
-                        state.is_sprinting = true
-                        player:set_physics_override({speed = 1.8})
-                    end
+                    -- Sprinten ist immer moeglich; der Preis ist zusaetzlicher
+                    -- Hunger- und Durstverbrauch (Vorgabe Raphael, 08.11.2026)
+                    state.is_sprinting = true
+                    player:set_physics_override({speed = 1.8})
                 end
                 state.last_w_press_time = current_time
             end
             state.was_w_pressed = controls.up
 
-            if not controls.up or (state.stamina <= 0 and not is_creative) then
+            if not controls.up then
                 if state.is_sprinting then
                     state.is_sprinting = false
                     player:set_physics_override({speed = 1.0})
                 end
-            end
-
-            local stamina_changed = false
-            if is_creative then
-                if state.stamina ~= 20 then
-                    state.stamina = 20
-                    stamina_changed = true
-                end
-            else
-                if state.is_sprinting then
-                    state.stamina = state.stamina - (dtime * SPRINT_STAMINA_DRAIN)
-                    if state.stamina < 0 then state.stamina = 0 end
-                    stamina_changed = true
-                else
-                    if state.stamina < 20 then
-                        state.stamina = state.stamina + (dtime * 1.5)
-                        if state.stamina > 20 then state.stamina = 20 end
-                        stamina_changed = true
-                    end
-                end
-            end
-
-            if stamina_changed and survival_hud_data[name] and survival_hud_data[name]["stamina_bar"] then
-                player:hud_change(survival_hud_data[name]["stamina_bar"], "number", math.floor(state.stamina))
             end
 
             -- HUNGER & THIRST CONSUMPTION
@@ -350,12 +370,10 @@ minetest.register_globalstep(function(dtime)
                 local meta = player:get_meta()
 
                 if is_creative then
-                    player:hud_change(survival_hud_data[name]["hunger"], "max", 0)
+                    -- "max" laesst sich nicht per hud_change aendern (die Engine
+                    -- meldet "Unknown HUD stat type: max"), deshalb nur number.
                     player:hud_change(survival_hud_data[name]["hunger"], "number", 0)
-                    player:hud_change(survival_hud_data[name]["thirst"], "max", 0)
                     player:hud_change(survival_hud_data[name]["thirst"], "number", 0)
-                    player:hud_change(survival_hud_data[name]["stamina_bar"], "max", 0)
-                    player:hud_change(survival_hud_data[name]["stamina_bar"], "number", 0)
                 else
                     local display_hunger = math.floor(state.hunger)
                     local display_thirst = math.floor(state.thirst)
@@ -363,25 +381,28 @@ minetest.register_globalstep(function(dtime)
                     meta:set_int("survival_hunger", display_hunger)
                     meta:set_int("survival_thirst", display_thirst)
 
-                    player:hud_change(survival_hud_data[name]["hunger"], "max", 20)
                     player:hud_change(survival_hud_data[name]["hunger"], "number", display_hunger)
-                    player:hud_change(survival_hud_data[name]["thirst"], "max", 20)
                     player:hud_change(survival_hud_data[name]["thirst"], "number", display_thirst)
-                    player:hud_change(survival_hud_data[name]["stamina_bar"], "max", 20)
-                    player:hud_change(survival_hud_data[name]["stamina_bar"], "number", math.floor(state.stamina))
                 end
 
                 -- DYNAMIC OXYGEN
+                -- "background" laesst sich nicht per hud_change aendern (die
+                -- Engine meldet "Unknown HUD stat type: background"), also wird
+                -- das Element beim Wechsel einmal neu angelegt.
                 local breath = player:get_breath()
-                if breath >= 10 then
-                    player:hud_change(survival_hud_data[name]["oxygen_bar"], "text", "")
-                    player:hud_change(survival_hud_data[name]["oxygen_bar"], "background", "")
-                    player:hud_change(survival_hud_data[name]["oxygen_bar"], "number", 0)
-                else
-                    player:hud_change(survival_hud_data[name]["oxygen_bar"], "text", "bar_oxygen.png")
-                    player:hud_change(survival_hud_data[name]["oxygen_bar"], "background", "bar_background.png")
-                    local display_breath = breath
-                    if display_breath > 10 then display_breath = 10 end
+                local want_oxygen = breath < 10
+                if want_oxygen ~= survival_hud_data[name].oxygen_visible then
+                    survival_hud_data[name].oxygen_visible = want_oxygen
+                    add_hud_element(player, "oxygen_bar", {
+                        hud_elem_type = "statbar", position = {x = 0.5, y = 1},
+                        text = want_oxygen and "bar_oxygen.png" or "",
+                        background = want_oxygen and "bar_background.png" or "",
+                        number = want_oxygen and math.min(breath, 10) or 0, max = 10,
+                        offset = {x = -HALF_HOTBAR, y = ROW_BARS},
+                        size = {x = SEG_OXYGEN, y = 14}, alignment = {x = 1, y = 0},
+                    })
+                elseif want_oxygen then
+                    local display_breath = math.min(breath, 10)
                     if display_breath < 0 then display_breath = 0 end
                     player:hud_change(survival_hud_data[name]["oxygen_bar"], "number", display_breath)
                 end
@@ -399,7 +420,15 @@ minetest.register_globalstep(function(dtime)
                     display_biome_name = clean_name:sub(1,1):upper() .. clean_name:sub(2):gsub("_", " ")
                 end
 
-                player:hud_change(survival_hud_data[name]["biome_text"], "text", S("Biome: ") .. display_biome_name .. " | " .. celsius .. "°C")
+                -- Umgebungsdruck aus dem Meta (is_gas schreibt bar*100); fehlt
+                -- is_gas, bleibt die Zeile wie vorher (Vorgabe Raphael, 08.11.)
+                local pressure_text = ""
+                if meta:contains("survival_pressure") then
+                    local bar = meta:get_int("survival_pressure") / 100
+                    pressure_text = " | " .. string.format("%.2f", bar) .. " bar"
+                end
+                player:hud_change(survival_hud_data[name]["biome_text"], "text",
+                    S("Biome: ") .. display_biome_name .. " | " .. celsius .. "°C" .. pressure_text)
 
                 -- ARMOR
                 if armor and armor.def and armor.def[name] then
@@ -469,7 +498,8 @@ minetest.register_globalstep(function(dtime)
                 end
 
                 meta:set_float("survival_temp", temp)
-                player:hud_change(survival_hud_data[name]["temp_bar"], "number", temp)
+                -- Die Temperatur steht als Zahl in der Textzeile; die Leiste
+                -- gibt es nicht mehr (Vorgabe Raphael, 08.11.2026).
 
                 -- Extreme temperature protection in creative mode applies absolutely!
                 if (temp >= 20 or temp <= 0) and not minetest.is_creative_enabled(name) then

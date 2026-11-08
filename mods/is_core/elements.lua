@@ -365,5 +365,17 @@ elements = {
         uses = 25,
         speed = 2.1,
         damage = 4
+    },
+    {
+        -- Indium kam als Beimischung von Zink/Zinn/Silber ins Spiel und ist
+        -- jetzt ein vollwertiges is_core-Element: Erz, Nugget, Powder, Lump,
+        -- Ingot, Block, Platte und Zahnrad entstehen automatisch mit (Vorgabe
+        -- Raphael, 08.11.2026).
+        name = "indium",
+        desc = S("Indium"),
+        color = "#c6d2da",
+        uses = 20,
+        speed = 2.0,
+        damage = 4
     }
 }

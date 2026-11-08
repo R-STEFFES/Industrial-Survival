@@ -1,0 +1,54 @@
+# textdomain: is_powerarmor
+# Locale template - English source strings of the mod.
+# Format: source_string=translation (empty here).
+
+# --- armor.lua ---
+Power Armor Helmet=
+Power Armor Chestplate=
+Power Armor Leggings=
+Power Armor Boots=
+
+# --- modules.lua ---
+Power Armor Lamp=
+Oxygen Module=
+Light Module=
+Protection Module=
+Speed Module=
+Consumes =
+ EU/s while the suit is worn.=
+Right-click to install it into the worn chestplate.=
+[Power Armor] Wear the chestplate first.=
+[Power Armor] This module is already installed.=
+[Power Armor] No free module slot.=
+[Power Armor] Module installed: =
+Unknown module.=
+No chestplate worn.=
+Module not installed.=
+
+# --- dock.lua ---
+--- POWER DOCK ---=
+Power Dock=
+Fills the Power Armor energy store from the grid.=
+Dock storage: =
+Suit storage: =
+Suit piece to charge:=
+Charge worn suit=
+Installed modules:=
+No modules installed.=
+Remove =
+Power Dock: idle=
+Power Dock: =
+ EU (=
+idle=
+charging=
+piece full=
+no power=
+[Power Armor] The dock has no energy.=
+[Power Armor] The suit is already full.=
+
+# --- hud.lua ---
+Power Armor: not worn=
+Power: =
+% | =
+ EU=
+  (empty)=

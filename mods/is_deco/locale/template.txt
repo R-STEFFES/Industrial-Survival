@@ -1,0 +1,20 @@
+# textdomain: is_deco
+Cave Crystal Lamp=
+Torch Lamp=
+Glowstone Lamp=
+Mesecon Crystal Lamp=
+Poster: Night=
+Poster: Sunrise=
+Poster: STI=
+Decorative Chair=
+Decorative Table=
+Toilet=
+Bio Fertilizer=
+Canister of Liquid Fertilizer=
+The toilet filled your container with liquid fertilizer.=
+Hold an empty bucket or a glass bottle to collect liquid fertilizer.=
+Toilet break needed, please press key K=
+You used the toilet. It produced fertilizer.=
+Use the toilet (alternative to the aux1/K key)=
+You used the toilet.=
+No toilet break is pending right now.=

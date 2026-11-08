@@ -1,0 +1,21 @@
+# textdomain: is_mobs
+Chicken=Huhn
+Rabbit=Kaninchen
+Cow=Kuh
+Pig=Schwein
+Wolf=Wolf
+Fox=Fuchs
+Bear=Bär
+Cat=Katze
+Dog=Hund
+Lion=Löwe
+Wild Boar=Wildschwein
+Deer=Reh
+Raw Meat=Rohes Fleisch
+Cooked Meat=Gebratenes Fleisch
+Leather=Leder
+Bio Fertilizer=Biologische Düngemittel
+Animal Feed=Tierfutter
+Spawn @1=@1 spawnen
+@1 is ready to breed.=@1 ist paarungsbereit.
+@1 litter born (generation @2, inbreeding @3%).=@1 Nachwuchs geboren (Generation @2, Inzucht @3%).

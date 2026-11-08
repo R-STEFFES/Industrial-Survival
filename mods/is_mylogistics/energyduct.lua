@@ -9,6 +9,10 @@ minetest.register_node("is_mylogistics:cable", {
     drawtype = "nodebox",
     paramtype = "light",
     tiles = {"mylogistics_cable.png"},
+    -- Ohne eigenes Inventarbild zeigen Kabel und Crafting-Guide nur den
+    -- Node-Kasten; mit Bild sind sie im Inventar klar zu erkennen.
+    inventory_image = "mylogistics_cable.png",
+    wield_image = "mylogistics_cable.png",
     groups = {cracky = 3, cable = 1, technic_cable = 1},
     node_box = {
         type = "connected",

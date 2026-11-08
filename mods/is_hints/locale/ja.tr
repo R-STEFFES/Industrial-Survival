@@ -1,0 +1,18 @@
+# textdomain: is_hints
+Industrial Survival Hints=Industrial Survival ヒント
+Adds a top-center look-at display (block name, texture, mining level and soil score) and a top-right hint system that explains why the player is dying and what to do about it.=画面上部中央にブロック名・テクスチャ・採掘レベル・土壌肥沃度を表示し、右上に「なぜ倒れるのか、どうすればよいか」を説明するヒント表示を追加します。
+Instant=即時
+Soft=軟
+Medium=中
+Hard=硬
+Extreme=極硬
+Mining level: =採掘レベル：
+Soil: =土壌：
+Too hot! Jump into water, look for shade, move to a colder biome, or craft cooling armor.=暑すぎます！水に飛び込む、日陰を探す、寒いバイオームへ移動する、または冷却アーマーを作りましょう。
+Too cold! Get out of the water, light a torch or fire, stand near a furnace, or move to a warmer biome.=寒すぎます！水から上がる、たいまつや火を灯す、かまどのそばに立つ、または暖かいバイオームへ移動しましょう。
+Thirsty! Drink from a water bottle, or sneak while standing in water to drink directly.=喉が渇きました！水筒の水を飲むか、水の中でしゃがんで直接飲みましょう。
+Hungry! Eat food such as apples, bread, or cooked meat.=お腹が空きました！りんご、パン、焼いた肉などを食べましょう。
+Out of air! Surface now to breathe.=酸素がありません！すぐに浮上して呼吸しましょう。
+Low health! Eat food to heal, avoid hazards and retreat to safety.=体力が少ない！食べて回復し、危険を避けて安全な場所へ退きましょう。
+Pressure too high! Find a safe depth or pressurize your suit.=気圧が高すぎます！安全な深さへ移動するか、スーツを加圧（与圧）しましょう。
+Radiation detected! Leave the area or equip proper shielding.=放射線を検知！その場を離れるか、防護装備を身につけましょう。

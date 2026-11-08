@@ -1,0 +1,6 @@
+# textdomain: is_drinks
+Water Bottle=Wasserflasche
+You are not thirsty.=Du hast keinen Durst.
+You drank. Thirst: @1/20=Du hast getrunken. Durst: @1/20
+You filled the bottle with water.=Du hast die Flasche mit Wasser gefüllt.
+You drank from the water. Thirst: @1/20=Du hast direkt aus dem Wasser getrunken. Durst: @1/20

@@ -1,0 +1,26 @@
+# textdomain: is_elevator
+Elevator Shaft (glass wall)=Aufzugsschacht (Glaswand)
+Elevator Guide Rack=Aufzugsschiene
+Elevator Motor=Aufzugsmotor
+Elevator Cabin (place a motor below in the same column)=Aufzugskabine (Motor darunter in derselben Spalte platzieren)
+Elevator Cabin - right-click to choose a floor=Aufzugskabine - Rechtsklick zum Etagenwaehlen
+Elevator Call Button=Aufzug-Rufknopf
+Elevator Motor: no power (0 EU)=Aufzugsmotor: kein Strom (0 EU)
+Elevator Motor: =Aufzugsmotor: 
+--- ELEVATOR CABIN ---=--- AUFZUGSKABINE ---
+Motor power: =Motorleistung: 
+Current floor Y==Aktuelle Etage Y=
+Choose a floor:=Etage waehlen:
+No call buttons found along the shaft.=Keine Rufknoepfe am Schacht gefunden.
+Floor =Etage 
+Close=Schliessen
+No cabin found in this shaft.=Keine Kabine in diesem Schacht gefunden.
+No elevator motor found in this shaft.=Kein Aufzugsmotor in diesem Schacht gefunden.
+Elevator has no power - connect the motor to the energy grid.=Aufzug hat keinen Strom - Motor an das Energienetz anschliessen.
+Cabin is already on this floor.=Kabine ist bereits auf dieser Etage.
+Cabin arrived at floor Y==Kabine angekommen auf Etage Y=
+Elevator motor missing - ride stopped.=Aufzugsmotor fehlt - Fahrt gestoppt.
+Out of power - the elevator stopped.=Kein Strom mehr - der Aufzug steht.
+Shaft is blocked - cannot move further.=Schacht blockiert - Fahrt nicht moeglich.
+This shaft already has a cabin.=Dieser Schacht hat bereits eine Kabine.
+No shaft column next to this call button.=Keine Schachtspalte neben diesem Rufknopf.

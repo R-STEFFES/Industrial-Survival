@@ -1,0 +1,26 @@
+# textdomain: is_elevator
+Elevator Shaft (glass wall)=
+Elevator Guide Rack=
+Elevator Motor=
+Elevator Cabin (place a motor below in the same column)=
+Elevator Cabin - right-click to choose a floor=
+Elevator Call Button=
+Elevator Motor: no power (0 EU)=
+Elevator Motor: =
+--- ELEVATOR CABIN ---=
+Motor power: =
+Current floor Y==
+Choose a floor:=
+No call buttons found along the shaft.=
+Floor =
+Close=
+No cabin found in this shaft.=
+No elevator motor found in this shaft.=
+Elevator has no power - connect the motor to the energy grid.=
+Cabin is already on this floor.=
+Cabin arrived at floor Y==
+Elevator motor missing - ride stopped.=
+Out of power - the elevator stopped.=
+Shaft is blocked - cannot move further.=
+This shaft already has a cabin.=
+No shaft column next to this call button.=

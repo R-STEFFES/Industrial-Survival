@@ -1,0 +1,20 @@
+# textdomain: is_deco
+Cave Crystal Lamp=洞窟クリスタルランプ
+Torch Lamp=たいまつランプ
+Glowstone Lamp=グロウストーンランプ
+Mesecon Crystal Lamp=メセコン水晶ランプ
+Poster: Night=ポスター：夜
+Poster: Sunrise=ポスター：日の出
+Poster: STI=ポスター：STI
+Decorative Chair=装飾用の椅子
+Decorative Table=装飾用のテーブル
+Toilet=トイレ
+Bio Fertilizer=有機肥料
+Canister of Liquid Fertilizer=液体肥料の容器
+The toilet filled your container with liquid fertilizer.=トイレが容器を液体肥料で満たしました。
+Hold an empty bucket or a glass bottle to collect liquid fertilizer.=液体肥料を集めるには空のバケツかガラス瓶を持ってください。
+Toilet break needed, please press key K=トイレに行く必要があります。K キーを押してください
+You used the toilet. It produced fertilizer.=トイレを使いました。肥料ができました。
+Use the toilet (alternative to the aux1/K key)=トイレを使う（aux1/K キーの代わり）
+You used the toilet.=トイレを使いました。
+No toilet break is pending right now.=今はトイレに行く必要はありません。

@@ -1,0 +1,6 @@
+# textdomain: is_drinks
+Water Bottle=
+You are not thirsty.=
+You drank. Thirst: @1/20=
+You filled the bottle with water.=
+You drank from the water. Thirst: @1/20=

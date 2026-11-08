@@ -48,6 +48,9 @@ end
 -- Load recipes (ores, metals, and the new clay recipes)
 dofile(modpath .. "/recipes.lua")
 
+-- Plates and gears for every metal (own file, registers its own recipes)
+dofile(modpath .. "/parts.lua")
+
 -------------------------------------------------------------------------------
 -- 3. GENERATE BASE BLOCKS & ORE MATRIX
 -------------------------------------------------------------------------------

@@ -1,0 +1,21 @@
+# textdomain: is_mobs
+Chicken=
+Rabbit=
+Cow=
+Pig=
+Wolf=
+Fox=
+Bear=
+Cat=
+Dog=
+Lion=
+Wild Boar=
+Deer=
+Raw Meat=
+Cooked Meat=
+Leather=
+Bio Fertilizer=
+Animal Feed=
+Spawn @1=
+@1 is ready to breed.=
+@1 litter born (generation @2, inbreeding @3%).=

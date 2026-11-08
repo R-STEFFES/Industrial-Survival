@@ -1,0 +1,32 @@
+# textdomain: is_deco
+Cave Crystal Lamp=Höhlenkristall-Lampe
+Torch Lamp=Fackel-Lampe
+Glowstone Lamp=Glowstone-Lampe
+Mesecon Crystal Lamp=Mesecon-Kristalllampe
+Poster: Night=Gemälde: Nacht
+Poster: Sunrise=Gemälde: Sonnenaufgang
+Poster: STI=Gemälde: STI
+Decorative Chair=Deko-Stuhl
+Decorative Table=Deko-Tisch
+Toilet=Toilette
+Bio Fertilizer=Biodünger
+Canister of Liquid Fertilizer=Kanister mit Flüssigdünger
+The toilet filled your container with liquid fertilizer.=Die Toilette hat deinen Behälter mit Flüssigdünger gefüllt.
+Hold an empty bucket or a glass bottle to collect liquid fertilizer.=Rechtsklick auf die Toilette zum Hinsetzen – oder Eimer/Glasflasche halten, um Flüssigdünger zu sammeln.
+Toilet break needed, please press key K=Toilettengang nötig – setz dich auf eine Toilette.
+You used the toilet. It produced fertilizer.=Toilettengang erledigt. Es ist Dünger entstanden.
+Use the toilet (alternative to the aux1/K key)=Toilette benutzen (Alternative zum Hinsetzen)
+You used the toilet.=Toilettengang erledigt.
+No toilet break is pending right now.=Aktuell ist kein Toilettengang fällig.
+
+Painting: Night=Gemälde: Nacht
+Painting: Sunrise=Gemälde: Sonnenaufgang
+Painting: STI=Gemälde: STI
+(1x2)=groß (1x2)
+(1x2, lower half)=(1x2, untere Hälfte)
+(1x2, upper half)=(1x2, obere Hälfte)
+A 1x2 painting needs two free blocks above each other.=Ein 1x2-Gemälde braucht zwei freie Blöcke übereinander.
+Right-click the toilet to sit down, or hold a bucket or glass bottle to collect liquid fertilizer.=Rechtsklick auf die Toilette zum Hinsetzen – oder Eimer/Glasflasche halten, um Flüssigdünger zu sammeln.
+You sit down on the toilet...=Du setzt dich auf die Toilette …
+You sit down on the toilet. Nothing is due right now.=Du setzt dich auf die Toilette. Aktuell ist nichts fällig.
+Toilet break needed - sit down on a toilet.=Toilettengang nötig – setz dich auf eine Toilette.
